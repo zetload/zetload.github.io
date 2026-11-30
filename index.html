@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ZetLoad ile torrent, magnet ve URL bağlantılarından tek uygulamada hızlı indirme yapın.">
+  <meta name="theme-color" content="#0f1729">
+  <title>ZetLoad | Torrent ve URL İndirme Uygulaması</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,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">
+
+  <style>
+    :root {
+      --bg: #0a0f1d;
+      --bg-2: #0f1729;
+      --surface: rgba(255,255,255,.04);
+      --surface-2: rgba(255,255,255,.07);
+      --border: rgba(255,255,255,.10);
+      --text: #eef2fb;
+      --muted: #9aa7c2;
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --grad: linear-gradient(135deg, var(--cyan), var(--violet) 55%, var(--pink));
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    /* Icons */
+    .i {
+      width: 1.15em; height: 1.15em; flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* Background glow */
+    .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+    .glow::before, .glow::after {
+      content: ""; position: absolute; width: 640px; height: 640px; border-radius: 50%;
+      filter: blur(120px); opacity: .28;
+    }
+    .glow::before { background: var(--cyan); top: -220px; left: -160px; }
+    .glow::after { background: var(--pink); top: 260px; right: -220px; opacity: .2; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(10,15,29,.7);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 1.2rem; }
+    .brand svg { width: 38px; height: 38px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--muted); font-size: .95rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 9px 18px; border-radius: 999px; background: var(--text); color: #0a0f1d !important;
+      font-weight: 600; transition: transform .2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); }
+    @media (max-width: 1080px) { .nav-links { gap: 16px; } .nav-links a { font-size: .88rem; } }
+    @media (max-width: 960px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+    /* Hero */
+    .hero { padding: 88px 0 40px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 16px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--muted); font-size: .85rem; margin-bottom: 26px;
+    }
+    .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+    h1 { font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+    .lead { max-width: 640px; margin: 22px auto 36px; color: var(--muted); font-size: 1.15rem; }
+    .btn-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px;
+      border-radius: 14px; font-weight: 600; border: 1px solid transparent;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .btn .i { width: 18px; height: 18px; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--grad); color: #0a0f1d; box-shadow: 0 10px 40px -10px rgba(167,139,250,.7); }
+    .btn-ghost { background: var(--surface); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--violet); }
+
+    /* Showcase (swipeable app screens) */
+    .showcase { margin-top: 56px; }
+    .sc-track {
+      --sw: min(880px, 86vw);
+      position: relative;
+      display: flex; gap: 20px;
+      overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      padding: 24px calc((100% - var(--sw)) / 2) 30px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      cursor: grab; user-select: none;
+    }
+    .sc-track::-webkit-scrollbar { display: none; }
+    .sc-track.drag { cursor: grabbing; }
+    .slide {
+      flex: 0 0 var(--sw); display: flex; text-align: left;
+      scroll-snap-align: center;
+      opacity: .45; transform: scale(.96);
+      transition: opacity .35s, transform .35s;
+    }
+    .slide.active { opacity: 1; transform: none; }
+    .win {
+      flex: 1; display: flex; flex-direction: column; min-width: 0;
+      border-radius: 22px; border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      box-shadow: 0 40px 100px -40px rgba(34,211,238,.4), 0 0 0 1px rgba(255,255,255,.03) inset;
+      overflow: hidden;
+    }
+    .win-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--border); background: rgba(0,0,0,.18); }
+    .win-bar span { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.18); }
+    .win-bar b { margin-left: 10px; font-size: .85rem; color: var(--muted); font-weight: 500; }
+    .win-body { flex: 1; padding: 20px; display: grid; gap: 14px; align-content: start; }
+
+    .addbar {
+      display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 14px;
+      background: rgba(0,0,0,.25); border: 1px solid var(--border);
+    }
+    .addbar .i { color: var(--muted); margin-left: 8px; }
+    .addbar span { flex: 1; min-width: 0; padding: 9px 4px; color: var(--muted); font-size: .9rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .addbar em {
+      font-style: normal; padding: 9px 16px; border-radius: 10px; font-size: .85rem; font-weight: 700;
+      background: var(--grad); color: #0a0f1d; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .addbar em .i { margin: 0; color: #0a0f1d; width: 15px; height: 15px; }
+    .item { padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+    .item-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 12px; font-size: .9rem; margin-bottom: 10px; }
+    .tag { font-size: .7rem; padding: 2px 8px; border-radius: 6px; margin-right: 8px; font-weight: 700; }
+    .tag.t { background: rgba(34,211,238,.15); color: var(--cyan); }
+    .tag.u { background: rgba(244,114,182,.15); color: var(--pink); }
+    .speed { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .8rem; }
+    .speed .i { width: 14px; height: 14px; }
+    .progress { height: 7px; background: rgba(255,255,255,.08); border-radius: 99px; overflow: hidden; }
+    .progress i { display: block; height: 100%; border-radius: 99px; background: var(--grad); }
+    .p1 i { width: 72%; animation: grow1 6s ease-in-out infinite alternate; }
+    .p2 i { width: 45%; animation: grow2 7s ease-in-out infinite alternate; }
+    .p3 i { width: 100%; background: #34d399; }
+    @keyframes grow1 { from { width: 64%; } to { width: 88%; } }
+    @keyframes grow2 { from { width: 36%; } to { width: 62%; } }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opts span {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 12px; border-radius: 10px; font-size: .78rem; color: var(--muted);
+      background: rgba(0,0,0,.25); border: 1px solid var(--border);
+    }
+    .opts .i { width: 15px; height: 15px; color: var(--cyan); }
+
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 14px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); font-size: .92rem;
+    }
+    .row .l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .row .l .i { color: var(--cyan); width: 20px; height: 20px; }
+    .row .l span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .row small { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+    .tog { width: 42px; height: 24px; border-radius: 99px; background: rgba(255,255,255,.14); position: relative; flex: none; }
+    .tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; }
+    .tog.on { background: var(--grad); }
+    .tog.on::after { left: 21px; }
+    .chk { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.2); display: grid; place-items: center; flex: none; }
+    .chk.on { background: var(--grad); border-color: transparent; color: #0a0f1d; }
+    .chk .i { width: 13px; height: 13px; stroke-width: 3.2; }
+    .win-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px; border-radius: 12px; background: var(--grad); color: #0a0f1d; font-weight: 700; font-size: .95rem;
+    }
+    .win-btn .i { width: 18px; height: 18px; }
+    .slider { height: 6px; border-radius: 99px; background: rgba(255,255,255,.1); position: relative; margin: 6px 4px 2px; }
+    .slider i { position: absolute; inset: 0 auto 0 0; width: 50%; border-radius: 99px; background: var(--grad); }
+    .slider b { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: #fff; transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+    .mini-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .mini-tabs { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(0,0,0,.3); border: 1px solid var(--border); }
+    .mini-tabs span { padding: 5px 14px; border-radius: 8px; font-size: .8rem; color: var(--muted); }
+    .mini-tabs span.on { background: var(--surface-2); color: var(--text); }
+    .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid var(--border); }
+    .badge .i { width: 15px; height: 15px; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mini-stats div { padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--border); }
+    .mini-stats small { display: block; color: var(--muted); font-size: .7rem; }
+    .mini-stats b { font-size: .95rem; }
+    .mini-chart { width: 100%; height: auto; display: block; }
+
+    .sc-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 4px; }
+    .arr {
+      width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+      background: var(--surface); border: 1px solid var(--border); transition: border-color .2s, background .2s;
+    }
+    .arr:hover { border-color: var(--violet); background: var(--surface-2); }
+    .arr .i { width: 20px; height: 20px; }
+    .dots { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 99px; border: 0; padding: 0; background: rgba(255,255,255,.22); cursor: pointer; transition: width .3s, background .3s; }
+    .dot.on { width: 26px; background: var(--grad); }
+    .sc-hint { margin-top: 14px; color: var(--muted); font-size: .85rem; text-align: center; }
+    .sc-track.small { --sw: min(340px, 78vw); padding-top: 12px; padding-bottom: 20px; }
+    .slide > .platform { flex: 1; min-width: 0; }
+    .sc-track a { cursor: pointer; }
+
+    /* Bilgisayar: 4 ekran kaydırmadan, 2x2 olarak tam görünür */
+    @media (min-width: 1000px) {
+      .showcase .sc-track {
+        display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px;
+        width: min(1140px, 92%); margin: 0 auto; padding: 24px 0 8px;
+        overflow: visible; scroll-snap-type: none; cursor: default; user-select: auto;
+      }
+      .showcase .slide { flex: none; opacity: 1; transform: none; min-width: 0; }
+      .showcase .sc-ctrl, .showcase .sc-hint { display: none; }
+    }
+    @media (min-width: 1000px) and (max-width: 1180px) {
+      .showcase .sc-track { width: 98%; gap: 16px; }
+      .showcase .win-body { padding: 14px; gap: 10px; }
+      .showcase .win-bar { padding-left: 14px; padding-right: 14px; }
+      .showcase .addbar { flex-wrap: wrap; }
+      .showcase .addbar > * { min-width: 0; }
+      .showcase .item-top { flex-wrap: wrap; gap: 6px; }
+      .showcase .speed { white-space: normal; font-size: .75rem; }
+    }
+
+    /* Telefon: ekranlar sığsın diye daha kompakt */
+    @media (max-width: 600px) {
+      #track { --sw: 88vw; }
+      #track .win-bar { padding: 10px 14px; }
+      #track .win-body { padding: 14px; gap: 10px; }
+      #track .addbar span { font-size: .8rem; }
+      #track .addbar em { padding: 8px 12px; }
+      #track .item { padding: 11px 12px; }
+      #track .item-top { font-size: .82rem; margin-bottom: 8px; }
+      #track .speed { font-size: .72rem; }
+      #track .opts span { font-size: .72rem; padding: 6px 10px; }
+      #track .row { padding: 11px 12px; font-size: .85rem; }
+      #track .win-btn { padding: 11px; font-size: .9rem; }
+    }
+
+    /* Speed graph */
+    .graph-card { max-width: 900px; margin: 0 auto; padding: 28px; border-radius: 24px; background: var(--surface); border: 1px solid var(--border); }
+    .graph-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px; }
+    .tabs { display: inline-flex; padding: 4px; border-radius: 12px; background: rgba(0,0,0,.3); border: 1px solid var(--border); }
+    .tab { border: 0; background: transparent; color: var(--muted); padding: 8px 20px; border-radius: 9px; font-size: .9rem; cursor: pointer; transition: background .2s, color .2s; }
+    .tab.on { background: var(--surface-2); color: var(--text); }
+    .quality { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); font-size: .9rem; font-weight: 600; }
+    .q-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; box-shadow: 0 0 12px currentColor; }
+    .graph-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .gs { padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--border); }
+    .gs small { display: block; color: var(--muted); font-size: .78rem; }
+    .gs b { font-size: 1.25rem; }
+    #chart { width: 100%; height: auto; display: block; }
+    #chart text { fill: #9aa7c2; font-size: 11px; }
+    .levels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+    .lv { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: .8rem; color: var(--muted); border: 1px solid var(--border); background: rgba(0,0,0,.2); }
+    .lv i { width: 8px; height: 8px; border-radius: 50%; }
+    .graph-note { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 12px; }
+    @media (max-width: 560px) { .graph-stats { grid-template-columns: 1fr; } }
+
+    /* Sections */
+    section { padding: 88px 0; }
+    #indir { background: linear-gradient(180deg, rgba(167,139,250,.07), rgba(34,211,238,.04)); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .eyebrow { text-align: center; color: var(--cyan); font-weight: 700; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { text-align: center; font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
+    .section-sub { text-align: center; color: var(--muted); max-width: 560px; margin: 0 auto 56px; }
+
+    .ico {
+      width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
+      margin-bottom: 18px; background: rgba(167,139,250,.14); color: #c4b5fd;
+    }
+    .ico .i { width: 26px; height: 26px; }
+
+    .bento { display: grid; gap: 20px; grid-template-columns: repeat(6, 1fr); }
+    .card {
+      grid-column: span 2; padding: 30px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border);
+      transition: transform .25s, border-color .25s, background .25s;
+    }
+    .card.wide { grid-column: span 3; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.5); background: var(--surface-2); }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    @media (max-width: 900px) { .card, .card.wide { grid-column: span 6; } }
+    @media (min-width: 901px) and (max-width: 1100px) { .card { grid-column: span 3; } }
+
+    /* Two ways */
+    .ways { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .way { padding: 34px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); position: relative; overflow: hidden; }
+    #nasil { overflow: hidden; }
+    .way::before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; filter: blur(80px); opacity: .25; top: -80px; right: -60px; }
+    .way.a::before { background: var(--cyan); }
+    .way.b::before { background: var(--pink); }
+    .way h3 { display: flex; align-items: center; gap: 12px; font-size: 1.35rem; margin-bottom: 10px; position: relative; }
+    .way.a h3 .i { color: var(--cyan); }
+    .way.b h3 .i { color: var(--pink); }
+    .way p { color: var(--muted); margin-bottom: 18px; position: relative; }
+    .code {
+      position: relative; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.35);
+      border: 1px solid var(--border); font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: .82rem; color: #c7d2ea; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+
+    /* Tips */
+    .tips { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .tip { padding: 30px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: transform .25s, border-color .25s, background .25s; }
+    .tip:hover { transform: translateY(-4px); border-color: rgba(34,211,238,.5); background: var(--surface-2); }
+    .tip .ico, .platform .ico { background: rgba(34,211,238,.12); color: var(--cyan); }
+    .tip h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .tip p { color: var(--muted); font-size: .95rem; }
+
+    /* Download */
+    .platforms { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); max-width: 860px; margin: 0 auto; }
+    .slide .platform { flex: 1; min-width: 0; }
+    .platform {
+      text-align: center; padding: 34px 24px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--border); transition: transform .25s, border-color .25s;
+    }
+    .platform:hover { transform: translateY(-4px); border-color: rgba(34,211,238,.5); }
+    .platform .ico { margin: 0 auto 16px; }
+    .platform h3 { margin-bottom: 4px; }
+    .platform small { display: block; color: var(--muted); margin-bottom: 20px; }
+    .platform .btn { width: 100%; justify-content: center; padding: 12px; font-size: .95rem; background: var(--text); color: #0a0f1d; }
+    .platform .btn.soon { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); cursor: default; }
+    .platform .btn.soon:hover { transform: none; }
+    .version { text-align: center; color: var(--muted); margin-top: 32px; font-size: .9rem; }
+
+    /* Steps */
+    .steps { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); counter-reset: s; }
+    .step { padding: 30px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+    .step::before {
+      counter-increment: s; content: counter(s); display: grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 12px; margin-bottom: 18px;
+      font-weight: 800; color: #0a0f1d; background: var(--grad);
+    }
+    .step h4 { font-size: 1.1rem; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: .95rem; }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details { padding: 20px 24px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); transition: border-color .2s; }
+    details[open] { border-color: rgba(167,139,250,.5); }
+    summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--violet); font-size: 1.3rem; line-height: 1; }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin-top: 12px; font-size: .96rem; }
+
+    /* Support */
+    .support-box {
+      max-width: 700px; margin: 0 auto; text-align: center; padding: 52px 34px; border-radius: 28px;
+      background: linear-gradient(135deg, rgba(34,211,238,.10), rgba(244,114,182,.10));
+      border: 1px solid var(--border);
+    }
+    .support-box h2 { font-size: 2rem; margin-bottom: 12px; }
+    .support-box p { color: var(--muted); margin-bottom: 26px; }
+    .email { display: block; font-weight: 700; font-size: 1.15rem; margin-bottom: 26px; word-break: break-all; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--muted); font-size: .9rem; }
+    .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-links a:hover { color: var(--text); }
+    .ver { margin-left: 8px; font-size: .8rem; font-weight: 500; opacity: .4; }
+
+    /* About */
+    .info { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; max-width: 860px; margin: 0 auto 28px; }
+    .info > div { padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+    .info dt { color: var(--muted); font-size: .8rem; margin-bottom: 4px; }
+    .info dd { font-weight: 600; word-break: break-word; }
+    .info dd a { color: var(--cyan); }
+    .about-text { max-width: 760px; margin: 0 auto 14px; color: var(--muted); text-align: center; }
+
+    /* Legal */
+    .legal-wrap { max-width: 860px; margin: 0 auto; display: grid; gap: 14px; }
+    .legal-doc { padding: 22px 26px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); }
+    .legal-doc > summary { font-size: 1.1rem; }
+    .legal-doc .body { margin-top: 18px; color: var(--muted); font-size: .95rem; }
+    .legal-doc h4 { color: var(--text); font-size: 1rem; margin: 22px 0 8px; }
+    .legal-doc p { margin-top: 0; margin-bottom: 10px; }
+    .legal-doc ul { padding-left: 22px; margin-bottom: 10px; }
+    .legal-doc li { margin-bottom: 6px; }
+    .legal-doc b { color: var(--text); font-weight: 600; }
+    .legal-doc .upd { margin-top: 18px; font-size: .8rem; }
+
+    /* Özel imleç (yalnızca fare ile kullanılan bilgisayarlarda) */
+    @media (hover: hover) and (pointer: fine) {
+      html.fx-cursor, html.fx-cursor * { cursor: none !important; }
+    }
+    #cur-trail { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; }
+    .cur-ring, .cur-dot { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; opacity: 0; }
+    .cur-ring {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,.35);
+      transition: opacity .25s, width .25s, height .25s, border-color .25s, background-color .25s;
+    }
+    .cur-ring.hover { width: 56px; height: 56px; border-color: rgba(167,139,250,.85); background: rgba(167,139,250,.08); }
+    .cur-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; transition: opacity .25s; }
+
+    /* Güvenlik raporu kutusu */
+    .safe-box { max-width: 760px; margin: 36px auto 0; padding: 26px 28px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); text-align: left; }
+    .safe-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .safe-head b { display: block; font-size: 1.05rem; }
+    .safe-head small { color: var(--muted); font-size: .85rem; }
+    .safe-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(52,211,153,.15); color: #34d399; flex: none; }
+    .safe-ico .i { width: 22px; height: 22px; }
+    .safe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .safe-grid > div { padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--border); }
+    .safe-grid small { display: block; color: var(--muted); font-size: .78rem; }
+    .safe-grid b { font-size: .95rem; }
+    .safe-grid b.ok { color: #34d399; }
+    .safe-hash { grid-column: 1 / -1; }
+    .safe-hash code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .8rem; color: #c7d2ea; word-break: break-all; }
+    .safe-note { margin-top: 14px; color: var(--muted); font-size: .88rem; }
+    .safe-link { display: inline-block; margin-top: 12px; color: var(--cyan); font-weight: 600; }
+
+    /* Dil seçici */
+    .lang { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+    .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .04em; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+    .lang button.on { background: var(--surface-2); color: var(--text); }
+    /* Güncelleme durumu */
+    .status-row { display: flex; justify-content: center; margin-top: 26px; }
+    .status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .88rem; }
+    .sdot { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px rgba(52,211,153,.7); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.55); } 70% { box-shadow: 0 0 0 9px rgba(52,211,153,0); } 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+
+    /* Güncelleme geçmişi ve yenilikler */
+    .timeline { list-style: none; padding: 0; max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+    .tl-item { border-radius: 16px; background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+    .tl-item[open] { border-color: rgba(167,139,250,.4); }
+    .tl-sum { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 16px 20px; cursor: pointer; list-style: none; }
+    .tl-sum::-webkit-details-marker { display: none; }
+    .tl-sum:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+    .tl-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+    .tl-dot.g { background: #34d399; box-shadow: 0 0 12px rgba(52,211,153,.7); }
+    .tl-dot.o { background: #fb923c; box-shadow: 0 0 12px rgba(251,146,60,.8); animation: pulseO 1.6s infinite; }
+    @keyframes pulseO { 0% { box-shadow: 0 0 0 0 rgba(251,146,60,.6); } 70% { box-shadow: 0 0 0 10px rgba(251,146,60,0); } 100% { box-shadow: 0 0 0 0 rgba(251,146,60,0); } }
+    .tl-ver { font-weight: 700; min-width: 64px; }
+    .tl-date { color: var(--muted); font-size: .9rem; flex: 1 1 180px; }
+    .tl-state { font-size: .82rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    .tl-state.g { color: #34d399; background: rgba(52,211,153,.12); border: 1px solid rgba(52,211,153,.35); }
+    .tl-state.o { color: #fb923c; background: rgba(251,146,60,.12); border: 1px solid rgba(251,146,60,.4); }
+    .tl-item[open]
+    .tl-body { list-style: none; margin: 0; padding: 0 20px 18px 46px; display: grid; gap: 8px; color: var(--muted); font-size: .93rem; }
+    .tl-body li { position: relative; padding-left: 16px; }
+    .tl-body li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 6px; border-radius: 50%; background: var(--violet); }
+
+    .bento .card.full { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: center; }
+    .bento .card.full .ico { grid-row: span 2; margin-bottom: 0; }
+    .bento .card.full h3 { margin-bottom: 4px; }
+    .bento .card.full p { margin: 0; }
+
+    .dev { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: .68rem; font-weight: 700; letter-spacing: .02em; color: #fb923c; background: rgba(251,146,60,.12); border: 1px solid rgba(251,146,60,.4); border-radius: 999px; padding: 3px 9px; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Icon sprite + logo -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#38bdf8"/>
+      </linearGradient>
+      <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
+      </linearGradient>
+      <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a78bfa" stop-opacity=".45"/>
+        <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#22d3ee"/>
+        <stop offset=".55" stop-color="#a78bfa"/>
+        <stop offset="1" stop-color="#f472b6"/>
+      </linearGradient>
+
+      <symbol id="logo" viewBox="0 0 256 256"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccqhmAAA/TUlEQVR4nO29eZgdVbW4/e5ddeae0hkJQyAESAJhCmEQTJhkEBFQAhIweBG5Ko96IUG4Io4XLzL68yr4IXIVuFEJiigKokbCDBIgBBJCIJJIZtLp4cxVtff3R9XpPt053X1Odyc9nP0+PE+T6n2q61TVWnvttdZeS7D7ETBXwlYBS93iX9RPOqxBZfMHSSlnCKWma9hfo/cWiLEa6gQ6DsIehGs2GMpEuxqRFtCq0dsE4l8C3tVSrlRKrZDR8OqWdcubO39mjg3jNCxWgN6dVyt279+aY3US+kmToqPyNTO1VidpzQnAwcBEIaQsDNHo4Jbs1vtiMPQTEfzXIWJaKwVsBN4UgmeEkH/fEU4uY926bMfn5tiw1GM3vfC7QwEEM/5iL/i3rB9/8BzQF4A+TQgxGSFB60DYNUBBE4qOc+xWZWUw9BdNhxAX3mWJEL5SEAK0Qmu9FsQTIB5s2fLmUvx3H5hr7Q6LYFcKVSfBj4+dPiFkMU9r/Wkp5OEIgdYKtNagPf+OIHfxNRkMg40GlD/TCQshhAgmQKXVa0KI+x2PReltKzf7w3etIthFwjbXKgh+416H7em57pVofbmQcixao7UqCL3EF3qDoVpRoBUISwgpEAKt1DaEuMey7R83vb98gz+sQ6YGkoFWAAVhVnV7TW8UDlcBXxBSjvaXP6p4pjcYDJ0JLANpCSnRSm0H7tIh7mh9f2UTRfI1UH9wAAVxroV/YaphwsHzpcsyIeXXQY/WynXbTR4j/AZDd0hfRrQOZGa0kPLr0mVZw4SD5xPIVyBrA8JAWADta/26sdOnCIs7hJAf89f3yg2E3qzrDYbK8ZfKQtpCSLRWj2qPq1q3rXxnoHwD/RVMSWCONEyYdgma/4eUjVp5xtQ3GAYOBVoLaVko1YTgK82bVz0Q/K5dBvtCfxSABXgwM1Q/IX2HQF7ph/GUF8z6BoNhQNEeQloCgUb9uGVz/CpY5tAui5XTxxl6rgV48TFT92iYkPmzENaVWnueH9Izwm8w7BqEhdZaa88TwrqyYULmz/ExU/cAvL76BfpgAcyxYalbO/Ggg6Rn/UFIcYBWngMi1JcLMBgMfUE7QlohrfQaZXlnt21cvbogm5WcpVIFYANu/djph2PxJ4HYQ2vPNfn5BsNgoF0hLFujN+Hx0ZZtK18jkNFyz1CJArAALxD+xwVivNaeWe8bDIOK9oSwLI3egscZgRIo2ydQrgKwAK924tQDpRJP+cJvnH0Gw9BAe0JIS6O3KKlnt218623KVALlOAEl4CXGHzrO8sQfBdIIv8EwpBCW1soTyPGWJ/6YGH/oOHzh71W+exvg78KbOTNkk1+MkFOCNb8RfoNhSCEsrT0XIafY5Bczc2aIMnbR9qIA5vjr/vfTPxDSnm0cfgbDUEbYWnuukPbs+vfTPwC8QIa7/0QPv7MAb9S46RdpSy7yc5ON8BsMQx/tCmnbwlPzdmxd+Ut68Ad0pwAkoOvHHzRJYL2qoS5IOTapvQbD0EcFtYhaNd4RLVtWr8OX9Z1ShrsR6LkC0CDvQsgGULr7sQaDYYghQWlfduVdgA5kutTArviFBxrGTb9YSOsMrV3j9DMYhh3C0tp1hbTOaBg3/WK/mMjO6cJdtYIARH39YXVE8ysQYk8/v9/M/gbDMEQhhEDrDWTDM1palrfSuVZhV8Ge628tjDoLhLT2wi/jY4TfYBieSLRSQlp7EXUW4BcT6STPotNg0PGx08eHpV6lEXWgTTVeg2F4o0FogW7NKzEtvW3lFoocgkXawHf8hYT+D6TVEDj+jPAbDMMbAUojrYaQ0P9BF4dgcd19XTNhylhbh97SiFHBMsEoAINh+KP9sKDe4QpnanLzO9sIZD6wAPxsIUvZlyCtRlAKI/wGw0hBgFJIq9FS9iX+IV/mAwWw1GPOHBvEZdqv6jNYF2owGHYJgkC2L/NlfakHIIPYoG5YveV4IcUhaKXxUwcNBsPIwUIrLaQ4pGH1luPxfQFW0KUXtBYX+Y169IA1HTAYDEMJrRDSl3UAtgrf1p80J1qX2fKWkHKS37DPxP4NhhGIQgiplVrXGhs/lXVLsxKgJv3BTCmtSSbrz2AY0Ui01lJak2rSH8z0DwC20Cf7fTz0gDcfNBgMQwntIYQv8wQKQAt9AloTdPMxGAwjFiHQ2pd5/I0/DUTzbyLExGAJYJSAwTBy0cEGoY1kwwdLFclNBcb7FoARfoNhhCMCWR+vIrmpUiJnCCELrb0NBsPIRwkhLYmcIYXQ04KD/WozbDAYhg2+uS/0NKkRk4ODxvw3GKoDP/kPMVlq1D5m8jcYqg2NRu0jBWKs7xMwFoDBUCUIf8ufGCuBerP332CoKkQg8/USdGywr8ZgMAwGOiZNtx+DoVoRttn4YzBUMUYBGAxVjFEABkMVYxSAwVDFGAVgMFQxRgEYDFWMUQAGQxVjFIDBUMUYBWAwVDFGARgMVYxRAAZDFWMUgMFQxRgFYDBUMUYBGAxVjFEABkMVYxSAwVDFGAVgMFQxRgEYDFWMKQcWIIRABHVRNTpok2gYKQghOnrfavN8C1S9ApDSQmuF4+TwlBMcCxGyI0gpUcp0TB/OiOD5uk4O5XU8XysUQUiJrvLnW7UKQASzQSrdTCgUZfzofRlVNwGQNLdtYkvTOtLZNPFofdBM1bROHE4Unm8u1YwdilI/bl/ioyYghCDVvJnWLetw02nC8ep+vlWpAISQeJ6D67nMmXkhc2Z+ij3HTSMSTgCQdVJs+mANT7/yIE+/shgBhEJRYw0ME4S08Nw8ynWYesKFHDT7QkbtOY1QtAYNOLkUzZvW8PazD7Lm6cUgBFYojFbVpwRE/fhpVbUYEkLgei5hO8Ll59zMsYeeQd6FvOOgtIfGf4FCoRDhELyyain3PnwNza1bSMTq8ZQ72F/B0APSssmlW4nWNDB7/k1MPvoMPBccJ49WwfMVFlYkjBWG9a8+yVP3LCSfbsGyI1VnCVSdAgDwPJevXPRTjpo+hx1taYSUgcko2numaK3wlKImEWfz9vXc+9uFrHr3GWoTo9FaGSfSUEMIpJBk2poYP2UmJ112G6P2PoBsMg1CIKRAtzt5QaNQShGrT7Bx5cv85fb5oDUISTX1yqyqMKCUFulsK2d86HOB8KewLBspJMXCD4CQWJZNMpNhdMM+XP2Z/+O04z9HKt2MUh5SWoP4TQzFCClBKzLJJqbNmcfZ1/yS+j0OIJtMISzLd/YVhL+g54VEWjbp5iQTDz6Kw87+MvlMm3+uKqKKvq3AdR1G1Y7j5FmfJp31kNJ3gRQ6I+6k94WvNHJOFk9pLjnn21w29w6ktMjmUliyKl0oQwpp2bi5DFopZn/6vznps7eACOFkMwir6Pl2oXBM2ja5lMP+sy+kdtw+KCfX7kCsBqpGAUgpyDlp9t97JqMbJpD3HN/7CzsJf9djQkjQmrZ0hg/POp8Fn/0Ve4zdn7Z0U6BEqueFGUpIyyab3EHN6L346IL7mXHafLKptO/Ms3Z+tXUhDYCin0LgeQ6x+lGMP/AYnHw6WAZUB9XzTREo5TFxzBQsCz8ZxD/cia7C3/5TCqS0aE2l2WfPGSy8YjHHHHYuydR2/+xV9NIMNkJIhJBkWj9g3yNO45z/fIg9DjiadGsKIS2QHQ+1/fmVFP5iJQ/1Ew8AVT3rf6jCMGA4FAf8B194Tbp7Kbq+PACWtMlkM4RCNVw+70fsvefBPPLErUghCYViKBMl2KX4Ib4cnpNn1nkLmfnxq1CeIpdOIy27x+fX9TlT9G8NWOFo1RlzVTVtCQEtyS0dSr7Uy9LlZ9cXBUBYFp7yyGSznHnSF7jy0v+lJjGadKYZy6o6nbrbkJZNPtNGOFrD6VfezTGfvBonl8Nz8/7MX4bwA+3PtOuxTOu2agoAAFWkALTW2FaYf25cQTbv+imihd8VfpbQ/t2OEQIhJG3JNNMPms3CL/yGg/Y/gbbkB4GJWmVTya5ECIS0yLRuZ/zkIznn2oeYfNRppFvTQY6//xqX9TxLWgMSz1F8sHY50g5RTVqgihSAIhKOs27TG7zzr2VEo2FUkBgCnV+WHk1HOr8e0rZJZTLU1U3kys/ex0dO/CKZbCueCRUOCEJKUIpccgeHnHIpZy9YRN24yWTaUkjL6n6mL/N5au1hxyJsX/cmH7yzDDsSr6qMwKpRAD4CrRQPL7kVz3OQ0kJpVfbLUtJhiB8qdJwcrquYe/bXufSiH2JbIbLZZHuo0VA57SE+4MTP3Myc+d9DI3FyGaRl92jml+MH0FqBlCAEy397G24+6y8lqoiqUgBaK6LRGlb/8wXu+8M3iUTC2HYIL8jxr2TduFP4MMgga0tnOHbmuXzl3x9kzz2mkkptDywBsyQoHxGE+JqoGzeJjy9YxMEnzyOXTqO0ChJ7fMo28+miIJSHsG3C8SjLFt3IhuV/Ixyvq7rdgVWZCiylRSrdzJHTT2f+uTdRXzOGZDaNJe3Ss0kvwl9sdmrAUx7RSIxsro3Fj9zAiy8vJh6rRwhZdbnmlSICRZpNNjNl1seYPf97RGtGk8ukdk7sqcDjX/w8Pc8lnEiQS7fw4i++znvPP+ILfxU+m6pUANChBMaPmcxln7yVqZNn0ZbOQODAq+SFKqUQlPKw7BDhiM2Sp+7h0T99H6014XDchAq7QUgLL9i3P+ucq5l51pdwHRfPzeMnb/RP+LXWvi+oLs62d1bw3E8X0LR+JZGaUVU38xeoWgUAfkw/m/dTeueeeT0nf2g+mZyD53lIKXv0A5STO6C1RqNJJKKsWv0cv3rwGrY3rSeRGIXnGSVQjLRscqkW4g3jOPHS77PfESeTSWYAOpv8UHa4r/iYVv56P5yIsGbpQ7z0wDfxchlCsRpUFT+LqlYAAFL4VX/S2TZmH30RF37s24RDcdK5NFaRownKXwp0jSh4nkssEae5ZTO/fvCrvLnyryQSjf7vq9Ds7EQQTs22bWevacdz0mW3UT9uHzLJNNIqEdsv434XH9OA8jzsaAylHJb9+kbeeuJe7GgCaYWqduYvUPUKAIJ6gEKSTDWx/z4zuXTu7ew1YQpt6QxS+jsFS758PfgBio9p4S8J7FAUITSPPX4LS/5+J6FQFNsOV22hESEtlOfgZFMceuplHDf3eoQMkc9mSgs/pcN9PY1Rnke4Jk7blvU8e88CNq18lmitv6Ubs6XbKIBiLGmTzraSiDUw79wbmXX4WaTSeTSqRzO01LFSL6PWCoQkHg+z7JU/8pvfXk8m3Uw0Wld1fgE/qy9JKBzjhHnfZtqHzyeXzqGUf6/7Yua3/xT44V0gUhNj/StLeP7ea0k3byWSqK9qk78rRgF0QUoL183jOFlOP/FKzj5tIUpD3sn5BUQLAyswTTsrCo3Sing8xsZNa/jVr65m/bpXSCQaUUp1GT0S8TdVZZJNjNl7OqdcdhvjJ88gnUz7EQAh+mTmt/8MrC0rFEbaNq//4X947eHbkZZfCLTaTf6uGAVQgsLOvlS6iRlTT+Xi829mVP0EUpVsOOltXapcwpE4jpPmkUe+yYvPLyI2wkOF/rZqRTbdwoHHnMecS24knKgnl051JPZUsKzq9O9gnPJcwvEEmeR2nv/513jvxUeJ1DQgqN7Cnz1hFEAPWJZNKrWDMaMnccn5tzD1gONIprOB46r7UGGpY6VeWKUV0rKIREI88/Qv+NMfvodS3ogMFUpp4zhpUHDMuQs58szP4zgOnut07Mvow7KqY6wf4gvXxtn69qs889MFNG94m2htI8rzuow2FDAKoBektMk7aQSCj595LSfPvpxc3sV1/VTiSkzTUi+3CmLTiZoY77zzDxb/ciEfbFtLPD5qxCgBadlkU83UNk7kpEtvZt9DZ5NJZtDFirQfwq+0QlgWoViY1X9bxEu//C7KzROKJsx6vxeMAiiDglmezrRw3FEXcP653yUSriGTC5YE9E34i8d4yiUWj9PWuo3fPHgtK19/nPgwDxUWuvFk2pqYdMiJnHzpLdSO3ZNsqoysvjKF31MuoWgCz83yj19+h7f+dh/hWC3CsqpqU09fMQqgbARS+qHCSXsdxsUX3s5ee00lmSoKFfYzccgPFUaQluBvj9/B3//yQ2w7jG1Hhl2oUEgL5To4+TRHnHYFx33iOjQWTj6D6ENWX6kxnvKI1sbZsWEtz96zkC2rXyRS22hCfBVgFECFSGmTzbYRjdZw/nn/xdEzzyGdye+0SQV6twZKOQz98JUgVhNhxat/5pEH/5NUsolovG7YmLMdhTtqmT3vu0z90Dlk03m09gYmqy+4R+HaKO+99ATP/fw6sm1NRIbRPRoqGAXQB6S0cD2HfD7NSbOv4GMfvQ6ERS6fba8BUOkGok5jA2sgloixdfM/+e2iBbz37gskaoZ6TwLfSsokmxg36VBOuewOxk2aSiaZKR3b70tWn/KwQhGkLXn1d3fw+u9/iLTDJsTXR4wC6CMicGAlk01Mm3oSF15wM42j9uw+VNgHJ5dSHuFIDNfL8tjvvsNLT99HJFrrF8IYYuvbgp8kl25h2vEXMPui7xCK1pLPpBG2je+n9+lruE8Fu/jSLdt47ufXse7lx4jUNCIYvn6SwcYogH5iWTbpdDMNDRO5cO7NTJs+m1Q6i6azhxv65uQqeLgj0RAvPbOIxx/+Lp6bJxxJDJkogZQ2Tt4vz/WhT1zLYR+5HCfv4rkuwvK39/ZLGRZ28dXG2bTqJZ752TW0bFpLtHaUMfn7iVEAA0Ahxq01nHnmQk486fM4jovjOn5OO/0zfQuhwnhNjHVrX+V3/7eArZvWEE8MfqjQD/HtoG7MJE79zM3sffCHyLRlg4w+AaJ/wq+Unythx8Ks/Mt9vPzrG1Gea0J8A4RRAANEwQTOpFs4cuZ5fOKTNxKN1fuhwm46EFWa6aaUSyQeJ51s4g+/+k/efPUPxBOjYBCy3ArZkplkE/sddionX3ozNaMmkE2li7L6dO/ftSfh91zsWAIvn+KF//sWby9dRDhe5ycODbEl0HDFKIABxc9zT6WamDhxOhdedBt7T5pBKpVpz3PfaaavIM0V/NCXZYexbYunnvghS//0AyzLxg7tvlBhof2252SZecYXOfbca1BK4DjZjv0SRcJf/B3KC/dplOeb/E3/WsPT9yxg2zvLTIhvF2AUwC5ASptczt/pds5532bWMeeTyeRRKN9SKBrbW8pwqWNKaxCaWE2Ut5Yv4dFF15Js3Uo0vut3urW33040cOLFN3LgMWeRSwdh0MJ3E7rzd4LyfR74Ib5ITZR3n/8jz913PflUM2ET4tslGAWwi5DSwvMccrkUJ8z+LGee/TWEDJPLZ3oNFXY61oMDUXke0USMpq3r+cP/LeS9t58hVjMadkWosNB+O9nEHvvP5NRLb2P03geQSQUhPoodnr17/Es7PD2sUBSk5pWHb+X1R+/EDkeRdtiE+HYRRgHsQgpNK9LJ7ex/4Amcf9FtjB6zN+lUBmF3yYajzNyBLk40T3mEIjGUdvjbw//FP/5+L+EBrnYjpEQrj1y6lUM+PI/Zn/o2VjhOPpvunNJbpvCXzupziSQSJJs288z/fpV/vfZXojXDOxV6OGAUwG5AWjaZdAt1deM578KbmH7oyaRSfQsVllIIBfM7Egvz2nMP8cTib+LmM4QHoN6dtGycrL9d9/jzr+ewk+eTzzoo5ZUoz125x79QNzFaG+P9N57jmZ99lbZt64jUmBDf7sAogN2ElBauk8NTDqeccTUnfuRLOK6H6+Z3yo3va6xcaUWsJsbG91bw6H1Xs2XDKuKJxsA5WPljLrTfbhg/mVM/cyt7T51Fui0DskvlZOhTuM+vzR8iFA2x4vF7eHnx99FoQpG4Ef7dhFEAu5FCzft0qpkZR5zNxy/4HvGaRrLZNEJ2NaX75kTzglBhJt3ME7/6Om++9DDReIMvsGWa0sUhvilHnsnJn76JRN1YMuk00u6y+xH6FO5TnksonsDJtvH8A99gzTMPEo7XB8sNY/LvLowCGASktEmnmhg34UA+ccnt7DP5cFLJIFQoRUUzf6ljXtCTwA7bvPDEXTz9+1uRUmKX0b7cL4nmt98++qwvc8zZV+F5GtfJdWOpVBru0yiliNbG+WDdKp766dVs++frRE2Ib1AwCmCQkNImn0ti2RHOPO8bzDrhIrJZBy9YW0P/EoeU1oAfKnznjad4/P6v0rZjI9FEQ7fmdSHEF6tt5JRLbmLKUaeRSeb8s8oSHXgr9PgXfBXhRIS3n/0dz99/A042SThWa0z+QcIogEHEL4vtksu2cfSHL+X0876BtCPkc5lu+91X2hFHeS7RRJzm7Rt4/P5reG/lk8RqGkHrjlBhoTZ/somJBxzDaZ+5jVF77EcmqHWgg1bnO0csKhB+z8OKRAHFP35zEyseu5tQJI60TW3+wcQogEGm0JMglWxi0pRjOPfi2xgzYT8/VNiXwhkljvmhwigaj6d/dxMv/+VuQuG4v57XvjMul23jsBMv5cNzb0Da0fba/CUdehWG+5TnEqlJ0LZtA0/97zW8v+JJorVdlJBhUDAKYIggLZtsuoVE7Wg+9qmbmHbEaaRTgfkdOOUqrTzc/rM4VBgP8+bzv2PJr24gn/N38EkrxJy5NzDjxHnksg7KKwrxlfyb5Qm/0hq0JlIbY/3rT/H0vV8l1bSRSA/LEMPuxSiAIUS7A851+PDpX2L2R6/C7c4BV4Hwd/zbd8DFamNsWf8Wj/3sy7hOjjM/+wMmTDmCbNJvjkqPuQnlhfuU8pB2CCscYvmf7mLZb29FSIEViqOHyDZmg1EAQ45CCC6damLqYWdy1kU3kagfSzZdKuuud+EvdcxTHpFYjGTLdrTyqBk9jmw68Dv0eL4ywn34ochw3G+//ez91/POcw8TSYzsngfDFaMAhijSsskkd9A4fjJnX3Irkw6cRbowQ8vOTrnu1+ndj1FKIe0QCIHn5ktk9fUl3KfxtCJWE2fL2hUsvWcBTf9aSbSm78lIhl2LUQBDGL/STgohbU4573qOOnE+uZy/RqebUGGpY9166IO1fE9NTsoN92mlwJJE4hHeeuohnlv0TdzcwKQjG3YdRgEECCFot5kZOt5p32z2yGbaOOL4izh17rexQkUbcSpMGS5nTKUe/0L7ba0dXvz1jbzx13sJDbX220ENR8BEH4qoegUgpYXWCsfJoZQDGqQVwrYjSCmHRj3+YCtuOtnEnpNnctanb2fsnlNIpzu24kLv4bjiY+XXIehd+CO1cVq2rOepexewYYi13xbB81VODuU6gP98ZSjSvsuxmqlaBVCYDTKZVkKhKKNHT6K+fgJCSFpaNvHB9nU4uTTRWH1FefS7kuJiHKd96kamH30W6XQegrbj/U0c2nlMD8KvFRqI1sb45ytLePrnQ6z9dvB8nVQrVjhKYvwkYo0TQAiyOzaT2rwON5cmFB86z3cwqEoFIITE8xw8z+Womedx9NGfYsIe0whHEgDkcim2bFvDy/94kJdfXAwCQqHokLAGCu3LXSfLsadfyQlnL0QpcEqECvuaONSdx7+jUKdflkyGbV599H9Y9ruh1X7b70qUR7kO+3z4E+xz0oXU7TUNK1YDAtxsiraNa/jX0gdZ//fFIARWKFyVm5CqTgEIIfA8l1AowgVzb+bww8/AccFx/T3uGv8FCoVC2CFY+eZSFv/qGlpbtxDbDSW3yvsOwW69VBP7zziV0z/dUZCzECrsS9ON9p89hPuK228/fd/XWPvS0Gq/LSwbJ91KuKaBIz53E3sedwaeA14+j9JeYRBWOIyMwOZlT/LajxfipFp8BTYEvsPupOoUAIDnuVz2mZ9yyCFzaGlLI4L97RSVtVJaoZQinojzwQfrWfyrhbz79jNDqjtPoSR3/ZhJnD7/FvadfhzpQknurqHCPgh/xzE61ebf/ParPHnvAnYMpfbbQUp1vq2JxgNmcuQXbqNunwPItaURsnA/OqIdSiu0UkRGJfhgxcu89N/z8b+DZNC/y25EDvYF7E6ktMhkWjlx9ud84W9NYVl2MKN2blMthERaNul0hvpR+3DZv/8fx8/5HOl0s5/lVpQ0M1gozyUaH0WyeTO/+Z/5vPTne4gkogjbQgfWDFQi/J3P35HVp0BKwjVx3lyyiEdvnUfr1nWB8LsMtsAIKUEr8m1N7HvKPE644ZfUTjyAfFsKaVtByLRzqFNIibRtsjuSjJlxFFM+8WWcdFv7TsxqoYosAIHWHpFInK986U/U1o3F9dx2Z1FPHvRCHn00FuYfLzzEow9/k3w+QyRSM+iNOYD2DLtsuoVDPnQBJ130XUKRGnKZoEZ/Pzz+ntfRfvv5X3+HlUuGVvttYdl4Wb/d+CEXX8/+Z8zHyeQ79jN0/a5dn7HWYFm42STPfu0s8s0fIOzQkIhg7A6qRt1JKcjn00zaZyYNjRNwPKdb4W+nyBpQaFKpDEcddz6XXfkrxo7bn3SqKWj6Ibp+crdS6JYbr2nkzeceZPGtF/DBxreI1cbxtG+eVyz8gOd5RGsTtG5byx9vncebf/sFkZpRMESq9gjLJt+2g/iYvTj+P+9nykfnk0+m0Up1Ev5idvaLCJTnEG4YRePUY/By6XYfSzVQPd8UgVIe48ZNwbJoX8P3ZPoWvywCgbAsUqk0E/eaweVfXsyhM88lldzun33QXxrtdxSuHc0HG1bx0K1zWfnCI8RqYujAQVdqTisl/P5YTawuzj9ffoLf33Q+W9a+QqxutO/lH+TZUQiJEJJcywdMPOo0Zn/rIUZPPZpcSwqkRckGLHS/7NHaj6Im9jrAfy8GV5/vVgb7rd3thMLxnuPfwbHuPOhS2mSzGexQDRd+5kecce7XcZ0srptrbwE2mPh982rwXIfH7/kSS3/9X1i2xCrqHNT5u3URfuUhQ2HsSISXfnM7f/7xFeQzQ6dqTyHE52STTJ+7kGMX3EMo0YiTSkNhs1SfdkqCFY52HlQFVJ0CaG3dstOx3oSfLi+UlBae8shms8w5/Qtc/O//S6JmNNlMM5Y1+EpAKw9pWUTidbz82J088sNLSbVsJJqI4XluhzVQHO7TKmi/HSeXbuLPP7qcfzx8K6FoDdYQaczhh/jasGM1HHvV3Rxy0dW4uZy/mSnIgej6rKD0sqfULJ9r3tbt70YqVaMAtNbYdpgNG1aQy7mBqVhipu/6wW6sgULTj1RbminTZvPZ//gN+x14Asm2DwITdbD9AhqtFPG6Mfxr1dP85ubzWffm08Tr4v5MJ/zaAFqp9tkv1pBg05p/8Mh/n897rz5BrG4MfpehQV7vC4GQFrmW7TQecCRzvvkQex59GtnWdHv4rzfLrcfEJynxXEXLu8uRVghU9ZgAVRQF8IXWyWe5/IpFTDnwGNKZTEczS8o0HUu8UO0lt7THX/9wE88vuZtweOjUu5PSxs1nQAgOnjOPqcdfQP34ydiByes4OVq3rePt53/DG0vuQ7n5IdN+W0iJ9jycTBv7f2Q+Mz79DaQVxcmldqqP0JfEJ6U87HiMlrVv8NI3zu9UE6EaqDIFIMnlUuy731Fc8YVFeJ7GU0FTywpj5V2PFZfceu3F3/H44hvIZZNEorVDKlSYS7cSidcxao/9qWncExCkdmxkx6Z3yKZaiMRrEcIa/Fkf3+R3symkHeawT9/A5FPnkc/kfaXatUpxb+G+EmO0Vn4acCzKsu99hg9e/Tt2vG5IKO3dRVUpAPDX7+l0M8ce92k+ecH3yDserpdv1/wVmY7QZYNM0J2nNsam9at45IGr2bTudeI1jX4yzRDwLgnpJwm5+Wy7YpLSxg5HENIOwnuDfZ1+xCXf1kTdXgdy1OdvY/RBRwRZfTtXKe6L5dZesiweYtW9N/Le739CqKahqoQfqlABQIcSOPiQ0/nEBTeRqBvjd73p4kWuSPgLA0VQcisaI5tt48+Lb2D5C4uJxodWSSwR1P4DIEjzHQr463lNvq2ZvY77GEd+9ntE6kaTT6UQtt0nM7/rs1Keix1P4KRbWHnP19n0zCOE4nVD5h7sTqpSAUCHEhg7djKfvOhW9j9gFqmk3/cOISoS/lLHCt15QhGbF5bcw98f+T5oTSgcHxJLgqGIsCy8fA7tOUz/5NVMPe9LeI6L5/he/lLKtlczPxgHHY7RUF2c5ndWsOJHC2h9byXh2lFVN/MXqFoFAEF3nnwKKW3O/Pj1HDfbL7nleUXdeSrwA3R9GX3/uiaWiPLuquf44wPX0LJ9PdGE6XzbFWHZOKkWog3jmPm57zNx1snk2zIo6FSvEHp3+pVS3irIDrQTEf615CFW3ftNvFwGO1aDruJnUdUKAArOMY9Mpo1Zx13EWZ/4NqFQnFyuSxVeKhP+4pex0J2ntXkzf3rgq6x546/EE43+76vQ7OxEEMbLtW1n3MHHM+vzt5GYsA/5tjRYVq+WVjkzv/I8rGgMpRxW338j6/50L3YsgRhKJcsGiapXAECn7jz77DeTT8y7nfETO5fcqkT4S5bK1h52KIqQmqd+fwsv/OVO7FB0yCTZDAZ+azQHN5NiyhmXcei86xFWCDeb6TD5u97LCsN9yvMI1cZJbVrPijsXsH3Fs4Trhk7JssHGKIAi/DTfVmLxBj4+90ZmHHUWmXTeD/F10xyzknVp+67CeJg3X/4jT/zyerKpZiLxuqpbEgjLxs0ksSIxDp//bfY7+XzyqVzHRh4oz8zvZkzBsgrVxtj80hLe/Mm1ZJu3EkrUV7XJ3xWjALpQXHLrwx+5kpM/GpTccnOdQ4V9Nk2D7jw1MbZuWMOffnE1G//5ih8qrIpZKcjqSzbRsM90Zn3+NkZPmUE2mW6PTPQnsUcL0MpDhMLIkM27v/0f1jzolyyT4Qjaq05rqzuMAihBcXeeAw8+lXPm3UxdwwQyxd15ur6MFb6wnucSjsVx8mmWPPhNXn9mEZF4fVCpdmT6BQph0HyqhUnHn8eRl91IKFFPPj0wWX0a0MrFTiTIt27njbu/xqbnHiVU2zBkSpYNNYwC6AFp2WRSOxg1ZhLnzLuFyVOPI50KSm51k4xSyQvrd+exCEVDvLLkFyz97ffQnkcoMvJChcKy8XJp0JqD5y5k6tlfwHUcv1R3N5ZVZVl9Go0iXBenadWrvP7jBbS9/zbh2sZg1jeveSmMAugFvzuPv+nk1I9fy7EnX04u5+J5TseSoJzEoW73ovtJONGaGOtX/4M/37eQHVvWEqsZOaFCYdnkk83ER09k1hU3s8fhs4NGpF0UaR+XVUophGVhx8Ose2IRq37xXbSbx4omzHq/F4wCKIPikluHH3cBZ5z/XUJRv+SWsDuHCqEHYe9hjOe5RBJxkq3b+Ov91/LOq48TqxnmocKgG0+utYkJh53IrCtuITF2T3LJEll9fQivgh9itWIJlJtl1X3fYd2f7yM0hEqWDXWMAigbgZR+d549Jh3Gxy+5nQn7TCWd6tKdpw9Zg4V/e8rDDkWQluD5R+/gpT/+ECsUxrKHRr39SvALdzi4uTQHnXUFMy68DpC4uaxftDQY162ZX4YfQHke4bo4be+v5fUfL6Rp1YuE6xpNiK8CjAKoECltctk2ItEazrjwv5hxzDlk0nn/pesmVFjqWLczm1ZoBNGaCG8v+zNLHvhPMm1NwypUKC2bfKaNULSGIz/zXfadfS75VK49nNoXM79TLr9WCAR2bZRNLzzBG3dfR66liVCizpj8FWIUQB+Q0sJzHfL5NMeecgUnnnMdGgvHye4UKmz/f7p/2UsmDimPWE2M7Zv+yV9+voCNb78wpHrulUQIhJTkWptonHwoR3/+dkbtN41cW5pCW/NKhL/UMeV5yHAEYUvWPHQH7zz0Q2QobEJ8fcQogD4iAgdWJtnE5Okn8dFLbqZ+9J5kUh1de6Fvwt8RKvQIRWN4bpanF3+HN568j3B0aK5vC+HLfKqF/eZcwJGXfgc7WouTSfm1+iq0hEodU55LKJEg27yNFXdfx+YXHyNU24hgGPtJBhmjAPqJ352nmbpREznzkpvZ/5DZpUOF/fFw2xbhaIgVTy7imQe/O6Qq9kBRiA/BoZ+6loM+ejlOzg/xCWlVtJW65P0I6iyE6+J88MZLLL/zGlKb1vq7+IbIPRiuGAUwAEhp4zhptIbZZy/kmNM/j5N3cQMBqFT4ux5rLzRSE2PjmldZ8vMFNG1cQ3QIhAr9EN8OasZNYtbnbmbCYR8i15pBBxGA7hye5d4PHYT4rFiY9x67j1UP3Ij2XBPiGyCMAhggikOF048+j9MuupFwvJ5cOo0sEfLqS6ZbIVSYSW7nyfu+xrv/+AORmlGDkuVWyJbMJZuYeMSpzLr8ZuKjJ5BL9ZLVV8FSQAchPi+f4s2ff4v1f11EKFEXVDUyJv9AYBTAgCL8QiPJJsbvPZ0zL72NCfvNIJ3MIEVRKasyN7R0+ncwTinXb80dsln2xx/y8iM/QFr2bm3NXajN7+WzTDv7ixxy/kI0wg/xWRVm9ZX67gSFO2rjtK5fw/I7F7Dj7WV+iE8NYSfoMMQogF2AHwZLYkdinHLht5lx/PndhgrLL2yh248VZvtIbYx/vrKEpb+4lnTzViKJXd++XFo2+XQr4UQDR/3bjUz60FnkUlk02vf0s7NglzrWraLTCqQgVBPl/af/yBv3XI+TbMY2Ib5dglEAu4jCXncnm+LIUz7Lhz/xNYQMk8+XLkXes/D7R0qFCqM1cZq3rGPpvQvZsOrZXRcqbC/c0cSYA2Zy9BW30bDPAeSSaYQl0YVEKOh7Vp/ysCJ+z4LVD97KO7+7EyscRVZxzYRdjVEAu5BC85BMcjv7TD2B0y69jYZxe5NJZpBW997xTsdKCX+RMBVChUo5vPjgjbzxl3sJxRLIAax244f4PPKpVvY/eR5HfvpbWOEETtCVtz+JT4VjynMJ1SbIbN/M8p98la3L/upv5AEwIb5dhlEAuwFp2WTTLdTUj+fUS25i/yNOJp3sHCqE7tb93Qt/4VhhaRGOR3jrqcW8sOhbOLkM4VhNv5cE0rJxsimkZXP4RddzwOnzcTN5v26iJUtYKhWG+7RGa02oPsa25c+x/K6vkt66jlCNCfHtDowC2E1IaeE6OZTncOzHr2bWR7+E63h+X7tuY+U7m/29xcqjNXG2rF3BUz+7mqb1q4jWNAZNQSt/zIX227V7TOaYK25h3PSju8/q68MeCKU8v1BHLMTaR+9h1SK/crIVjRvh300YBbAb8UNnmkyymQNnnc1Jl3yPWE0j2Yzfk6A74e841vs62lMu4XiCXKqZ5+7/Ou8+9zCRRGU9CQq99vLJJvY+6kxmffYmIg1jcVIVZPX1MkZ5LnYsgZNrY8W93+D9Jx8klBjZBVGGIkYBDAJS2mRTTTROPJBT/+129jjgcDJtmaBFmeiz8BeOaeUh7BB2OMTrf7qLV35zK0JIrEis15lVSAvPyaHcPAef+2VmnHcVnqfwnNzAZfUpP6uvee0qXrvraprffd2E+AYJowAGCWnZ5LNJbDvCCRd+g4PnXEQ+66CU22nHXF8Th/wKOZpobYx/LX+KZ392LammDUQSDd36BQohvmhtI7Muu4m9jz2NXJsf4ivun1iJmd8psUf5vopQIsK/lv6OFffegJtNYsdqjck/SBgFMIgIaaE9l3ymjUNOupTjL7wBaUfJZ9N+lAAq3kC0U+KQ5xKuSdC2bQPP/WwhG1YsJVrbiNa6Y7YtCvGNPegYjv33W6nbc7Lfi88qXfWoUo+/9jxkJApCsWrRTbz76N1YkaHTQblaMQpgsAmEL9vWxMSDjuGkf7uVUXtMJpNMlwwVViL8HevtQnzd45XF32fln+7GjsSRhWpGnkc+08aBp87niIu/gbSj7SG+Uucv5292Fn6XUE2C1NYNLP//rmHra08GhTuKlJBhUDAKYIggLZtcupVYbSNz5t/E5FmnkU0Wmd9QkR+g0xiKQoWJCO8+/Tteuu8G3FwagUDYIY68+AYOOGUe+Wze31cvO2f19fQ3u702/BBfuC7G5leeYvlPvkpm+0a/C68x+YcERgEMIYS08NwcnuMw8+wvMfPj/4Hnad8BV6I5ZuWdcX0HXKQ2zvZ1q3j2zq+gnBzHfeEHjD3wiPba/LrLNubyz1/0U3mIUAgrHGLN7+/irV/fCkJgRUyIbyhhFMAQozDb55JN7DfzTGZfehOx+rFk06nOocKKhb/jmFJ+YY1M83aUckk0jieXTu+sZPoY7tOei5VI4KRaeP1n1/P+0w8Tqhla7dENPkYBDFGkZZNN7qBh/GRmf/YWJk47mkxbUfecMmfmUsc0vkde2CFA4Hn5nWv19Tmrz2+/vWPNCl69awEt61aa2vxDGKMAhjDFabhHX3g9B58yn3w2j1Jej6FCKFOAtfbH9dbkpNT5uxzza/P77bfXLXmIFT837beHA0YBDHEKG3Fy6TamzbmIYy72N+LkM0VLgjJN9f6EE3s6f6H9ttYObz5wI+8+5rffHsgNSYZdg1EAw4GiUOH4KTP58OW3MWrvA8i2pRF2Uftyeg7HUeaYSiwJ5XmEa+MkN6/nlZ8sYNsbzxIZ6tWLDe0YBTCMKGTqRRINHDf/RiZ/6CyyqSxa9xwqLGumr9CpWHDmhWtjbPzHEl6727TfHo4YBTDM8EOFfjmuQz/2RQ7/5EK0B24+16njDpQ/01ca7tPKQ4bCiJDN2w//D289dDvCCmGZ2vzDDqMAhiGFgpzZZBN7H34qx112M4lyCnLSNzO/k/B7fvvtXOt2lt/zNTY8b9pvD2eMAhjGSMsml9xBzdhJfOhztzDxkOPItPldd4UU3Qp/qWPlZfUpwrVxPlj9Kq/etYBW03572GMUwDBHWjZu0JTjiAuvZdoZl+PmnPb25X3x+O80TiuwLEKxMGv/sogV9/vNSWxTm3/YYxTACKC9LVe6hf0/fAFHzf8OoWgt+UyqvU1ZX8N9WvlNOJSbZcUD32HtE6b99kjCKICRQtGW3tGTD+W4K/zGnNk2v2pvp1BhuRuIlEeoNk7bhrUsu2sh20377RGHUQAjjOLW3Edd+l/sN/scvzW3KmrN3YvHX2mFEIJQbZQNLzzBqz+9jlyrab89EjEKYATid+5xcHNppp11BTMuuA6QuPlspw0/UEL4PQ8rHIGQ5K2H7uCth38YdCLafZ2HDLuPqlEAQlpBG+ng6xaV4x55aBASIQS51ib2OOxEZn3uFhLjJpArlCOnhNNPa0KJKJmW7bz60+vY+NJjhGsbg18q2k2HEUihCqMQ/g2pFmU34hWAnyGnyWeSQV89fwdcfx7wcBADofH9AkH33vjoPZl1xc1MOPwUtKuC4qOdhV/akq0rn2PZTxaQ3Bi031begKz3h/o9a99l6TogJFa8xi+KMsIdnfZgX8CuREqLfD6NQDLl0FPYd9oc6sfuCxry+VS7ciimpzTa9jElnGgld8uVOq8ocbzU+bpeSzljuhknLAs3l0Z5GuXkwQoDXXoOSInnuXj5HIfM+zp2LIHyvG43AvV4DcGYsu5lGddf8p6VeT7t67meox1aIyMxkBb5retpe+1p2l5+Ep3LIuOJEZ3dOGItACktcpk2Ru9xAB+58Lvsc+CxIH1LVgvfCtb0ISYuuhzX/r8rybcv9Xd7/FxP11LuuQIpyGfygXlQ+vx2LNJ+n8rq5NuNwO6kDEWXsbrEvezyHboeq/haujzjUmPaz6ULitA/mFz1KhvuvIHMOyuwEnUjdkkwIhWAEBInl2bMngdxwZX3UTNqLOlUpvBbSnXc6U+K7E6zaTm78co4fznn6/F6dxojwOrcnbjr+ZVS/tE+JA51e727cCtyRefr9Z4J30ckQNbE8ZIt/PObl5FetQwrXjsilcDIUwBCoJVCWhbzrvot4/Y6kEw63Wnv/MC+jN0rk+LPDeTL3mdlsqvP38v5dpXw9095lx6jXReZSJDfvJ53F5yHyqTAshhp+Q9ysC9goJFCksu0csgxc9lj3wNJdxH+nehFAIrHdRoDJYWfCoS/9/N3fqlLnp/uX/ZiyhHgcs/fdVyp83X7XcsU4Epm/q6U9V17GSNsGy+VIjJpHxo/ejFeug0hR5y4jDwFoLXGDkWYcuhpOI5Gdpf8Ehzr++zX1X3Yzfm6/KxEgPs0uxb9jR6vpUIB7oslUfK7dnP+TtcykGZ/l+vo9lpK3G9hSVReU3v0KchYzYhMfR5ZCkAIlOcQTYyifsw++M7bjqffpxe23BeqXOHZBefvNLZc4SljTF/O3065yqqXMf0+fwX3o+u1IAQ4HuFxexEaNSYIEZYy34YvI0sBABqNZYex7IhfpVbQ48zcTkUvVGVOP7oc6/Fa+jO79kd4+nH+YvptSfTz/J3G9sOS6HgO2q+ebIcYaet/GGkKQGuEtMhn2simm9vXbP0xTXd+YXsX/n4JT4kxA2r6lis8FZx/l1oSFZ5/IJRh8X0TwsJLtaFSbSCt0hc4jBlZCgCwpE023czm9a9jh/2NLdAH4elCb8LfToXC2evL3YfzF8aVdf5yhaeP5x9wn0c/zl9MWderFSIiya59E7d5G9IOwc5PZFgz4hSA1hpp2bz5woN4nkYI0SG2/XKi9Sz8lZi+/RKebs5fTL+cdAPkRKPLscGyVArX0dP1lrofhV8IoOkvvw5+ObKEH0akAlCEo7WsX/0cy5b8L4m6KMrz0FqV9bL05vEvNRv2Jpy9n7/0y1iupaJ7uob+nr9CS6XHaxmgZUS5lkq319Kb8CuFdh1Co+M0PfYgbS/8FStROyKjACNyL4BWHuFoDU8/fCOhcIzDT74IxwE3nw8y3WhPjd1JOHXXl0W37yDsJDyaTsd2+mzRhNHtmG7OVc75yz5fmX9zl19vOfesD9db7v0QXT9LkYIQHQeFlMhoDBGFpsceYeNdNyCjcbQaebM/MAIzAQsIAVrh5DNMO/oTHH7yZ2jc4yDscMR/4KLLDNGHtWpFnx2gmb/9mOz5fOVcb4/XUsaYfs/WJf5mpfejnO/Z4/V2MftVLkf+/XfY/ugDND3xa2QoHDj/RqiYjFgFACAEAkEu3YIdiTN6jynUNu6NtK2dZo+ulPxdqXVub5+h9ItW/LtOq8tu1rndrUC7Hus0toc1c7fX2c119HQNnT7fn79Z6ng396238/YUUSj5PQRo5eFs20hu3Rq8dBKrpi740AgWkRGtAAKEtNDKw3WyKM+l5KsxAHeh8GL18M7uNnbLNZR5z4bSfekZv36CjETb35mRzoj0AXSl8CBD4TgjLZPLMLBorUGrqhB+qBIFUMCvZjvYV2EwDB1GXBjQYDCUj1EABkMVYxSAwVDFGAVgMFQxRgEYDFWMUQAGQxVjFIDBUMUYBWAwVDFGARgMVYxRAAZDFWMUgMFQxRgFYDBUMUYBGAxVjFEABkMVYxSAwVDFGAVgMFQxRgEYDFWMUQAGQxUjQbuDfREGg2Ew0K4EkRnsyzAYDIOByEigJSjYbMplGgzVQdAriRap0duCStlGARgM1YEWAjR6mxTI9cOhZYPBYBhIBAK5Xgr02uCIsQAMhuog6OKm10qtxargoDEDDIbqwHf6abFKKtQK7fdBMjkBBkN1ILVWnkKtkDIXeQvYEvTMM8sAg2FkowNZ3yJzkbdkS8vyZuAN4VsFajCvzGAw7HJUIOtvtLQsb5YAQotnfK0wghuhGwwGQGuE8GWeYN3varHEl31hDeq1GQyGXYyw0NqXeQIFkIyPWaaUtw4hBGYZYDCMVBRCCKW8dcn4mGUAEubYrFuaFUI8LoQEtFEABsOIRCshJEKIx1m3NAtzbAnj/KQAoX/py74w4UCDYUQiJFr5sg7AOC1hsQeI5oPGP6uVfgMhBeAN5mUaDIYBx0NIoZV+o/mg8c8CAhZ7wWw/x2LpUhf0vUL42wQMBsNIQhPI9r2+rM+xoCP9VwC6ZsKUsbYOvaURo9rThQ0Gw3BH+5t/9A5XOFOTm9/ZRiDzsmPAXCu5+Z1tWvNTIaUwzkCDYaSglZBSaM1PfeGfa1FihpeAjo+dPj4s9SqNqAMtMFaAwTCc0SC0QLfmlZiW3rZyC75MK+i8AUjBXJnetnKzRvxISCmNFWAwDHe0ElJKjfhRetvKzTBXUpTr03V2F4Corz+sjmh+BULsidYas1PQYBiOKIQQaL2BbHhGS8vyVnzTv93L31WwNcwVLS3Lm4UW1wlhfAEGw/BFKyGkEFpc52/6myvoEuLrZn0/14LFXv34aY8JYZ2hteuZfQIGw3BCe0LYltbe4y1bVp1ZkOmuo7pz8ElA148/aJLAelVDXaA4zFLAYBj6KD/sR6vGO6Jly+p1FDn+iulOoBUgW7asfk9ovmgcggbDcMJ3/AnNF1u2rH4PX85Lym9PM7oHc+wdW1f+UivvTiFt23QRMhiGOtoV0ra18u7csXXlL2GOTQ+p/b3F+AUgmTlT1r+f+qsQ1mytPReEPaDXbDAYBgDtCmHZWntPteyVOJVlyxT+zN9tbn85ST4SUInxh44L4TyLkFO09oxT0GAYUmhPCMtCq3ccQsentry+lR5M/wLlOPUUYKW2vL7Vs/RZGrVFCGmBNjsGDYYhgfaEkJZGbfEsfVYg/BZlFPcp16vvAVbbxrfexhNnaNgihGWUgMEw6Pgzv4YteOKMto1vvY0v/GXJZiVhPQ+wW7atfA2PMzR6U6AEjGPQYBgUtOsLv96Exxkt21a+BvTo9OtKpXF9F+bYLdtWvqakd5LWeo2Qlg3aqfA8BoOhX2hHSMvWWq9R0jvJF/45NlDRhNyHxJ6lLsy12jauXu14ag5a/11IOxQsB0wlEYNh16JBe0LaIbT+u+OpOW0bV6/2M/2WVmyN92erb7DOmBmqn5C+QyCv1GjQykQIDIZdgvYQ0hIINOrHLZvjV8EyhwrW/F3p717/9jBDw4Rpl6D5f0jZqJXn4XcaManDBkP/UaC1kJaFUk0IvtK8edUDwe96DfX1RH8FVAEC5lrNm1c9oJQ4Rmv9qJC2hRAycBCaZYHB0Dc0aBchpJC2pbV+VClxjC/8cy26ye+vhAGs9tOx26hhwsHzQX8bIff1Gw9rN1gWmOpCBkPvaN+nJmw/5Ua9B+KbzZvfvM//demdfX1hoAWyYFGour2mNwqHq4AvCClHa6UAZZYGBkP3KL8/p7SElGiltgN36RB3tL6/soki+RqoP7iLZuQODdW412F7eq57JVpfLqQci9ZorQoaTmKUgaG6Uf5OW2EJIQVCoJXahhD3WLb946b3l2/whw3crF/MrjTJhV9/zL/o+NjpE0IW87TWn5ZCHo4QaK3wS47pYsvALBMMIxlN+0wvLIQQvrtMo7R6TQhxv+OxyK/fB4Hg97ihpz/sDmHrpAgAWT/+4DmgLwB9mhBiMsEN8MOIGjp2MBX3LTCKwTCcKK69V3iXJUL4pTqEX21Pa70WxBMgHmzZ8uZS2s37XSv4BXanUAm/G0lRssKkSdFR+ZqZWquTtOYE4GBgohCyfVngKwX//wyG4YMI/usQMe07wjYCbwrBM0LIv+8IJ5exbl2243NzbFi625LqBmNWDSyCraJr5lL9pMMaVDZ/kJRyhlBquob9NXpvgRiroU6g46YWgWFoo12NSPvluPQ2gfiXgHe1lCuVUitkNLy6Zd3y5s6fmWP7TXp3/Yzflf8fRTlUuhkDpVgAAAAASUVORK5CYII=" x="0" y="0" width="256" height="256"/></symbol>
+
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M5 3h4v8a3 3 0 0 0 6 0V3h4v8a7 7 0 0 1-14 0z"/><path d="M5 8h4M15 8h4"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2h5"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3"/><path d="M16 7l3 3"/></symbol>
+      <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-closewin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="10" rx="2"/><path d="M9 13v3M12 13v3M15 13v3"/><path d="M12 16v5"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M3 21v-5h5"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h4M12 12h8"/><circle cx="10" cy="12" r="2"/><path d="M4 18h12M20 18h0"/><circle cx="18" cy="18" r="2"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+      <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 18V7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v2"/><path d="M3 18l3-8h17l-3 8z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+      <symbol id="i-signal" viewBox="0 0 24 24"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-windows" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="3" y="3" width="8.2" height="8.2" rx="1"/><rect x="12.8" y="3" width="8.2" height="8.2" rx="1"/><rect x="3" y="12.8" width="8.2" height="8.2" rx="1"/><rect x="12.8" y="12.8" width="8.2" height="8.2" rx="1"/></g></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="glow"></div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="ZetLoad">
+        <svg viewBox="0 0 1024 1024"><use href="#logo"/></svg>
+        ZetLoad
+      </a>
+      <nav class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#neden">Neden ZetLoad</a>
+        <a href="#nasil">Nasıl Çalışır</a>
+        <a href="#grafik">Hız Analizi</a>
+        <a href="#rehber">Rehber</a>
+        <a href="#sss">SSS</a>
+        <a href="#guvenlik">Güvenlik</a>
+        <a href="#destek">Destek</a>
+        <a href="#hakkinda">Hakkında</a>
+        <div class="lang"><button type="button" data-lang="tr" class="on">TR</button><button type="button" data-lang="en">EN</button></div>
+        <a class="nav-cta" href="#indir">İndir</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="container">
+        <span class="pill"><i></i> Torrent + URL indirme, tek uygulamada</span>
+        <h1>Her bağlantıyı <span class="grad-text">hızla</span><br>indirin.</h1>
+        <p class="lead">
+          ZetLoad; torrent dosyalarını, magnet bağlantılarını ve doğrudan indirme URL'lerini
+          modern, sade ve hızlı bir arayüzde bir araya getirir. Klasörlerinizi torrente çevirin, dosyalarınızı ve indirmelerinizi şifreleyin.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#indir"><svg class="i"><use href="#i-download"/></svg> Ücretsiz İndir</a>
+          <a class="btn btn-ghost" href="#ozellikler">Özellikleri Keşfet</a>
+        </div>
+      </div>
+
+      <!-- Kaydırılabilir uygulama ekranları -->
+      <div class="showcase">
+        <div class="sc-track" id="track" aria-label="ZetLoad uygulama ekranları">
+
+          <!-- Ekran 1: İndirmeler -->
+          <article class="slide active" data-title="İndirmeler">
+            <div class="win">
+              <div class="win-bar"><span></span><span></span><span></span><b>ZetLoad — İndirmeler</b></div>
+              <div class="win-body">
+                <div class="addbar">
+                  <svg class="i"><use href="#i-link"/></svg>
+                  <span>magnet:?xt=urn:btih:… veya https://ornek.com/dosya.zip</span>
+                  <em><svg class="i"><use href="#i-plus"/></svg> Ekle</em>
+                </div>
+                <div class="item p1">
+                  <div class="item-top"><div><span class="tag t">TORRENT</span>ubuntu-24.04-desktop.iso</div><div class="speed">412 Mbps · 2 dk 14 sn kaldı</div></div>
+                  <div class="progress"><i></i></div>
+                </div>
+                <div class="item p2">
+                  <div class="item-top"><div><span class="tag u">URL</span>proje-yedek.zip</div><div class="speed"><svg class="i"><use href="#i-lock"/></svg> 186 Mbps · 4 dk 02 sn kaldı</div></div>
+                  <div class="progress"><i></i></div>
+                </div>
+                <div class="item p3">
+                  <div class="item-top"><div><span class="tag t">TORRENT</span>belgeler-arsiv.rar</div><div class="speed">Tamamlandı</div></div>
+                  <div class="progress"><i></i></div>
+                </div>
+                <div class="opts">
+                  <span><svg class="i"><use href="#i-gauge"/></svg> Hız sınırı: 500 Mbps</span>
+                  <span><svg class="i"><use href="#i-signal"/></svg> Hız kalitesi: Çok iyi</span>
+                  <span><svg class="i"><use href="#i-lock"/></svg> Şifreli indirme</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ekran 2: Torrent oluştur -->
+          <article class="slide" data-title="Torrent Oluştur">
+            <div class="win">
+              <div class="win-bar"><span></span><span></span><span></span><b>ZetLoad — Torrent Oluştur</b></div>
+              <div class="win-body">
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-folder"/></svg><span>C:\Kullanıcılar\Ben\Belgeler\Proje-Klasörü</span></div>
+                  <small>Seç</small>
+                </div>
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-file"/></svg><span>128 dosya · 2.4 GB</span></div>
+                  <small>Torrente hazır</small>
+                </div>
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-shield"/></svg><span>Dosyaları şifrele</span></div>
+                  <div class="tog on"></div>
+                </div>
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-key"/></svg><span>İndirme şifresi: ••••••••</span></div>
+                  <div class="tog on"></div>
+                </div>
+                <div class="win-btn"><svg class="i"><use href="#i-magnet"/></svg> Torrent Oluştur</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ekran 3: Hız grafiği -->
+          <article class="slide" data-title="Hız Grafiği">
+            <div class="win">
+              <div class="win-bar"><span></span><span></span><span></span><b>ZetLoad — Hız Grafiği</b></div>
+              <div class="win-body">
+                <div class="mini-top">
+                  <div class="mini-tabs"><span class="on">Dakika</span><span>Saat</span></div>
+                  <span class="badge" style="color:#2dd4bf"><svg class="i"><use href="#i-signal"/></svg> <span style="color:#eef2fb">Hız kalitesi: Harika</span></span>
+                </div>
+                <div class="mini-stats">
+                  <div><small>Ortalama</small><b>833.3 Mbps</b></div>
+                  <div><small>En yüksek</small><b>990 Mbps</b></div>
+                  <div><small>En düşük</small><b>410 Mbps</b></div>
+                </div>
+                <svg class="mini-chart" viewBox="0 0 400 130" aria-hidden="true">
+                  <g stroke="rgba(255,255,255,.08)"><line x1="8" x2="392" y1="10" y2="10"/><line x1="8" x2="392" y1="47" y2="47"/><line x1="8" x2="392" y1="83" y2="83"/><line x1="8" x2="392" y1="120" y2="120"/></g>
+                  <path d="M8 63.2 L42.9 39.3 L77.8 32.9 L112.7 29.3 L147.6 31.1 L182.5 37.5 L217.5 82.4 L252.4 69.6 L287.3 43 L322.2 32 L357.1 29.3 L392 33.8 L392 120 L8 120 Z" fill="url(#areaG)"/>
+                  <path d="M8 63.2 L42.9 39.3 L77.8 32.9 L112.7 29.3 L147.6 31.1 L182.5 37.5 L217.5 82.4 L252.4 69.6 L287.3 43 L322.2 32 L357.1 29.3 L392 33.8" fill="none" stroke="url(#lineG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ekran 4: Bitince -->
+          <article class="slide" data-title="Bitince">
+            <div class="win">
+              <div class="win-bar"><span></span><span></span><span></span><b>ZetLoad — İndirme Bitince</b></div>
+              <div class="win-body">
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-folder-open"/></svg><span>Klasörü otomatik aç</span></div>
+                  <div class="chk on"><svg class="i"><use href="#i-check"/></svg></div>
+                </div>
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-closewin"/></svg><span>Uygulamayı kapat</span></div>
+                  <div class="chk"></div>
+                </div>
+                <div class="row">
+                  <div class="l"><svg class="i"><use href="#i-power"/></svg><span>Bilgisayarı kapat</span></div>
+                  <div class="chk"></div>
+                </div>
+                <div class="row" style="display:block">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <div class="l"><svg class="i"><use href="#i-gauge"/></svg><span>İndirme hız sınırı</span></div>
+                    <small>500 Mbps</small>
+                  </div>
+                  <div class="slider"><i></i><b></b></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="sc-ctrl">
+          <button class="arr" id="prev" type="button" aria-label="Önceki ekran"><svg class="i"><use href="#i-left"/></svg></button>
+          <div class="dots" id="dots"></div>
+          <button class="arr" id="next" type="button" aria-label="Sonraki ekran"><svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+        <p class="sc-hint">Sağa-sola kaydırarak uygulamanın diğer ekranlarını görün.</p>
+      </div>
+    </div>
+
+    <!-- İki yöntem -->
+    <section>
+      <div class="container reveal">
+        <p class="eyebrow">İki yöntem, tek uygulama</p>
+        <h2 class="section-title">İndirmenin <span class="grad-text">çift</span> yolu</h2>
+        <p class="section-sub">ZetLoad adını iki indirme türünden alır: torrent ve doğrudan URL.</p>
+        <div class="ways">
+          <div class="way a">
+            <h3><svg class="i"><use href="#i-magnet"/></svg> Torrent ve Magnet</h3>
+            <p>.torrent dosyasını ekleyin ya da magnet bağlantısını yapıştırın, indirme hemen başlasın.</p>
+            <div class="code">magnet:?xt=urn:btih:…</div>
+          </div>
+          <div class="way b">
+            <h3><svg class="i"><use href="#i-link"/></svg> URL ile İndirme</h3>
+            <p>HTTP/HTTPS adreslerini yapıştırın, dosyalar uygulama içinde indirilip yönetilsin.</p>
+            <div class="code">https://ornek.com/dosya.zip</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İndir -->
+    <section id="neden">
+      <div class="container reveal">
+        <p class="eyebrow">Neden ZetLoad?</p>
+        <h2 class="section-title">Her indirme için <span class="grad-text">tek</span> uygulama</h2>
+        <p class="section-sub">Torrent, magnet ve doğrudan bağlantılar için ayrı ayrı programlara ihtiyacınız yok. ZetLoad hepsini aynı listede toplar ve size sade, hızlı bir deneyim sunar.</p>
+        <div class="bento">
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-layers"/></svg></div>
+            <h3>Üç kaynak, tek liste</h3>
+            <p>Torrent dosyası, magnet bağlantısı ve doğrudan URL'leri aynı yerden ekleyin, hepsini tek ekranda takip edin.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-signal"/></svg></div>
+            <h3>Hızı görün, kaliteyi anlayın</h3>
+            <p>Dakika ve saat bazlı hız grafiği ile indirmenizin nasıl gittiğini anlık olarak izleyin.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-lock"/></svg></div>
+            <h3>Şifreli indirme</h3>
+            <p>Dosyalarınızı indirirken şifreleme seçeneğiyle içeriğinizi daha güvenli tutun.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-power"/></svg></div>
+            <h3>Bitince otomatik işlem</h3>
+            <p>İndirme bittiğinde klasörü açın, uygulamayı kapatın ya da bilgisayarı kapatın. Siz beklemeden işlem tamamlansın.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-shield"/></svg></div>
+            <h3>Reklamsız ve sade</h3>
+            <p>Reklam yok, gereksiz izleme yok. Sadece indirmeniz için gereken özellikler.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-shield"/></svg></div>
+            <h3>DualGuard <small class="dev">Geliştirme aşamasında</small></h3>
+            <p>İndirilen dosyaları otomatik tarayan anti virüs sistemi üzerinde çalışılıyor. Hazır olduğunda zararlı dosyalar karantinaya alınacak.</p>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:48px">
+          <a class="btn btn-primary" href="#indir"><svg class="i"><use href="#i-download"/></svg> Ücretsiz İndir</a>
+          <a class="btn btn-ghost" href="#ozellikler">Tüm özellikler</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="indir">
+      <div class="container reveal">
+        <p class="eyebrow">İndir</p>
+        <h2 class="section-title">ZetLoad'i <span class="grad-text">edinin</span></h2>
+        <p class="section-sub">Güncel sürüm {{ver}} Windows 64-bit için kullanıma sunuldu. Linux ve macOS desteği sonraki güncellemelerle gelecek.</p>
+        <div class="sc-track small" id="ptrack" aria-label="İndirme seçenekleri">
+          <div class="slide active" data-title="Windows">
+            <div class="platform">
+              <div class="ico"><svg class="i"><use href="#i-windows"/></svg></div>
+              <h3>Windows</h3>
+              <small>64-bit • Sürüm {{ver}}</small>
+              <a class="btn" href="https://drive.google.com/file/d/1YRlnFglWOJPdkUQnF6DNmhNsSoyNdcO3/view?usp=sharing" target="_blank" rel="noopener"><svg class="i"><use href="#i-download"/></svg> İndir</a>
+            </div>
+          </div>
+          <div class="slide" data-title="macOS">
+            <div class="platform">
+              <div class="ico"><svg class="i"><use href="#i-laptop"/></svg></div>
+              <h3>macOS</h3>
+              <small>Sonraki güncellemelerle gelecek</small>
+              <span class="btn soon">Yakında</span>
+            </div>
+          </div>
+          <div class="slide" data-title="Linux">
+            <div class="platform">
+              <div class="ico"><svg class="i"><use href="#i-terminal"/></svg></div>
+              <h3>Linux</h3>
+              <small>Sonraki güncellemelerle gelecek</small>
+              <span class="btn soon">Yakında</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc-ctrl">
+          <button class="arr" id="pprev" type="button" aria-label="Önceki platform"><svg class="i"><use href="#i-left"/></svg></button>
+          <div class="dots" id="pdots"></div>
+          <button class="arr" id="pnext" type="button" aria-label="Sonraki platform"><svg class="i"><use href="#i-right"/></svg></button>
+        </div>
+        <p class="sc-hint">Sağa-sola kaydırarak Windows, macOS ve Linux sürümlerini görün.</p>
+        <p class="version">Önce <strong>Windows (64-bit)</strong>, ardından <strong>Linux</strong> ve <strong>macOS</strong> desteği geliyor.</p>
+        <p class="version">Uygulama hâlâ aktif olarak geliştiriliyor. Çıkış tarihi: <strong>29 Kasım 2026, 20:00</strong></p>
+        <div class="safe-box" id="guvenlik">
+          <div class="safe-head">
+            <span class="safe-ico"><svg class="i"><use href="#i-shield"/></svg></span>
+            <div><b>Güvenlik Raporu</b><small>VirusTotal taraması</small></div>
+          </div>
+          <div class="safe-grid">
+            <div><small>Dosya adı</small><b>ZetLoadSetup 1.3.2.exe</b></div>
+            <div><small>Sürüm</small><b>1.3.2</b></div>
+            <div><small>Boyut</small><b>89.17 MB</b></div>
+            <div><small>Tarama tarihi</small><b>30 Kasım 2026</b></div>
+            <div><small>Sonuç</small><b class="ok">0 / 63 motor zararlı bulmadı</b></div>
+            <div class="safe-hash"><small>SHA-256</small><code>40f0b2d43b1154dfb21a33694cb3ebad3be04a350c238010259a0413e3510a15</code></div>
+          </div>
+          <p class="safe-note">Bazı motorlar zaman aşımına uğradı ya da bu dosya türünü işleyemedi. Sonuç, taramayı tamamlayan motorlar için geçerlidir.</p>
+          <a class="safe-link" href="https://www.virustotal.com/gui/file/40f0b2d43b1154dfb21a33694cb3ebad3be04a350c238010259a0413e3510a15?nocache=1" target="_blank" rel="noopener">VirusTotal raporunu görüntüle →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nasıl çalışır -->
+    <section id="nasil">
+      <div class="container reveal">
+        <p class="eyebrow">Nasıl Çalışır</p>
+        <h2 class="section-title">Üç adımda <span class="grad-text">başlayın</span></h2>
+        <p class="section-sub">Kurulumdan ilk indirmeye dakikalar yeter.</p>
+        <div class="steps">
+          <div class="step">
+            <h4>Uygulamayı kurun</h4>
+            <p>Sisteminize uygun sürümü indirin ve kurulumu tamamlayın.</p>
+          </div>
+          <div class="step">
+            <h4>Bağlantıyı ekleyin</h4>
+            <p>Magnet, .torrent dosyası veya doğrudan indirme URL'si ekleyin.</p>
+          </div>
+          <div class="step">
+            <h4>İlerlemeyi izleyin</h4>
+            <p>Hız, ilerleme ve kalan süreyi tek ekrandan takip edin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Özellikler -->
+    <section id="ozellikler">
+      <div class="container reveal">
+        <p class="eyebrow">Özellikler</p>
+        <h2 class="section-title">Sade görünür, <span class="grad-text">güçlü</span> çalışır</h2>
+        <p class="section-sub">İhtiyacınız olan her şey, karmaşa olmadan.</p>
+        <div class="bento">
+          <div class="card wide">
+            <div class="ico"><svg class="i"><use href="#i-timer"/></svg></div>
+            <h3>Gerçek Kalan Süre</h3>
+            <p>Anlık hız değişimlerini hesaba katarak gerçek indirme süresine en yakın tahmini gösterir. Hız her zaman Mbps cinsinden görünür.</p>
+          </div>
+          <div class="card wide">
+            <div class="ico"><svg class="i"><use href="#i-layers"/></svg></div>
+            <h3>Tek Yerden Yönetim</h3>
+            <p>Torrent ve URL indirmelerinizi aynı listede görün, duraklatın, devam ettirin veya silin.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-gauge"/></svg></div>
+            <h3>Hız Sınırı</h3>
+            <p>İndirme ve yükleme hızını Mbps cinsinden sınırlayarak internetinizi diğer işlerinize bırakın.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-moon"/></svg></div>
+            <h3>Modern Arayüz</h3>
+            <p>Gözü yormayan koyu tema ve akıcı animasyonlarla rahat kullanım.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-shield"/></svg></div>
+            <h3>Gizlilik Odaklı</h3>
+            <p>Gereksiz izleme ve reklam yok; yalnızca indirme deneyimine odaklanır.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-magnet"/></svg></div>
+            <h3>Dosya ve Klasörden Torrent</h3>
+            <p>Dosyalarınızı ve klasörlerinizi birkaç tıkla torrente dönüştürüp paylaşın.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-lock"/></svg></div>
+            <h3>Dosya Şifreleme</h3>
+            <p>Dosyalarınızı şifreleyin; şifreyi bilmeyen kimse içeriğe erişemesin.</p>
+          </div>
+          <div class="card">
+            <div class="ico"><svg class="i"><use href="#i-key"/></svg></div>
+            <h3>Şifreli İndirme</h3>
+            <p>İndirmeleri şifreyle koruyun. Şifre girilmeden iptal edilemez ve durdurulamaz.</p>
+          </div>
+          <div class="card full">
+            <div class="ico"><svg class="i"><use href="#i-check"/></svg></div>
+            <h3>DualGuard Anti Virüs <small class="dev">Geliştirme aşamasında</small></h3>
+            <p>DualGuard anti virüs sistemi (sürüm 1.0.0), sürüm {{ver}} ile birlikte gelecek. İndirme bittiğinde dosyaları otomatik tarar, zararlı dosyaları karantinaya alır ve karantinadan geri yüklenebilir.</p>
+          </div>
+          <div class="card wide">
+            <div class="ico"><svg class="i"><use href="#i-power"/></svg></div>
+            <h3>Bitince Otomatik İşlem</h3>
+            <p>İndirme tamamlanınca klasörü otomatik açın, uygulamayı kapatın ya da bilgisayarı kapatın. Gece indirmeleri için ideal.</p>
+          </div>
+          <div class="card wide">
+            <div class="ico"><svg class="i"><use href="#i-bolt"/></svg></div>
+            <h3>Yüksek Hız</h3>
+            <p>Verimli bağlantı yönetimiyle indirmelerinizi mümkün olan en yüksek hızda tamamlayın.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hız grafiği -->
+    <section id="grafik">
+      <div class="container reveal">
+        <p class="eyebrow">Hız Analizi</p>
+        <h2 class="section-title">İnternetiniz indirirken <span class="grad-text">ne kadar hızlıydı?</span></h2>
+        <p class="section-sub">İndirme hızınız dakikaya ve saate göre grafikte görünür. Hız kalitesi, indirme hızınıza göre otomatik değerlendirilir.</p>
+        <div class="graph-card">
+          <div class="graph-head">
+            <div class="tabs">
+              <button class="tab on" data-mode="min" type="button">Dakika</button>
+              <button class="tab" data-mode="hour" type="button">Saat</button>
+            </div>
+            <div class="quality" id="quality"><span class="q-dot"></span><span id="qtext">Hız kalitesi: Mükemmel</span></div>
+          </div>
+          <div class="graph-stats">
+            <div class="gs"><small>Ortalama hız</small><b id="s-avg">–</b></div>
+            <div class="gs"><small>En yüksek hız</small><b id="s-max">–</b></div>
+            <div class="gs"><small>En düşük hız</small><b id="s-min">–</b></div>
+          </div>
+          <svg id="chart" viewBox="0 0 800 300" role="img" aria-label="İndirme hızı grafiği (Mbps)">
+            <g id="c-grid"></g>
+            <path id="c-area" fill="url(#areaG)"/>
+            <path id="c-line" fill="none" stroke="url(#lineG)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <g id="c-dots"></g>
+            <g id="c-x"></g>
+          </svg>
+          <div class="levels">
+            <span class="lv"><i style="background:#34d399"></i>1000+ Mbps Mükemmel</span>
+            <span class="lv"><i style="background:#2dd4bf"></i>600–999 Mbps Harika</span>
+            <span class="lv"><i style="background:#22d3ee"></i>300–599 Mbps Çok iyi</span>
+            <span class="lv"><i style="background:#60a5fa"></i>100–299 Mbps İyi</span>
+            <span class="lv"><i style="background:#fbbf24"></i>25–99 Mbps Orta</span>
+            <span class="lv"><i style="background:#f87171"></i>25 Mbps altı Düşük</span>
+          </div>
+          <p class="graph-note">Grafikteki veriler örnek gösterimdir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rehber -->
+    <section id="rehber">
+      <div class="container reveal">
+        <p class="eyebrow">Rehber</p>
+        <h2 class="section-title">Daha hızlı indirme için <span class="grad-text">ipuçları</span></h2>
+        <p class="section-sub">Hız kalitesi düşükse bu adımlar indirmenizi hızlandırabilir.</p>
+        <div class="tips">
+          <div class="tip">
+            <div class="ico"><svg class="i"><use href="#i-phone"/></svg></div>
+            <h3>Diğer cihazları ağdan çıkarın</h3>
+            <p>Telefon, tablet ve TV gibi cihazlar bant genişliğinizi paylaşır. İndirme sırasında bunların internet bağlantısını kapatın.</p>
+          </div>
+          <div class="tip">
+            <div class="ico"><svg class="i"><use href="#i-closewin"/></svg></div>
+            <h3>Diğer uygulamaları kapatın</h3>
+            <p>Video, oyun, bulut yedekleme ve güncelleme yapan uygulamalar interneti kullanır. İndirme bitene kadar kapatın.</p>
+          </div>
+          <div class="tip">
+            <div class="ico"><svg class="i"><use href="#i-plug"/></svg></div>
+            <h3>Ethernet kablosu bağlayın</h3>
+            <p>Kablolu bağlantı Wi-Fi'a göre daha kararlıdır ve genellikle daha yüksek hız verir.</p>
+          </div>
+          <div class="tip">
+            <div class="ico"><svg class="i"><use href="#i-wifi"/></svg></div>
+            <h3>Wi-Fi'daysanız modeme yaklaşın</h3>
+            <p>Kablo kullanamıyorsanız modeme yaklaşın ya da mümkünse 5 GHz ağa bağlanın.</p>
+          </div>
+          <div class="tip">
+            <div class="ico"><svg class="i"><use href="#i-refresh"/></svg></div>
+            <h3>Modemi yeniden başlatın</h3>
+            <p>Uzun süredir açık olan modemler yavaşlayabilir. Yeniden başlatmak çoğu zaman hızı toparlar.</p>
+          </div>
+          <div class="tip">
+            <div class="ico"><svg class="i"><use href="#i-sliders"/></svg></div>
+            <h3>Hız sınırını ve diğer indirmeleri kontrol edin</h3>
+            <p>ZetLoad'te hız sınırı açıksa kaldırın, aynı anda çalışan diğer indirmeleri duraklatın.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SSS -->
+    <section id="sss">
+      <div class="container reveal">
+        <p class="eyebrow">SSS</p>
+        <h2 class="section-title">Sık sorulan <span class="grad-text">sorular</span></h2>
+        <p class="section-sub">Aklınıza takılanların yanıtları burada.</p>
+        <div class="faq">
+          <details>
+            <summary>ZetLoad ücretsiz mi?</summary>
+            <p>Evet, ZetLoad ücretsiz olarak kullanılabilir.</p>
+          </details>
+          <details>
+            <summary>Hangi bağlantı türlerini destekliyor?</summary>
+            <p>Torrent dosyaları, magnet bağlantıları ve doğrudan indirme URL'leri desteklenir.</p>
+          </details>
+          <details>
+            <summary>Dosya veya klasörden torrent oluşturabilir miyim?</summary>
+            <p>Evet, dosyalarınızı ve klasörlerinizi torrente dönüştürüp paylaşabilirsiniz.</p>
+          </details>
+          <details>
+            <summary>Şifreleme nasıl çalışır?</summary>
+            <p>Dosyalarınızı şifreleyebilir, indirmelerinizi de şifreyle koruyabilirsiniz. Şifreli bir indirme, şifre girilmeden iptal edilemez ve durdurulamaz.</p>
+          </details>
+          <details>
+            <summary>DualGuard anti virüs nasıl çalışır?</summary>
+            <p>DualGuard, sürüm {{ver}} ile birlikte indirme tamamlandığında dosyaları otomatik olarak tarar. Zararlı dosyalar karantinaya alınır; karantinadaki dosyalar geri yüklenebilir. DualGuard şu an geliştirme aşamasında.</p>
+          </details>
+          <details>
+            <summary>İndirme bitince bilgisayar kapanabilir mi?</summary>
+            <p>Evet. İndirme tamamlandığında uygulamayı otomatik kapatabilir ya da bilgisayarı kapatabilirsiniz.</p>
+          </details>
+          <details>
+            <summary>Kalan süre ne kadar doğru?</summary>
+            <p>ZetLoad, anlık hız değişimlerini hesaba katarak gerçek indirme süresine en yakın tahmini gösterir. Hız Mbps cinsinden görüntülenir ve sınırlandırılabilir.</p>
+          </details>
+          <details>
+            <summary>Hız kalitesi nedir?</summary>
+            <p>İndirme hızınıza göre Düşük, Orta, İyi, Çok iyi, Harika veya Mükemmel olarak gösterilen bir değerlendirmedir. 1000 Mbps ve üzeri hız Mükemmel sayılır. Hız düşükse sitedeki hızlandırma rehberi yardımcı olur.</p>
+          </details>
+          <details>
+            <summary>İndirme hızımı grafikte görebilir miyim?</summary>
+            <p>Evet. İndirme sırasındaki hızınız dakikaya ve saate göre grafikte gösterilir; böylece internetinizin ne kadar hızlı olduğunu görebilirsiniz.</p>
+          </details>
+          <details>
+            <summary>İndirme bitince klasör otomatik açılır mı?</summary>
+            <p>Evet. İndirme tamamlandığında klasörü otomatik açma seçeneğini kullanabilirsiniz.</p>
+          </details>
+          <details>
+            <summary>Hangi platformlarda çalışıyor?</summary>
+            <p>Güncel sürüm {{ver}}, Windows 64-bit için kullanılabilir. Linux ve macOS desteği sonraki güncellemelerle gelecek.</p>
+          </details>
+          <details>
+            <summary>Bir sorunla karşılaşırsam ne yapmalıyım?</summary>
+            <p>Aşağıdaki destek adresine sorununuzu ve işletim sisteminizi belirterek e-posta gönderebilirsiniz.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destek -->
+    <section id="destek">
+      <div class="container reveal">
+        <div class="support-box">
+          <h2>Yardıma mı ihtiyacınız var?</h2>
+          <p>Hata bildirimi, öneri ve sorularınız için bize yazın.</p>
+          <a class="email" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zetload.app@gmail.com&amp;su=ZetLoad%20Destek" target="_blank" rel="noopener noreferrer">zetload.app@gmail.com</a>
+          <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=zetload.app@gmail.com&amp;su=ZetLoad%20Destek" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#i-mail"/></svg> E-posta Gönder</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hakkında -->
+    <section id="hakkinda">
+      <div class="container reveal">
+        <p class="eyebrow">Hakkında</p>
+        <h2 class="section-title">Uygulama <span class="grad-text">hakkında</span></h2>
+        <p class="section-sub">ZetLoad'in temel bilgileri ve yasal künyesi.</p>
+        <dl class="info">
+          <div><dt>Uygulama adı</dt><dd>ZetLoad</dd></div>
+          <div><dt>Uygulama türü</dt><dd>Torrent ve URL indirme yazılımı</dd></div>
+          <div><dt>Güncel sürüm</dt><dd>{{ver}} (Windows 64-bit)</dd></div>
+          <div><dt>Çıkış tarihi</dt><dd>29 Kasım 2026, 20:00</dd></div>
+          <div><dt>Geliştirme durumu</dt><dd>Uygulama hâlâ aktif olarak geliştiriliyor</dd></div>
+          <div><dt>Sonraki platformlar</dt><dd>Linux ve macOS (yakında)</dd></div>
+          <div><dt>Fiyat</dt><dd>Ücretsiz</dd></div>
+          <div><dt>Sistem gereksinimi</dt><dd>Windows 10 ve üzeri, 64-bit</dd></div>
+          <div><dt>Geliştirici / veri sorumlusu</dt><dd>NyxStudio</dd></div>
+          <div><dt>Web sitesi</dt><dd><a href="https://zetload.github.io/">zetload.github.io</a></dd></div>
+          <div><dt>İletişim</dt><dd><a href="mailto:zetload.app@gmail.com">zetload.app@gmail.com</a></dd></div>
+          <div><dt>Son güncelleme</dt><dd>29 Kasım 2026</dd></div>
+        </dl>
+        <p class="about-text">ZetLoad; torrent dosyalarını, magnet bağlantılarını ve doğrudan indirme URL'lerini tek bir arayüzde yönetmenizi sağlar. Dosya ve klasörleri torrente dönüştürme, indirmeleri şifreleme, Mbps cinsinden hız sınırı, gerçeğe yakın kalan süre tahmini ve indirme bittiğinde klasörü açma ya da bilgisayarı kapatma gibi özellikler sunar.</p>
+        <p class="about-text">ZetLoad içerik sağlamaz ve barındırmaz. İndirilecek içeriklerin yasalara uygun olup olmadığından kullanıcı sorumludur. Ayrıntılar için Kullanım Şartları'nı inceleyin.</p>
+      </div>
+    </section>
+
+    <!-- Güncelleme geçmişi -->
+    <section id="guncelleme">
+      <div class="container reveal">
+        <p class="eyebrow">Güncellemeler</p>
+        <h2 class="section-title">Yenilikler <span class="grad-text">ve güncellemeler</span></h2>
+        <p class="section-sub">Sürümlerin yayın tarihleri, durumu ve yenilikleri. Detay için bir sürüme tıklayın.</p>
+        <ol class="timeline">
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.0.0</span><span class="tl-date">26 Kasım 2026, 20:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>İlk build yayınlandı</li><li>Torrent ve magnet ile indirme</li><li>URL ile doğrudan indirme</li><li>Tek listeden indirme yönetimi</li><li>Modern koyu tema arayüz</li><li>Gizlilik odaklı: reklam ve gereksiz izleme yok</li></ul>
+          </details></li>
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.2.0</span><span class="tl-date">26 Kasım 2026, 20:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>Hatalar düzeltildi</li><li>Gerçek kalan süre hesaplaması</li><li>Mbps cinsinden hız sınırı</li></ul>
+          </details></li>
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.2.3</span><span class="tl-date">27 Kasım 2026, 20:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>Arayüz değiştirildi</li><li>Dosya ve klasörden torrent oluşturma</li><li>Dosya şifreleme</li></ul>
+          </details></li>
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.2.9</span><span class="tl-date">28 Kasım 2026, 20:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>Uygulama optimize edildi</li><li>2. hata düzeltme dalgası</li><li>Şifreli indirme</li><li>Bitince otomatik işlem: klasörü aç, uygulamayı kapat ya da bilgisayarı kapat</li></ul>
+          </details></li>
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.3.0</span><span class="tl-date">29 Kasım 2026, 20:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>Yayın öncesi optimizasyon yapıldı</li><li>Dakika ve saat bazlı hız grafiği</li><li>Hız kalitesi göstergesi</li><li>Yüksek hız için bağlantı yönetimi</li></ul>
+          </details></li>
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.3.1</span><span class="tl-date">30 Kasım 2026, 00:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>DualGuard anti virüs sistemi eklendi (sürüm 1.0.0)</li><li>İndirme bitince dosya otomatik taranır</li><li>Zararlı dosyalar karantinaya alınır</li><li>Karantinadaki dosyalar geri yüklenebilir</li></ul>
+          </details></li>
+          <li><details class="tl-item">
+            <summary class="tl-sum"><span class="tl-dot g"></span><span class="tl-ver">1.3.2</span><span class="tl-date">30 Kasım 2026, 21:00</span><span class="tl-state g">Yayında</span></summary>
+            <ul class="tl-body"><li>ZetGuard 1.0.4 eklendi</li><li>Hatalar düzeltildi</li><li>İngilizce dil desteği geldi</li></ul>
+          </details></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Yasal -->
+    <section id="yasal">
+      <div class="container reveal">
+        <p class="eyebrow">Yasal</p>
+        <h2 class="section-title">Gizlilik ve <span class="grad-text">kullanım</span></h2>
+        <p class="section-sub">Aşağıdaki metinler Türkiye Cumhuriyeti kanunlarına göre hazırlanmıştır.</p>
+        <div class="legal-wrap">
+
+          <details id="gizlilik" class="legal-doc">
+            <summary>Gizlilik Politikası</summary>
+            <div class="body">
+              <p>Bu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca hazırlanmıştır ve ZetLoad web sitesi ile uygulamasının kişisel verilerinizi nasıl işlediğini açıklar.</p>
+
+              <h4>1. Veri sorumlusu</h4>
+              <p>Veri sorumlusu: NyxStudio<br>Web sitesi: zetload.github.io<br>E-posta: zetload.app@gmail.com</p>
+
+              <h4>2. İşlenen kişisel veriler</h4>
+              <ul>
+                <li><b>Destek talepleri:</b> Adınız, e-posta adresiniz ve talebinizde paylaştığınız bilgiler.</li>
+                <li><b>Web sitesi kayıtları:</b> Barındırma sağlayıcısı tarafından tutulan IP adresi, tarayıcı türü ve ziyaret tarihi gibi teknik kayıtlar.</li>
+                <li><b>Uygulama verileri:</b> Hız sınırı, klasör ve tema tercihleri gibi ayarlar cihazınızda yerel olarak saklanır. Bu veriler şirketimize gönderilmez.</li>
+                <li><b>Şifreler:</b> Dosya ve indirme için belirlediğiniz şifreler yalnızca cihazınızda işlenir; şirketimiz tarafından saklanmaz ve erişilemez.</li>
+              </ul>
+
+              <h4>3. İşlenme amaçları</h4>
+              <p>Destek taleplerini yanıtlamak, uygulamayı ve siteyi geliştirmek, güvenliği sağlamak ve yasal yükümlülükleri yerine getirmek.</p>
+
+              <h4>4. Hukuki sebepler</h4>
+              <p>KVKK m.5 kapsamında; kanunlarda açıkça öngörülmesi, bir sözleşmenin kurulması veya ifası, veri sorumlusunun meşru menfaati ve hukuki yükümlülüğe uyma sebeplerine dayanılarak işlenir. Açık rıza gerektiren bir işleme söz konusu olursa ayrıca onayınız alınır.</p>
+
+              <h4>5. Verilerin aktarılması</h4>
+              <p>Kişisel verileriniz; yasal talep halinde yetkili kamu kurum ve kuruluşlarına, barındırma ve e-posta hizmeti aldığımız iş ortaklarımıza, KVKK m.8 ve m.9 hükümlerine uygun olarak aktarılabilir.</p>
+
+              <h4>6. Saklama süreleri</h4>
+              <p>Destek yazışmaları, ilgili amacın ve yasal saklama sürelerinin gerektirdiği süre boyunca tutulur; bu sürelerin sonunda silinir, yok edilir veya anonim hale getirilir.</p>
+
+              <h4>7. Çerezler</h4>
+              <p>Sitede çerez kullanılmaz. Yalnızca anonim site istatistiği tutulur: sayfa görüntüleme ve indirme sayıları ile sitenize hangi siteden geldiğiniz (yönlendiren alan adı). IP adresiniz ve kişisel tanımlayıcılarınız kaydedilmez, veriler reklam amacıyla kullanılmaz.</p>
+
+              <h4>8. Torrent ağına ilişkin önemli bilgi</h4>
+              <p>Torrent protokolü gereği, bir torrent paylaşımına katıldığınızda IP adresiniz diğer eşler (peers) tarafından görülebilir. Bu durum protokolün doğasından kaynaklanır ve şirketimizin kontrolü dışındadır. Gizliliğinizi korumak için kendi ağ güvenlik önlemlerinizi değerlendirmenizi öneririz.</p>
+
+              <h4>9. Haklarınız (KVKK m.11)</h4>
+              <p>Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve bu amaca uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, KVKK'da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemler ile analiz edilmesi sonucunda aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+              <p>Başvurularınızı zetload.app@gmail.com adresine yazılı olarak iletebilirsiniz. Kimliğinizi doğruladıktan sonra başvurular en geç 30 gün içinde ücretsiz olarak yanıtlanır. İşlemin ayrıca bir maliyet gerektirmesi halinde Kişisel Verileri Koruma Kurulu'nca belirlenen tarifedeki ücret alınabilir.</p>
+
+              <h4>10. Şikayet hakkı</h4>
+              <p>Başvurunuz reddedilirse, verilen cevabı yetersiz bulursanız veya süresinde yanıt verilmezse Kişisel Verileri Koruma Kurulu'na şikayette bulunabilirsiniz.</p>
+
+              <h4>11. Çocuklar</h4>
+              <p>ZetLoad, 18 yaşından küçükler tarafından ancak veli veya vasisinin gözetiminde kullanılmalıdır.</p>
+
+              <h4>12. Değişiklikler</h4>
+              <p>Bu politikada yapılan değişiklikler bu sayfada yayımlanır. Önemli değişiklikler uygulama üzerinden ayrıca duyurulabilir.</p>
+              <p class="upd">Son güncelleme: 29 Kasım 2026</p>
+            </div>
+          </details>
+
+          <details id="kullanim" class="legal-doc">
+            <summary>Kullanım Şartları</summary>
+            <div class="body">
+              <p>Bu Kullanım Şartları, ZetLoad web sitesi ve uygulamasının kullanımını düzenler. Siteyi ziyaret ederek veya uygulamayı kullanarak bu şartları kabul etmiş olursunuz. Bu şartlar Türkiye Cumhuriyeti kanunlarına tabidir.</p>
+
+              <h4>1. Hizmetin tanımı</h4>
+              <p>ZetLoad; torrent dosyaları, magnet bağlantıları ve doğrudan indirme URL'leri ile dosya indirmeye, dosya ve klasörleri torrente dönüştürmeye ve indirmeleri şifrelemeye yarayan bir yazılımdır. ZetLoad içerik üretmez, barındırmaz ve içerik sağlamaz; hangi içeriğin indirileceği kullanıcının kararıdır.</p>
+
+              <h4>2. Yasal kullanım</h4>
+              <ul>
+                <li>Yalnızca indirme ve paylaşım hakkına sahip olduğunuz içerikleri indirebilir veya paylaşabilirsiniz (ör. kamu malı, Creative Commons gibi açık lisanslı içerikler ya da hak sahibinin izin verdiği içerikler).</li>
+                <li>5846 sayılı Fikri ve Sanat Eserleri Kanunu'na aykırı şekilde telif hakkı ihlali oluşturacak içerikleri indirmek, paylaşmak veya dağıtmak yasaktır.</li>
+                <li>5237 sayılı Türk Ceza Kanunu başta olmak üzere yürürlükteki mevzuata aykırı her türlü kullanım yasaktır.</li>
+              </ul>
+
+              <h4>3. Kullanıcı sorumluluğu</h4>
+              <p>İndirdiğiniz, paylaştığınız, torrente dönüştürdüğünüz ve şifrelediğiniz tüm içeriklerden yalnızca siz sorumlusunuz. Şifreleme özelliğinde şifrenizi unutmanız halinde içeriğin kurtarılamayabileceğini kabul edersiniz.</p>
+
+              <h4>4. Torrent paylaşımı</h4>
+              <p>Bir torrent paylaşıldığında verileriniz diğer eşlere aktarılır ve IP adresiniz bu eşler tarafından görülebilir. Bu konuda doğabilecek sonuçların sorumluluğu kullanıcıya aittir.</p>
+
+              <h4>5. Fikri mülkiyet</h4>
+              <p>ZetLoad adı, logosu, arayüz tasarımı, yazılımı ve sitenin tüm içeriği şirkete aittir. Yazılım tersine mühendisliğe tabi tutulamaz, kopyalanamaz, değiştirilemez veya izinsiz dağıtılamaz.</p>
+
+              <h4>6. Yasaklı kullanımlar</h4>
+              <ul>
+                <li>Kötü amaçlı yazılım, virüs veya zararlı kod yaymak,</li>
+                <li>Ağlara veya sistemlere zarar vermek ya da yetkisiz erişim sağlamaya çalışmak,</li>
+                <li>Otomatik araçlarla hizmeti aşırı yükleyerek diğer kullanıcıların erişimini engellemek,</li>
+                <li>Başkalarının kişisel verilerini izinsiz toplamak veya ifşa etmek</li>
+              </ul>
+              <p>yasaktır.</p>
+
+              <h4>7. Telif hakkı ve içerik bildirimleri</h4>
+              <p>Hak sahipleri veya ilgili kişiler, iddia ettikleri ihlale ilişkin bildirimlerini zetload.app@gmail.com adresine aşağıdaki bilgilerle iletebilir:</p>
+              <ul>
+                <li>Ad, soyad veya unvan ile iletişim bilgileri,</li>
+                <li>Korunan eserin veya hakkın tanımı,</li>
+                <li>İhlal edildiği iddia edilen içeriğin tanımı ve bağlantısı,</li>
+                <li>Bildirimin iyi niyetle yapıldığına ve hak sahibi veya yetkili olduğuna dair beyan.</li>
+              </ul>
+              <p>Eksik bildirimler değerlendirmeye alınmayabilir. Yetkili mercilerin kararları ve 5651 sayılı Kanun kapsamındaki talepler ayrıca ve öncelikle değerlendirilir.</p>
+
+              <h4>8. Yetkili makamlarla iş birliği</h4>
+              <p>Yürürlükteki mevzuat gereği yetkili kamu kurum ve mercilerinden gelen yasal talepler doğrultusunda gerekli bilgiler paylaşılabilir.</p>
+
+              <h4>9. Ücretler</h4>
+              <p>ZetLoad temel özellikleriyle ücretsizdir. İleride ücretli özellik ya da abonelik sunulması halinde ücret ve iptal koşulları önceden açıkça bildirilir; 6502 sayılı Tüketicinin Korunması Hakkında Kanun ile 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun hükümleri uygulanır.</p>
+
+              <h4>10. Garanti ve sorumluluk sınırı</h4>
+              <p>Hizmet "olduğu gibi" sunulur. Kalan süre tahminleri, hız değerleri ve hız kalitesi değerlendirmeleri; ağ koşulları, eş (peer) sayısı ve üçüncü taraf altyapısı gibi etkenlere bağlı olarak değişebilir ve kesin değer olarak garanti edilmez. Kanunen kaldırılamayan tüketici hakları saklıdır.</p>
+
+              <h4>11. Hizmet değişikliği ve kesinti</h4>
+              <p>Şirket, hizmetin özelliklerini değiştirme, geçici olarak durdurma veya sonlandırma hakkını saklı tutar. Önemli değişiklikler makul bir süre önceden duyurulur.</p>
+
+              <h4>12. Fesih</h4>
+              <p>Bu şartları ihlal eden kullanıcıların hizmete erişimi kısıtlanabilir veya sonlandırılabilir.</p>
+
+              <h4>13. Uygulanacak hukuk ve yetki</h4>
+              <p>Bu şartlar Türkiye Cumhuriyeti kanunlarına tabidir. Uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir. Tüketici işlemlerinde 6502 sayılı Kanun'un yetkiye ilişkin hükümleri saklıdır.</p>
+
+              <h4>14. İletişim</h4>
+              <p>Sorularınız için zetload.app@gmail.com adresine yazabilirsiniz.</p>
+              <p class="upd">Son güncelleme: 29 Kasım 2026</p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div class="brand" style="font-size:1rem">
+        <svg viewBox="0 0 1024 1024" style="width:28px;height:28px"><use href="#logo"/></svg>
+        <span>© 2026 ZetLoad <small class="ver">v{{ver}}</small></span>
+      </div>
+      <div class="foot-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#indir">İndir</a>
+        <a href="#sss">SSS</a>
+        <a href="#guvenlik">Güvenlik Raporu</a>
+        <a href="#destek">Destek</a>
+        <a href="#hakkinda">Hakkında</a>
+        <a href="#guncelleme">Güncelleme Geçmişi</a>
+        <a href="#gizlilik">Gizlilik Politikası</a>
+        <a href="#kullanim">Kullanım Şartları</a>
+      </div>
+    </div>
+  <div class="container status-row"><div class="status"><span class="sdot"></span><span>Güncelleme durumu: Aktif olarak geliştiriliyor</span></div></div>
+  </footer>
+
+  <script>
+    // Dil desteği (Türkçe / English)
+    var I18N = {"Neden ZetLoad": "Why ZetLoad", "Neden ZetLoad?": "Why ZetLoad?", "Özellikler": "Features", "Nasıl Çalışır": "How It Works", "Hız Analizi": "Speed Analysis", "Rehber": "Guide", "SSS": "FAQ", "Güvenlik": "Security", "Destek": "Support", "Hakkında": "About", "İndir": "Download", "Torrent + URL indirme, tek uygulamada": "Torrent + URL downloads, in one app", "Her bağlantıyı": "Download every link", "hızla": "fast", "indirin.": "in one place.", "ZetLoad; torrent dosyalarını, magnet bağlantılarını ve doğrudan indirme URL'lerini modern, sade ve hızlı bir arayüzde bir araya getirir. Klasörlerinizi torrente çevirin, dosyalarınızı ve indirmelerinizi şifreleyin.": "ZetLoad brings torrent files, magnet links and direct download URLs together in one modern, simple and fast interface. Turn your folders into torrents and encrypt your files and downloads.", "Ücretsiz İndir": "Download Free", "Özellikleri Keşfet": "Explore Features", "ZetLoad — İndirmeler": "ZetLoad — Downloads", "İndirmeler": "Downloads", "magnet:?xt=urn:btih:… veya https://ornek.com/dosya.zip": "magnet:?xt=urn:btih:… or https://example.com/file.zip", "Ekle": "Add", "412 Mbps · 2 dk 14 sn kaldı": "412 Mbps · 2 min 14 sec left", "proje-yedek.zip": "project-backup.zip", "186 Mbps · 4 dk 02 sn kaldı": "186 Mbps · 4 min 2 sec left", "belgeler-arsiv.rar": "documents-archive.rar", "Tamamlandı": "Completed", "Hız sınırı: 500 Mbps": "Speed limit: 500 Mbps", "Hız kalitesi: Çok iyi": "Speed quality: Very good", "Şifreli indirme": "Encrypted downloads", "ZetLoad — Torrent Oluştur": "ZetLoad — Create Torrent", "C:\\Kullanıcılar\\Ben\\Belgeler\\Proje-Klasörü": "C:\\Users\\Me\\Documents\\Project-Folder", "Seç": "Select", "128 dosya · 2.4 GB": "128 files · 2.4 GB", "Torrente hazır": "Ready to torrent", "Dosyaları şifrele": "Encrypt files", "İndirme şifresi: ••••••••": "Download password: ••••••••", "Torrent Oluştur": "Create Torrent", "ZetLoad — Hız Grafiği": "ZetLoad — Speed Chart", "Hız Grafiği": "Speed Chart", "Dakika": "Minute", "Saat": "Hour", "Hız kalitesi: Harika": "Speed quality: Great", "Ortalama": "Average", "En yüksek": "Highest", "En düşük": "Lowest", "ZetLoad — İndirme Bitince": "ZetLoad — When Done", "Bitince": "When done", "Klasörü otomatik aç": "Open folder automatically", "Uygulamayı kapat": "Close the app", "Bilgisayarı kapat": "Shut down the computer", "İndirme hız sınırı": "Download speed limit", "Sağa-sola kaydırarak uygulamanın diğer ekranlarını görün.": "Swipe left and right to see the other app screens.", "İki yöntem, tek uygulama": "Two methods, one app", "İndirmenin": "The", "çift": "two-way", "yolu": "download", "ZetLoad adını iki indirme türünden alır: torrent ve doğrudan URL.": "The name ZetLoad reflects its two download types: torrent and direct URL.", "Torrent ve Magnet": "Torrent and Magnet", ".torrent dosyasını ekleyin ya da magnet bağlantısını yapıştırın, indirme hemen başlasın.": "Add a .torrent file or paste a magnet link, and the download starts right away.", "URL ile İndirme": "URL Download", "HTTP/HTTPS adreslerini yapıştırın, dosyalar uygulama içinde indirilip yönetilsin.": "Paste HTTP/HTTPS addresses and manage the files downloaded inside the app.", "https://ornek.com/dosya.zip": "https://example.com/file.zip", "ZetLoad'i": "Get", "edinin": "ZetLoad", "Güncel sürüm {ver} Windows 64-bit için kullanıma sunuldu. Linux ve macOS desteği sonraki güncellemelerle gelecek.": "Version {ver} is now available for Windows 64-bit. Linux and macOS support will arrive in future updates.", "Windows": "Windows", "64-bit • Sürüm {ver}": "64-bit • Version {ver}", "macOS": "macOS", "Sonraki güncellemelerle gelecek": "Coming in future updates", "Yakında": "Coming soon", "Linux": "Linux", "Sağa-sola kaydırarak Windows, macOS ve Linux sürümlerini görün.": "Swipe left and right to see the Windows, macOS and Linux versions.", "Önce": "First,", "Windows (64-bit)": "Windows (64-bit)", ", ardından": ", then", "ve": "and", "desteği geliyor.": "support is coming.", "Uygulama hâlâ aktif olarak geliştiriliyor. Çıkış tarihi:": "The app is still under active development. Release date:", "29 Kasım 2026, 20:00": "November 29, 2026, 20:00", "Güvenlik Raporu": "Security Report", "VirusTotal taraması": "VirusTotal scan", "Dosya adı": "File name", "Sürüm": "Version", "Boyut": "Size", "Tarama tarihi": "Scan date", "29 Kasım 2026": "November 29, 2026", "Sonuç": "Result", "0 / 65 motor zararlı bulmadı": "0 / 65 engines found no malware", "Bazı motorlar zaman aşımına uğradı ya da bu dosya türünü işleyemedi. Sonuç, taramayı tamamlayan motorlar için geçerlidir.": "Some engines timed out or could not process this file type. The result applies to the engines that completed the scan.", "VirusTotal raporunu görüntüle →": "View the VirusTotal report →", "Üç adımda": "Start in", "başlayın": "three steps", "Kurulumdan ilk indirmeye dakikalar yeter.": "From installation to your first download takes just minutes.", "Uygulamayı kurun": "Install the app", "Sisteminize uygun sürümü indirin ve kurulumu tamamlayın.": "Download the version for your system and complete the installation.", "Bağlantıyı ekleyin": "Add a link", "Magnet, .torrent dosyası veya doğrudan indirme URL'si ekleyin.": "Add a magnet link, a .torrent file or a direct download URL.", "İlerlemeyi izleyin": "Track progress", "Hız, ilerleme ve kalan süreyi tek ekrandan takip edin.": "Follow speed, progress and time left from one screen.", "Sade görünür,": "Simple on the surface,", "güçlü": "powerful", "çalışır": "underneath", "İhtiyacınız olan her şey, karmaşa olmadan.": "Everything you need, without the clutter.", "Gerçek Kalan Süre": "Realistic Time Left", "Anlık hız değişimlerini hesaba katarak gerçek indirme süresine en yakın tahmini gösterir. Hız her zaman Mbps cinsinden görünür.": "Shows the estimate closest to the real download time by accounting for live speed changes. Speed is always shown in Mbps.", "Tek Yerden Yönetim": "Manage Everything in One Place", "Torrent ve URL indirmelerinizi aynı listede görün, duraklatın, devam ettirin veya silin.": "See your torrent and URL downloads in one list. Pause, resume or delete them.", "Hız Sınırı": "Speed Limit", "İndirme ve yükleme hızını Mbps cinsinden sınırlayarak internetinizi diğer işlerinize bırakın.": "Limit download and upload speed in Mbps so your internet stays free for other tasks.", "Modern Arayüz": "Modern Interface", "Gözü yormayan koyu tema ve akıcı animasyonlarla rahat kullanım.": "Easy on the eyes, with a dark theme and smooth animations.", "Gizlilik Odaklı": "Privacy First", "Gereksiz izleme ve reklam yok; yalnızca indirme deneyimine odaklanır.": "No unnecessary tracking or ads. It focuses only on your download experience.", "Dosya ve Klasörden Torrent": "Files and Folders to Torrent", "Dosyalarınızı ve klasörlerinizi birkaç tıkla torrente dönüştürüp paylaşın.": "Turn your files and folders into torrents in a few clicks and share them.", "Dosya Şifreleme": "File Encryption", "Dosyalarınızı şifreleyin; şifreyi bilmeyen kimse içeriğe erişemesin.": "Encrypt your files so that no one without the password can access their contents.", "Şifreli İndirme": "Encrypted Downloads", "İndirmeleri şifreyle koruyun. Şifre girilmeden iptal edilemez ve durdurulamaz.": "Protect downloads with a password. They cannot be cancelled or stopped without it.", "Bitince Otomatik İşlem": "Automatic Action When Done", "İndirme tamamlanınca klasörü otomatik açın, uygulamayı kapatın ya da bilgisayarı kapatın. Gece indirmeleri için ideal.": "When a download finishes, open the folder, close the app or shut down the computer automatically. Ideal for overnight downloads.", "Yüksek Hız": "High Speed", "Verimli bağlantı yönetimiyle indirmelerinizi mümkün olan en yüksek hızda tamamlayın.": "Finish your downloads at the highest possible speed with efficient connection management.", "İnternetiniz indirirken": "How fast was your internet", "ne kadar hızlıydı?": "while downloading?", "İndirme hızınız dakikaya ve saate göre grafikte görünür. Hız kalitesi, indirme hızınıza göre otomatik değerlendirilir.": "Your download speed appears on a chart by minute and by hour. Speed quality is rated automatically based on your download speed.", "Hız kalitesi: Mükemmel": "Speed quality: Excellent", "Hız kalitesi:": "Speed quality:", "Ortalama hız": "Average speed", "En yüksek hız": "Highest speed", "En düşük hız": "Lowest speed", "1000+ Mbps Mükemmel": "1000+ Mbps Excellent", "600–999 Mbps Harika": "600–999 Mbps Great", "300–599 Mbps Çok iyi": "300–599 Mbps Very good", "100–299 Mbps İyi": "100–299 Mbps Good", "25–99 Mbps Orta": "25–99 Mbps Medium", "25 Mbps altı Düşük": "Below 25 Mbps Low", "Mükemmel": "Excellent", "Harika": "Great", "Çok iyi": "Very good", "İyi": "Good", "Orta": "Medium", "Düşük": "Low", "1. dk": "1 min", "2. dk": "2 min", "3. dk": "3 min", "4. dk": "4 min", "5. dk": "5 min", "6. dk": "6 min", "7. dk": "7 min", "8. dk": "8 min", "9. dk": "9 min", "10. dk": "10 min", "11. dk": "11 min", "12. dk": "12 min", "Grafikteki veriler örnek gösterimdir.": "The data in the chart is for illustration only.", "Daha hızlı indirme için": "Tips for faster", "ipuçları": "downloads", "Hız kalitesi düşükse bu adımlar indirmenizi hızlandırabilir.": "If your speed quality is low, these steps can help speed up your downloads.", "Diğer cihazları ağdan çıkarın": "Disconnect other devices from the network", "Telefon, tablet ve TV gibi cihazlar bant genişliğinizi paylaşır. İndirme sırasında bunların internet bağlantısını kapatın.": "Phones, tablets and TVs share your bandwidth. Turn off their internet connection while you download.", "Diğer uygulamaları kapatın": "Close other apps", "Video, oyun, bulut yedekleme ve güncelleme yapan uygulamalar interneti kullanır. İndirme bitene kadar kapatın.": "Video, gaming, cloud backup and update apps use the internet. Close them until the download finishes.", "Ethernet kablosu bağlayın": "Use an Ethernet cable", "Kablolu bağlantı Wi-Fi'a göre daha kararlıdır ve genellikle daha yüksek hız verir.": "A wired connection is more stable than Wi-Fi and usually gives higher speeds.", "Wi-Fi'daysanız modeme yaklaşın": "On Wi-Fi? Move closer to the modem", "Kablo kullanamıyorsanız modeme yaklaşın ya da mümkünse 5 GHz ağa bağlanın.": "If you cannot use a cable, move closer to the modem or connect to a 5 GHz network if possible.", "Modemi yeniden başlatın": "Restart your modem", "Uzun süredir açık olan modemler yavaşlayabilir. Yeniden başlatmak çoğu zaman hızı toparlar.": "Modems that have been on for a long time can slow down. Restarting often restores speed.", "Hız sınırını ve diğer indirmeleri kontrol edin": "Check the speed limit and other downloads", "ZetLoad'te hız sınırı açıksa kaldırın, aynı anda çalışan diğer indirmeleri duraklatın.": "If a speed limit is set in ZetLoad, remove it and pause other downloads running at the same time.", "Sık sorulan": "Frequently asked", "sorular": "questions", "Aklınıza takılanların yanıtları burada.": "Answers to your questions are here.", "ZetLoad ücretsiz mi?": "Is ZetLoad free?", "Evet, ZetLoad ücretsiz olarak kullanılabilir.": "Yes, ZetLoad can be used for free.", "Hangi bağlantı türlerini destekliyor?": "Which link types are supported?", "Torrent dosyaları, magnet bağlantıları ve doğrudan indirme URL'leri desteklenir.": "Torrent files, magnet links and direct download URLs are supported.", "Dosya veya klasörden torrent oluşturabilir miyim?": "Can I create a torrent from a file or folder?", "Evet, dosyalarınızı ve klasörlerinizi torrente dönüştürüp paylaşabilirsiniz.": "Yes, you can convert your files and folders into torrents and share them.", "Şifreleme nasıl çalışır?": "How does encryption work?", "Dosyalarınızı şifreleyebilir, indirmelerinizi de şifreyle koruyabilirsiniz. Şifreli bir indirme, şifre girilmeden iptal edilemez ve durdurulamaz.": "You can encrypt your files and protect your downloads with a password. An encrypted download cannot be cancelled or stopped without the password.", "İndirme bitince bilgisayar kapanabilir mi?": "Can the computer shut down when a download finishes?", "Evet. İndirme tamamlandığında uygulamayı otomatik kapatabilir ya da bilgisayarı kapatabilirsiniz.": "Yes. When the download completes, you can close the app automatically or shut down the computer.", "Kalan süre ne kadar doğru?": "How accurate is the time left?", "ZetLoad, anlık hız değişimlerini hesaba katarak gerçek indirme süresine en yakın tahmini gösterir. Hız Mbps cinsinden görüntülenir ve sınırlandırılabilir.": "ZetLoad accounts for live speed changes to show the estimate closest to the real download time. Speed is shown in Mbps and can be limited.", "Hız kalitesi nedir?": "What is speed quality?", "İndirme hızınıza göre Düşük, Orta, İyi, Çok iyi, Harika veya Mükemmel olarak gösterilen bir değerlendirmedir. 1000 Mbps ve üzeri hız Mükemmel sayılır. Hız düşükse sitedeki hızlandırma rehberi yardımcı olur.": "A rating shown as Low, Medium, Good, Very good, Great or Excellent, based on your download speed. Speeds of 1000 Mbps and above count as Excellent. If your speed is low, the speed guide on this site can help.", "İndirme hızımı grafikte görebilir miyim?": "Can I see my download speed on a chart?", "Evet. İndirme sırasındaki hızınız dakikaya ve saate göre grafikte gösterilir; böylece internetinizin ne kadar hızlı olduğunu görebilirsiniz.": "Yes. Your speed during a download is shown on a chart by minute and by hour, so you can see how fast your internet was.", "İndirme bitince klasör otomatik açılır mı?": "Does the folder open automatically when a download finishes?", "Evet. İndirme tamamlandığında klasörü otomatik açma seçeneğini kullanabilirsiniz.": "Yes. You can turn on the option to open the folder automatically when the download finishes.", "Hangi platformlarda çalışıyor?": "Which platforms does it run on?", "Güncel sürüm {ver}, Windows 64-bit için kullanılabilir. Linux ve macOS desteği sonraki güncellemelerle gelecek.": "Version {ver} is available for Windows 64-bit. Linux and macOS support will come in future updates.", "Bir sorunla karşılaşırsam ne yapmalıyım?": "What should I do if I run into a problem?", "Aşağıdaki destek adresine sorununuzu ve işletim sisteminizi belirterek e-posta gönderebilirsiniz.": "Send an email to the support address below, describing your problem and your operating system.", "Yardıma mı ihtiyacınız var?": "Need help?", "Hata bildirimi, öneri ve sorularınız için bize yazın.": "Write to us for bug reports, suggestions and questions.", "E-posta Gönder": "Send Email", "Uygulama": "About the", "hakkında": "app", "ZetLoad'in temel bilgileri ve yasal künyesi.": "ZetLoad's basic information and legal details.", "Uygulama adı": "App name", "Uygulama türü": "App type", "Torrent ve URL indirme yazılımı": "Torrent and URL download software", "Güncel sürüm": "Current version", "{ver} (Windows 64-bit)": "{ver} (Windows 64-bit)", "Çıkış tarihi": "Release date", "Geliştirme durumu": "Development status", "Uygulama hâlâ aktif olarak geliştiriliyor": "App is still under active development", "Sonraki platformlar": "Upcoming platforms", "Linux ve macOS (yakında)": "Linux and macOS (coming soon)", "Fiyat": "Price", "Ücretsiz": "Free", "Sistem gereksinimi": "System requirements", "Windows 10 ve üzeri, 64-bit": "Windows 10 or later, 64-bit", "Geliştirici / veri sorumlusu": "Developer / data controller", "Web sitesi": "Website", "İletişim": "Contact", "Son güncelleme": "Last updated", "Son güncelleme: 29 Kasım 2026": "Last updated: November 29, 2026", "ZetLoad; torrent dosyalarını, magnet bağlantılarını ve doğrudan indirme URL'lerini tek bir arayüzde yönetmenizi sağlar. Dosya ve klasörleri torrente dönüştürme, indirmeleri şifreleme, Mbps cinsinden hız sınırı, gerçeğe yakın kalan süre tahmini ve indirme bittiğinde klasörü açma ya da bilgisayarı kapatma gibi özellikler sunar.": "ZetLoad lets you manage torrent files, magnet links and direct download URLs in a single interface. It offers features such as converting files and folders into torrents, encrypting downloads, a speed limit in Mbps, a realistic time-left estimate, and opening the folder or shutting down the computer when a download finishes.", "ZetLoad içerik sağlamaz ve barındırmaz. İndirilecek içeriklerin yasalara uygun olup olmadığından kullanıcı sorumludur. Ayrıntılar için Kullanım Şartları'nı inceleyin.": "ZetLoad does not provide or host any content. Users are responsible for making sure the content they download complies with the law. For details, see the Terms of Use.", "Yasal": "Legal", "Gizlilik ve": "Privacy and", "kullanım": "Terms", "Aşağıdaki metinler Türkiye Cumhuriyeti kanunlarına göre hazırlanmıştır.": "The texts below are prepared in accordance with the laws of the Republic of Türkiye. The Turkish version prevails; the English text is for information only.", "Gizlilik Politikası": "Privacy Policy", "Kullanım Şartları": "Terms of Use", "Bu Gizlilik Politikası, 6698 sayılı Kişisel Verilerin Korunması Kanunu (\"KVKK\") uyarınca hazırlanmıştır ve ZetLoad web sitesi ile uygulamasının kişisel verilerinizi nasıl işlediğini açıklar.": "This Privacy Policy has been prepared in accordance with Turkish Law No. 6698 on the Protection of Personal Data (\"KVKK\") and explains how the ZetLoad website and application process your personal data.", "1. Veri sorumlusu": "1. Data controller", "Veri sorumlusu: NyxStudio": "Data controller: NyxStudio", "Web sitesi: zetload.github.io": "Website: zetload.github.io", "E-posta: zetload.app@gmail.com": "Email: zetload.app@gmail.com", "2. İşlenen kişisel veriler": "2. Personal data processed", "Destek talepleri:": "Support requests:", "Adınız, e-posta adresiniz ve talebinizde paylaştığınız bilgiler.": "Your name, email address and the information you share in your request.", "Web sitesi kayıtları:": "Website logs:", "Barındırma sağlayıcısı tarafından tutulan IP adresi, tarayıcı türü ve ziyaret tarihi gibi teknik kayıtlar.": "Technical logs kept by the hosting provider, such as IP address, browser type and visit date.", "Uygulama verileri:": "App data:", "Hız sınırı, klasör ve tema tercihleri gibi ayarlar cihazınızda yerel olarak saklanır. Bu veriler şirketimize gönderilmez.": "Settings such as speed limits, folder and theme preferences are stored locally on your device. This data is not sent to our company.", "Şifreler:": "Passwords:", "Dosya ve indirme için belirlediğiniz şifreler yalnızca cihazınızda işlenir; şirketimiz tarafından saklanmaz ve erişilemez.": "Passwords you set for files and downloads are processed only on your device; they are not stored or accessible to our company.", "3. İşlenme amaçları": "3. Purposes of processing", "Destek taleplerini yanıtlamak, uygulamayı ve siteyi geliştirmek, güvenliği sağlamak ve yasal yükümlülükleri yerine getirmek.": "To respond to support requests, improve the app and site, ensure security and fulfil legal obligations.", "4. Hukuki sebepler": "4. Legal grounds", "KVKK m.5 kapsamında; kanunlarda açıkça öngörülmesi, bir sözleşmenin kurulması veya ifası, veri sorumlusunun meşru menfaati ve hukuki yükümlülüğe uyma sebeplerine dayanılarak işlenir. Açık rıza gerektiren bir işleme söz konusu olursa ayrıca onayınız alınır.": "Under Article 5 of the KVKK, data is processed on the grounds that it is expressly provided for by law, necessary for the establishment or performance of a contract, necessary for the legitimate interests of the data controller, or necessary to comply with a legal obligation. If processing requires explicit consent, we will obtain your consent separately.", "5. Verilerin aktarılması": "5. Transfer of data", "Kişisel verileriniz; yasal talep halinde yetkili kamu kurum ve kuruluşlarına, barındırma ve e-posta hizmeti aldığımız iş ortaklarımıza, KVKK m.8 ve m.9 hükümlerine uygun olarak aktarılabilir.": "In accordance with Articles 8 and 9 of the KVKK, your personal data may be transferred to competent public authorities upon legal request, and to our business partners that provide hosting and email services.", "6. Saklama süreleri": "6. Retention periods", "Destek yazışmaları, ilgili amacın ve yasal saklama sürelerinin gerektirdiği süre boyunca tutulur; bu sürelerin sonunda silinir, yok edilir veya anonim hale getirilir.": "Support correspondence is kept for the period required by the relevant purpose and legal retention periods. At the end of these periods it is deleted, destroyed or anonymised.", "7. Çerezler": "7. Cookies", "Sitede çerez kullanılmaz. Yalnızca anonim site istatistiği tutulur: sayfa görüntüleme ve indirme sayıları ile sitenize hangi siteden geldiğiniz (yönlendiren alan adı). IP adresiniz ve kişisel tanımlayıcılarınız kaydedilmez, veriler reklam amacıyla kullanılmaz.": "The site does not use cookies. Only anonymous site statistics are kept: page view and download counts, and the site you came from (referring domain). Your IP address and personal identifiers are not stored, and the data is not used for advertising.", "8. Torrent ağına ilişkin önemli bilgi": "8. Important information about the torrent network", "Torrent protokolü gereği, bir torrent paylaşımına katıldığınızda IP adresiniz diğer eşler (peers) tarafından görülebilir. Bu durum protokolün doğasından kaynaklanır ve şirketimizin kontrolü dışındadır. Gizliliğinizi korumak için kendi ağ güvenlik önlemlerinizi değerlendirmenizi öneririz.": "Under the torrent protocol, when you join a torrent share your IP address may be visible to other peers. This is inherent in the protocol and outside our control. To protect your privacy, we recommend reviewing your own network security measures.", "9. Haklarınız (KVKK m.11)": "9. Your rights (KVKK Article 11)", "Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve bu amaca uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini isteme, KVKK'da öngörülen şartlar çerçevesinde silinmesini veya yok edilmesini isteme, bu işlemlerin aktarıldığı üçüncü kişilere bildirilmesini isteme, otomatik sistemler ile analiz edilmesi sonucunda aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz.": "You have the right to learn whether your personal data is processed, to request information if it is, to learn the purpose of processing and whether it is used in line with that purpose, to know the third parties to whom it is transferred domestically or abroad, to request correction if it is incomplete or inaccurately processed, to request deletion or destruction under the conditions set out in the KVKK, to request that third parties to whom it was transferred be notified of these operations, to object to a result against you arising from analysis by automated systems, and to claim compensation for damage.", "Başvurularınızı zetload.app@gmail.com adresine yazılı olarak iletebilirsiniz. Kimliğinizi doğruladıktan sonra başvurular en geç 30 gün içinde ücretsiz olarak yanıtlanır. İşlemin ayrıca bir maliyet gerektirmesi halinde Kişisel Verileri Koruma Kurulu'nca belirlenen tarifedeki ücret alınabilir.": "You can submit your requests in writing to zetload.app@gmail.com. After your identity is verified, requests are answered free of charge within 30 days at the latest. If the process requires an additional cost, the fee set by the Personal Data Protection Board may be charged.", "10. Şikayet hakkı": "10. Right to complain", "Başvurunuz reddedilirse, verilen cevabı yetersiz bulursanız veya süresinde yanıt verilmezse Kişisel Verileri Koruma Kurulu'na şikayette bulunabilirsiniz.": "If your request is rejected, you find the response insufficient, or no response is given in time, you may file a complaint with the Personal Data Protection Board.", "11. Çocuklar": "11. Children", "ZetLoad, 18 yaşından küçükler tarafından ancak veli veya vasisinin gözetiminde kullanılmalıdır.": "ZetLoad should be used by persons under 18 only under the supervision of a parent or guardian.", "12. Değişiklikler": "12. Changes", "Bu politikada yapılan değişiklikler bu sayfada yayımlanır. Önemli değişiklikler uygulama üzerinden ayrıca duyurulabilir.": "Changes to this policy are published on this page. Significant changes may also be announced within the app.", "Bu Kullanım Şartları, ZetLoad web sitesi ve uygulamasının kullanımını düzenler. Siteyi ziyaret ederek veya uygulamayı kullanarak bu şartları kabul etmiş olursunuz. Bu şartlar Türkiye Cumhuriyeti kanunlarına tabidir.": "These Terms of Use govern the use of the ZetLoad website and application. By visiting the site or using the app, you accept these terms. These terms are subject to the laws of the Republic of Türkiye.", "1. Hizmetin tanımı": "1. Description of the service", "ZetLoad; torrent dosyaları, magnet bağlantıları ve doğrudan indirme URL'leri ile dosya indirmeye, dosya ve klasörleri torrente dönüştürmeye ve indirmeleri şifrelemeye yarayan bir yazılımdır. ZetLoad içerik üretmez, barındırmaz ve içerik sağlamaz; hangi içeriğin indirileceği kullanıcının kararıdır.": "ZetLoad is software for downloading files via torrent files, magnet links and direct download URLs, converting files and folders into torrents, and encrypting downloads. ZetLoad does not create, host or provide content; which content is downloaded is the user's decision.", "2. Yasal kullanım": "2. Lawful use", "Yalnızca indirme ve paylaşım hakkına sahip olduğunuz içerikleri indirebilir veya paylaşabilirsiniz (ör. kamu malı, Creative Commons gibi açık lisanslı içerikler ya da hak sahibinin izin verdiği içerikler).": "You may only download or share content you have the right to download or share (for example, public domain works, openly licensed content such as Creative Commons, or content whose rights holder has given permission).", "5846 sayılı Fikri ve Sanat Eserleri Kanunu'na aykırı şekilde telif hakkı ihlali oluşturacak içerikleri indirmek, paylaşmak veya dağıtmak yasaktır.": "It is prohibited to download, share or distribute content that infringes copyright under Turkish Law No. 5846 on Intellectual and Artistic Works.", "5237 sayılı Türk Ceza Kanunu başta olmak üzere yürürlükteki mevzuata aykırı her türlü kullanım yasaktır.": "Any use that violates applicable legislation, in particular Turkish Penal Code No. 5237, is prohibited.", "3. Kullanıcı sorumluluğu": "3. User responsibility", "İndirdiğiniz, paylaştığınız, torrente dönüştürdüğünüz ve şifrelediğiniz tüm içeriklerden yalnızca siz sorumlusunuz. Şifreleme özelliğinde şifrenizi unutmanız halinde içeriğin kurtarılamayabileceğini kabul edersiniz.": "You alone are responsible for all content you download, share, convert into torrents or encrypt. You acknowledge that if you forget the password of an encrypted file, the content may not be recoverable.", "4. Torrent paylaşımı": "4. Torrent sharing", "Bir torrent paylaşıldığında verileriniz diğer eşlere aktarılır ve IP adresiniz bu eşler tarafından görülebilir. Bu konuda doğabilecek sonuçların sorumluluğu kullanıcıya aittir.": "When a torrent is shared, your data is transferred to other peers and your IP address can be seen by them. The user is responsible for any consequences arising from this.", "5. Fikri mülkiyet": "5. Intellectual property", "ZetLoad adı, logosu, arayüz tasarımı, yazılımı ve sitenin tüm içeriği şirkete aittir. Yazılım tersine mühendisliğe tabi tutulamaz, kopyalanamaz, değiştirilemez veya izinsiz dağıtılamaz.": "The ZetLoad name, logo, interface design, software and all site content belong to the company. The software may not be reverse-engineered, copied, modified or distributed without permission.", "6. Yasaklı kullanımlar": "6. Prohibited uses", "Kötü amaçlı yazılım, virüs veya zararlı kod yaymak,": "Distributing malware, viruses or harmful code,", "Ağlara veya sistemlere zarar vermek ya da yetkisiz erişim sağlamaya çalışmak,": "Damaging networks or systems, or attempting unauthorised access,", "Otomatik araçlarla hizmeti aşırı yükleyerek diğer kullanıcıların erişimini engellemek,": "Overloading the service with automated tools to block other users' access,", "Başkalarının kişisel verilerini izinsiz toplamak veya ifşa etmek": "Collecting or disclosing other people's personal data without permission", "yasaktır.": "are prohibited.", "7. Telif hakkı ve içerik bildirimleri": "7. Copyright and content notices", "Hak sahipleri veya ilgili kişiler, iddia ettikleri ihlale ilişkin bildirimlerini zetload.app@gmail.com adresine aşağıdaki bilgilerle iletebilir:": "Rights holders or interested persons may send their notices of alleged infringement to zetload.app@gmail.com with the following information:", "Ad, soyad veya unvan ile iletişim bilgileri,": "Full name or company name and contact details,", "Korunan eserin veya hakkın tanımı,": "Description of the protected work or right,", "İhlal edildiği iddia edilen içeriğin tanımı ve bağlantısı,": "Description and link of the content alleged to infringe,", "Bildirimin iyi niyetle yapıldığına ve hak sahibi veya yetkili olduğuna dair beyan.": "A statement that the notice is made in good faith and that the sender is the rights holder or is authorised to act for them.", "Eksik bildirimler değerlendirmeye alınmayabilir. Yetkili mercilerin kararları ve 5651 sayılı Kanun kapsamındaki talepler ayrıca ve öncelikle değerlendirilir.": "Incomplete notices may not be considered. Decisions of competent authorities and requests under Law No. 5651 are assessed separately and with priority.", "8. Yetkili makamlarla iş birliği": "8. Cooperation with competent authorities", "Yürürlükteki mevzuat gereği yetkili kamu kurum ve mercilerinden gelen yasal talepler doğrultusunda gerekli bilgiler paylaşılabilir.": "Under applicable legislation, necessary information may be shared in response to lawful requests from competent public bodies.", "9. Ücretler": "9. Fees", "ZetLoad temel özellikleriyle ücretsizdir. İleride ücretli özellik ya da abonelik sunulması halinde ücret ve iptal koşulları önceden açıkça bildirilir; 6502 sayılı Tüketicinin Korunması Hakkında Kanun ile 6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun hükümleri uygulanır.": "ZetLoad is free with its core features. If paid features or subscriptions are introduced in future, the fees and cancellation terms will be clearly announced in advance, and the provisions of Law No. 6502 on Consumer Protection and Law No. 6563 on the Regulation of Electronic Commerce will apply.", "10. Garanti ve sorumluluk sınırı": "10. Warranty and limitation of liability", "Hizmet \"olduğu gibi\" sunulur. Kalan süre tahminleri, hız değerleri ve hız kalitesi değerlendirmeleri; ağ koşulları, eş (peer) sayısı ve üçüncü taraf altyapısı gibi etkenlere bağlı olarak değişebilir ve kesin değer olarak garanti edilmez. Kanunen kaldırılamayan tüketici hakları saklıdır.": "The service is provided \"as is\". Time-left estimates, speed values and speed quality ratings may vary depending on factors such as network conditions, the number of peers and third-party infrastructure, and are not guaranteed as exact values. Consumer rights that cannot be removed by law are reserved.", "11. Hizmet değişikliği ve kesinti": "11. Service changes and interruptions", "Şirket, hizmetin özelliklerini değiştirme, geçici olarak durdurma veya sonlandırma hakkını saklı tutar. Önemli değişiklikler makul bir süre önceden duyurulur.": "The company reserves the right to change the features of the service, suspend it temporarily or terminate it. Significant changes will be announced in advance within a reasonable period.", "12. Fesih": "12. Termination", "Bu şartları ihlal eden kullanıcıların hizmete erişimi kısıtlanabilir veya sonlandırılabilir.": "Users who violate these terms may have their access to the service restricted or terminated.", "13. Uygulanacak hukuk ve yetki": "13. Governing law and jurisdiction", "Bu şartlar Türkiye Cumhuriyeti kanunlarına tabidir. Uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir. Tüketici işlemlerinde 6502 sayılı Kanun'un yetkiye ilişkin hükümleri saklıdır.": "These terms are subject to the laws of the Republic of Türkiye. Istanbul Courts and Enforcement Offices have jurisdiction over disputes. For consumer transactions, the jurisdictional provisions of Law No. 6502 remain reserved.", "14. İletişim": "14. Contact", "Sorularınız için zetload.app@gmail.com adresine yazabilirsiniz.": "For your questions, you can write to zetload.app@gmail.com.", "Güncellemeler": "Updates", "Güncelleme": "Update", "geçmişi": "history", "Sürümlerin yayın tarihleri ve güncel durumu.": "Release dates and current status of each version.", "26 Kasım 2026, 20:00": "November 26, 2026, 20:00", "27 Kasım 2026, 20:00": "November 27, 2026, 20:00", "28 Kasım 2026, 20:00": "November 28, 2026, 20:00", "Güncelleme Geçmişi": "Update History", "Yenilikler": "What's New", "ve güncellemeler": "and updates", "Sürümlerin yayın tarihleri, durumu ve yenilikleri. Detay için bir sürüme tıklayın.": "Release dates, status and what's new in each version. Click a version for details.", "İlk build yayınlandı": "First build released", "Torrent ve magnet ile indirme": "Torrent and magnet downloads", "URL ile doğrudan indirme": "Direct URL downloads", "Tek listeden indirme yönetimi": "Manage downloads from one list", "Modern koyu tema arayüz": "Modern dark theme interface", "Gizlilik odaklı: reklam ve gereksiz izleme yok": "Privacy first: no ads or unnecessary tracking", "Hatalar düzeltildi": "Bugs fixed", "Gerçek kalan süre hesaplaması": "Realistic time-left calculation", "Mbps cinsinden hız sınırı": "Speed limit in Mbps", "Arayüz değiştirildi": "Interface redesigned", "Dosya ve klasörden torrent oluşturma": "Create torrents from files and folders", "Dosya şifreleme": "File encryption", "Uygulama optimize edildi": "App optimized", "2. hata düzeltme dalgası": "Second round of bug fixes", "Bitince otomatik işlem: klasörü aç, uygulamayı kapat ya da bilgisayarı kapat": "Automatic action when done: open folder, close app or shut down computer", "Yayın öncesi optimizasyon yapıldı": "Pre-release optimization completed", "Dakika ve saat bazlı hız grafiği": "Speed chart by minute and hour", "Hız kalitesi göstergesi": "Speed quality indicator", "Yüksek hız için bağlantı yönetimi": "Connection management for higher speeds", "Güncelleme durumu: Aktif olarak geliştiriliyor": "Update status: Actively in development", "Güncelleme durumu": "Update status", "Windows 10 ve üzeri": "Windows 10 and later", "Önceki ekran": "Previous screen", "Sonraki ekran": "Next screen", "Önceki platform": "Previous platform", "Sonraki platform": "Next platform", "İndirme seçenekleri": "Download options", "ZetLoad uygulama ekranları": "ZetLoad app screens", "İndirme hızı grafiği (Mbps)": "Download speed chart (Mbps)", "İndirme bitince dosya otomatik taranır": "The file is automatically scanned when a download finishes", "Zararlı dosyalar karantinaya alınır": "Harmful files are moved to quarantine", "Karantinadaki dosyalar geri yüklenebilir": "Quarantined files can be restored", "DualGuard Anti Virüs": "DualGuard Anti-Virus", "Geliştirme aşamasında": "In development", "DualGuard anti virüs sistemi (sürüm 1.0.0), sürüm {ver} ile birlikte gelecek. İndirme bittiğinde dosyaları otomatik tarar, zararlı dosyaları karantinaya alır ve karantinadan geri yüklenebilir.": "The DualGuard anti-virus system (version 1.0.0) will arrive with version {ver}. When a download finishes, it automatically scans the files, moves harmful ones to quarantine, and lets you restore them from there.", "DualGuard anti virüs sistemi eklendi (sürüm 1.0.0)": "DualGuard anti-virus system added (version 1.0.0)", "DualGuard anti virüs nasıl çalışır?": "How does DualGuard anti-virus work?", "DualGuard, sürüm {ver} ile birlikte indirme tamamlandığında dosyaları otomatik olarak tarar. Zararlı dosyalar karantinaya alınır; karantinadaki dosyalar geri yüklenebilir. DualGuard şu an geliştirme aşamasında.": "Starting with version {ver}, DualGuard automatically scans files when a download completes. Harmful files are moved to quarantine, and files in quarantine can be restored. DualGuard is currently in development.", "Yayında": "Released", "30 Kasım 2026, 00:00": "November 30, 2026, 00:00"};
+    var DG_VERSION = '1.3.2'; // Tek sürüm kaynağı: yeni sürümde yalnızca bu satır değişir
+    function fillVersion() {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n;
+      while ((n = w.nextNode())) {
+        var par = n.parentNode;
+        if (!par || /^(script|style|title)$/i.test(par.nodeName)) continue;
+        if (n.nodeValue.indexOf('{{ver}}') > -1) n.nodeValue = n.nodeValue.split('{{ver}}').join(DG_VERSION);
+      }
+    }
+    fillVersion();
+    var LANG_CUR = 'tr';
+    var TITLE_TR = document.title;
+    var META_DESC = document.querySelector('meta[name="description"]');
+    var DESC_TR = META_DESC ? META_DESC.getAttribute('content') : '';
+    function T(s) { return LANG_CUR === 'en' && I18N.hasOwnProperty(s) ? I18N[s] : s; }
+    function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
+    function translatePage(lang) {
+      LANG_CUR = lang;
+      document.documentElement.lang = lang;
+      document.title = lang === 'en' ? 'ZetLoad | Torrent and URL Downloader' : TITLE_TR;
+      if (META_DESC) META_DESC.setAttribute('content', lang === 'en' ? 'ZetLoad: download torrents, magnet links and direct URLs in one app.' : DESC_TR);
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = w.nextNode())) {
+        var par = n.parentNode;
+        if (!par || /^(script|style|title)$/i.test(par.nodeName)) continue;
+        if (n.__orig === undefined) n.__orig = n.nodeValue;
+        var raw = n.__orig, key = norm(raw).split(DG_VERSION).join('{ver}');
+        if (!key) continue;
+        if (lang === 'en' && I18N.hasOwnProperty(key)) {
+          n.nodeValue = raw.match(/^\s*/)[0] + I18N[key].split('{ver}').join(DG_VERSION) + raw.match(/\s*$/)[0];
+        } else {
+          n.nodeValue = raw;
+        }
+      }
+      document.querySelectorAll('[aria-label]').forEach(function (el) {
+        if (el.__orig === undefined) el.__orig = el.getAttribute('aria-label');
+        var k = norm(el.__orig);
+        el.setAttribute('aria-label', lang === 'en' && I18N.hasOwnProperty(k) ? I18N[k] : el.__orig);
+      });
+    }
+    function setLang(l, persist) {
+      if (persist !== false) { try { localStorage.setItem('dg-lang', l); } catch (e) {} }
+      translatePage(l);
+      document.querySelectorAll('.lang button').forEach(function (b) {
+        b.classList.toggle('on', b.getAttribute('data-lang') === l);
+      });
+      document.dispatchEvent(new Event('langchange'));
+    }
+    document.querySelectorAll('.lang button').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+    });
+  </script>
+  <script>
+    // Bölümlerin belirmesi
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (e) { e.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (e) { io.observe(e); });
+    })();
+
+    // Kaydırılabilir uygulama ekranları
+    function initCarousel(track, prevBtn, nextBtn, dotsBox) {
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var cur = 0, ticking = false;
+
+      var dots = slides.map(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dot' + (i === 0 ? ' on' : '');
+        b.setAttribute('aria-label', s.getAttribute('data-title'));
+        b.addEventListener('click', function () { goTo(i); });
+        dotsBox.appendChild(b);
+        return b;
+      });
+
+      function target(i) {
+        var s = slides[i];
+        return s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2;
+      }
+      function goTo(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: target(i), behavior: 'smooth' });
+      }
+      function update() {
+        var mid = track.scrollLeft + track.clientWidth / 2, best = 0, bd = Infinity;
+        slides.forEach(function (s, i) {
+          var d = Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid);
+          if (d < bd) { bd = d; best = i; }
+        });
+        cur = best;
+        slides.forEach(function (s, i) { s.classList.toggle('active', i === best); });
+        dots.forEach(function (d, i) { d.classList.toggle('on', i === best); });
+        ticking = false;
+      }
+      track.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      prevBtn.addEventListener('click', function () { goTo(cur - 1); });
+      nextBtn.addEventListener('click', function () { goTo(cur + 1); });
+      window.addEventListener('resize', function () { track.scrollLeft = target(cur); });
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') goTo(cur + 1);
+        if (e.key === 'ArrowLeft') goTo(cur - 1);
+      });
+      track.setAttribute('tabindex', '0');
+
+      // Masaüstünde fareyle sürükleyerek kaydırma
+      var down = false, sx = 0, sl = 0, moved = false;
+      // Sürükleme sonrası yanlışlıkla tıklamayı engelle
+      track.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; }
+      }, true);
+      track.addEventListener('mousedown', function (e) {
+        down = true; moved = false; sx = e.pageX; sl = track.scrollLeft;
+        track.classList.add('drag'); track.style.scrollSnapType = 'none';
+      });
+      window.addEventListener('mousemove', function (e) {
+        if (!down) return;
+        var dx = e.pageX - sx;
+        if (Math.abs(dx) > 3) moved = true;
+        track.scrollLeft = sl - dx;
+      });
+      window.addEventListener('mouseup', function () {
+        if (!down) return;
+        down = false;
+        track.classList.remove('drag');
+        track.style.scrollSnapType = '';
+        update();
+        goTo(cur);
+      });
+
+      // İlk ekranı ortala
+      track.scrollLeft = target(0);
+      update();
+    }
+
+    initCarousel(document.getElementById('track'), document.getElementById('prev'), document.getElementById('next'), document.getElementById('dots'));
+    initCarousel(document.getElementById('ptrack'), document.getElementById('pprev'), document.getElementById('pnext'), document.getElementById('pdots'));
+
+    // Hız grafiği
+    (function () {
+      var data = {
+        min: {
+          labels: ['1. dk','2. dk','3. dk','4. dk','5. dk','6. dk','7. dk','8. dk','9. dk','10. dk','11. dk','12. dk'],
+          vals: [620, 880, 950, 990, 970, 900, 410, 550, 840, 960, 990, 940]
+        },
+        hour: {
+          labels: ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'],
+          vals: [700, 820, 910, 960, 880, 640, 480, 520, 600, 770, 900, 940]
+        }
+      };
+      var W = 800, H = 300, pl = 44, pr = 12, pt = 14, pb = 30, ymax = 1200;
+      var mode = 'min';
+      var $ = function (id) { return document.getElementById(id); };
+      function y(v) { return pt + (H - pt - pb) * (1 - v / ymax); }
+      function level(avg) {
+        if (avg >= 1000) return { t: 'Mükemmel', c: '#34d399' };
+        if (avg >= 600) return { t: 'Harika', c: '#2dd4bf' };
+        if (avg >= 300) return { t: 'Çok iyi', c: '#22d3ee' };
+        if (avg >= 100) return { t: 'İyi', c: '#60a5fa' };
+        if (avg >= 25) return { t: 'Orta', c: '#fbbf24' };
+        return { t: 'Düşük', c: '#f87171' };
+      }
+      function render(m) {
+        mode = m || mode;
+        var d = data[mode], n = d.vals.length, step = (W - pl - pr) / (n - 1);
+        var pts = d.vals.map(function (v, i) { return [pl + i * step, y(v)]; });
+        var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
+        var base = y(0).toFixed(1);
+        $('c-line').setAttribute('d', line);
+        $('c-area').setAttribute('d', line + ' L' + pts[n - 1][0].toFixed(1) + ' ' + base + ' L' + pts[0][0].toFixed(1) + ' ' + base + ' Z');
+
+        var grid = '';
+        [0, 300, 600, 900, 1200].forEach(function (v) {
+          grid += '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="rgba(255,255,255,.08)"/>' +
+                  '<text x="' + (pl - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+        });
+        grid += '<text x="' + pl + '" y="10" text-anchor="start">Mbps</text>';
+        $('c-grid').innerHTML = grid;
+
+        var dots = '';
+        pts.forEach(function (p, i) {
+          dots += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.5" fill="#0a0f1d" stroke="#a78bfa" stroke-width="2"><title>' +
+                  T(d.labels[i]) + ': ' + d.vals[i] + ' Mbps</title></circle>';
+        });
+        $('c-dots').innerHTML = dots;
+
+        var xs = '';
+        d.labels.forEach(function (l, i) {
+          xs += '<text x="' + pts[i][0].toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + T(l) + '</text>';
+        });
+        $('c-x').innerHTML = xs;
+
+        var sum = d.vals.reduce(function (a, b) { return a + b; }, 0);
+        var avg = sum / n;
+        $('s-avg').textContent = avg.toFixed(1) + ' Mbps';
+        $('s-max').textContent = Math.max.apply(null, d.vals) + ' Mbps';
+        $('s-min').textContent = Math.min.apply(null, d.vals) + ' Mbps';
+        var lv = level(avg);
+        $('qtext').textContent = T('Hız kalitesi:') + ' ' + T(lv.t);
+        $('quality').style.color = lv.c;
+        $('qtext').style.color = '#eef2fb';
+      }
+      document.querySelectorAll('.tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+          b.classList.add('on');
+          render(b.getAttribute('data-mode'));
+        });
+      });
+      document.addEventListener('langchange', function () { render(); });
+      render('min');
+    })();
+
+    // Özel imleç: nokta anında, halka gecikmeli takip eder, hareket ederken renkli iz bırakır
+    (function () {
+      var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!fine || window.innerWidth < 900) return;
+
+      var cv = document.createElement('canvas');
+      cv.id = 'cur-trail';
+      var ring = document.createElement('div');
+      ring.className = 'cur-ring';
+      var dot = document.createElement('div');
+      dot.className = 'cur-dot';
+      document.body.appendChild(cv);
+      document.body.appendChild(ring);
+      document.body.appendChild(dot);
+
+      var ctx = cv.getContext('2d');
+      var W, H, DPR = Math.min(window.devicePixelRatio || 1, 2);
+      function size() {
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = W * DPR; cv.height = H * DPR;
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      }
+      size();
+      window.addEventListener('resize', size);
+
+      var mx = 0, my = 0, rx = 0, ry = 0, inside = false, trail = [];
+
+      document.addEventListener('mousemove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (!inside) {
+          inside = true; rx = mx; ry = my;
+          document.documentElement.classList.add('fx-cursor');
+          ring.style.opacity = 1; dot.style.opacity = 1;
+        }
+      });
+      window.addEventListener('blur', function () {
+        inside = false;
+        document.documentElement.classList.remove('fx-cursor');
+        ring.style.opacity = 0; dot.style.opacity = 0;
+        trail = [];
+      });
+      document.addEventListener('mouseleave', function () {
+        inside = false;
+        ring.style.opacity = 0; dot.style.opacity = 0;
+        trail = [];
+      });
+
+      var sel = 'a, button, summary, .tab, .arr, .dot, .btn';
+      document.addEventListener('mouseover', function (e) {
+        if (e.target.closest && e.target.closest(sel)) ring.classList.add('hover');
+      });
+      document.addEventListener('mouseout', function (e) {
+        if (e.target.closest && e.target.closest(sel)) ring.classList.remove('hover');
+      });
+
+      function col(p) {
+        var c = [[34, 211, 238], [167, 139, 250], [244, 114, 182]];
+        var seg = p < 0.5 ? 0 : 1, u = p < 0.5 ? p * 2 : (p - 0.5) * 2;
+        var a = c[seg], b = c[seg + 1];
+        return 'rgb(' + [0, 1, 2].map(function (i) {
+          return Math.round(a[i] + (b[i] - a[i]) * u);
+        }).join(',') + ')';
+      }
+
+      function frame(t) {
+        var k = reduce ? 1 : 0.2;
+        rx += (mx - rx) * k;
+        ry += (my - ry) * k;
+        ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%)';
+        dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0) translate(-50%,-50%)';
+
+        ctx.clearRect(0, 0, W, H);
+        if (inside && !reduce) trail.push({ x: mx, y: my, t: t });
+        while (trail.length && t - trail[0].t > 280) trail.shift();
+
+        for (var i = 1; i < trail.length; i++) {
+          var a = trail[i - 1], b = trail[i], p = i / trail.length;
+          ctx.globalAlpha = p * 0.85;
+          ctx.lineWidth = 1 + p * 3;
+          ctx.strokeStyle = col(p);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('dg-lang'); } catch (e) {}
+      if (saved) { if (saved === 'en') setLang('en', true); return; }
+      var nav = ((navigator.language || navigator.userLanguage || 'tr') + '').toLowerCase();
+      if (nav.indexOf('en') === 0) setLang('en', false);
+    })();
+  </script>
+  <script>
+    // Anonim ziyaret sayacı: çerez yok, IP kaydı yok
+    (function () {
+      try {
+        if (/bot|crawl|spider|preview|headless/i.test(navigator.userAgent || '')) return;
+        fetch('/api/track', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ ref: document.referrer || '', path: location.pathname }) });
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
