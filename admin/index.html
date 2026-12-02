@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Arama motorlarının bu sayfayı dizinlemesini engeller -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>ZetLoad Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Grafikler için Chart.js (sürüm sabitlendi) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+  <style>
+    /* Ana sitenin renk paleti ile aynı değişkenler */
+    :root {
+      --bg: #0a0f1d;
+      --bg-2: #0f1729;
+      --surface: rgba(255, 255, 255, .04);
+      --surface-2: rgba(255, 255, 255, .07);
+      --border: rgba(255, 255, 255, .10);
+      --text: #eef2fb;
+      --muted: #9aa7c2;
+      --cyan: #22d3ee;
+      --blue: #38bdf8;
+      --violet: #a78bfa;
+      --pink: #f472b6;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+      --grad: linear-gradient(135deg, var(--cyan), var(--violet) 55%, var(--pink));
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent
+    }
+
+    .mono {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: .85rem;
+      word-break: break-all
+    }
+
+    /* ---------- Giriş ekranı ---------- */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at top, rgba(34, 211, 238, .12), transparent 60%), var(--bg)
+    }
+
+    .login-card {
+      width: min(400px, 100%);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .4)
+    }
+
+    .login-card h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 6px
+    }
+
+    .login-card p.sub {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 24px
+    }
+
+    .login-note {
+      margin-top: 20px;
+      font-size: .8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px
+    }
+
+    /* ---------- Genel düzen ---------- */
+    .app {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      min-height: 100vh
+    }
+
+    .side {
+      background: var(--bg-2);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: sticky;
+      top: 0;
+      height: 100vh
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      padding: 6px 10px 22px
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .95rem
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text)
+    }
+
+    .nav-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: inset 3px 0 0 var(--cyan)
+    }
+
+    .side .spacer {
+      flex: 1
+    }
+
+    .main {
+      padding: 28px 32px 60px;
+      min-width: 0
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap
+    }
+
+    .topbar h1 {
+      font-size: 1.6rem;
+      font-weight: 800
+    }
+
+    .topbar small {
+      color: var(--muted);
+      display: block;
+      font-size: .85rem
+    }
+
+    /* ---------- Bileşenler ---------- */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-width: 0
+    }
+
+    .card h2 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 14px
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px
+    }
+
+    .grid-4 {
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr))
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr))
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 18px
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: .85rem;
+      font-weight: 600
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 4px;
+      letter-spacing: -.02em
+    }
+
+    .stat-foot {
+      color: var(--muted);
+      font-size: .8rem;
+      margin-top: 4px
+    }
+
+    .chart-box {
+      position: relative;
+      height: 280px
+    }
+
+    .chart-box.short {
+      height: 240px
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    td.num,
+    th.num {
+      text-align: right;
+      white-space: nowrap
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 18px 0;
+      font-size: .92rem
+    }
+
+    .table-wrap {
+      overflow-x: auto
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 700;
+      border: 1px solid var(--border)
+    }
+
+    .badge.ok {
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, .4)
+    }
+
+    .badge.warn {
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, .4)
+    }
+
+    .badge.muted {
+      color: var(--muted)
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: .9rem;
+      transition: .2s
+    }
+
+    .btn:hover {
+      border-color: rgba(255, 255, 255, .25)
+    }
+
+    .btn:disabled {
+      opacity: .5;
+      cursor: not-allowed
+    }
+
+    .btn.primary {
+      background: var(--grad);
+      border: 0;
+      color: #06101c
+    }
+
+    .btn.danger {
+      color: var(--bad);
+      border-color: rgba(248, 113, 113, .35)
+    }
+
+    .btn.small {
+      padding: 6px 10px;
+      font-size: .8rem;
+      border-radius: 10px
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 14px
+    }
+
+    .field label {
+      font-size: .85rem;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      outline: none
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: var(--cyan)
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical
+    }
+
+    .select option {
+      background: var(--bg-2)
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .92rem;
+      color: var(--text);
+      margin-bottom: 12px
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--cyan)
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .msg {
+      font-size: .88rem;
+      color: var(--bad);
+      min-height: 1.2em;
+      margin-top: 6px
+    }
+
+    .ann {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border)
+    }
+
+    .ann:last-child {
+      border-bottom: 0
+    }
+
+    .ann p {
+      font-size: .95rem
+    }
+
+    .ann small {
+      color: var(--muted);
+      font-size: .78rem
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      display: grid;
+      gap: 10px;
+      z-index: 50
+    }
+
+    .toast {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: .9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+      max-width: 340px
+    }
+
+    .toast.err {
+      border-left-color: var(--bad)
+    }
+
+    /* ---------- Mobil ---------- */
+    @media (max-width:860px) {
+      .app {
+        grid-template-columns: 1fr
+      }
+
+      .side {
+        position: static;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 14px;
+        gap: 4px
+      }
+
+      .brand {
+        padding: 0 8px 0 4px
+      }
+
+      .side .spacer {
+        display: none
+      }
+
+      .nav-btn {
+        width: auto;
+        padding: 8px 10px;
+        font-size: .85rem
+      }
+
+      .main {
+        padding: 20px 16px 48px
+      }
+
+      .form-row {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================== GİRİŞ EKRANI ===================== -->
+  <div id="login-view" class="login-wrap">
+    <div class="login-card">
+      <h1><span class="grad-text">ZetLoad</span> Yönetim</h1>
+      <p class="sub">Devam etmek için kullanıcı adınızı ve şifrenizi girin.</p>
+      <form id="login-form" autocomplete="off">
+        <div class="field">
+          <label for="login-user">Kullanıcı adı</label>
+          <input id="login-user" class="input" type="text" required autocomplete="username" autocapitalize="none"
+            spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="login-pass">Şifre</label>
+          <input id="login-pass" class="input" type="password" required autocomplete="current-password">
+        </div>
+        <button class="btn primary" type="submit" style="width:100%">Giriş yap</button>
+        <div id="login-error" class="msg" role="alert"></div>
+      </form>
+      <div class="login-note">
+        Bu sayfa herkese açıktır ancak hiçbir veri içermez. İstatistik, sürüm ve ayar bilgileri yalnızca
+        doğru şifreyle giriş yapıldıktan sonra sunucudan çekilir. Şifre denemeleri sunucuda sınırlandırılır.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== YÖNETİM PANELİ ===================== -->
+  <div id="app-view" class="app" hidden>
+    <aside class="side">
+      <div class="brand grad-text">ZetLoad</div>
+      <button class="nav-btn active" data-tab="genel">📊 Genel</button>
+      <button class="nav-btn" data-tab="indirmeler">⬇️ İndirmeler</button>
+      <button class="nav-btn" data-tab="surumler">🏷️ Sürümler</button>
+      <button class="nav-btn" data-tab="duyurular">📢 Duyurular</button>
+      <button class="nav-btn" data-tab="ayarlar">⚙️ Ayarlar</button>
+      <div class="spacer"></div>
+      <button class="nav-btn" id="logout-btn">🚪 Çıkış yap</button>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1 id="page-title">Genel</h1>
+          <small id="last-updated">Veriler yükleniyor…</small>
+        </div>
+        <button class="btn" id="refresh-btn">↻ Yenile</button>
+      </div>
+
+      <!-- Genel -->
+      <section data-panel="genel">
+        <div class="grid grid-4 stack">
+          <div class="card">
+            <div class="stat-label">Toplam görüntüleme</div>
+            <div class="stat-value" id="st-total">–</div>
+            <div class="stat-foot">Tüm zamanlar</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Bugün</div>
+            <div class="stat-value" id="st-today">–</div>
+            <div class="stat-foot">UTC gününe göre</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Son 30 gün</div>
+            <div class="stat-value" id="st-30">–</div>
+            <div class="stat-foot" id="st-30-foot"></div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Toplam indirme</div>
+            <div class="stat-value" id="st-downloads">–</div>
+            <div class="stat-foot">Tüm sürümler (GitHub)</div>
+          </div>
+        </div>
+        <div class="card stack" style="margin-bottom:18px">
+          <h2>Günlük görüntüleme (son 30 gün)</h2>
+          <div class="chart-box"><canvas id="chart-daily"></canvas></div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h2>En çok görüntülenen sayfalar</h2>
+            <div class="table-wrap" id="tbl-paths"></div>
+          </div>
+          <div class="card">
+            <h2>Ziyaretçi kaynakları</h2>
+            <div class="table-wrap" id="tbl-refs"></div>
+          </div>
+          <div class="card">
+            <h2>Ülkeler</h2>
+            <div class="table-wrap" id="tbl-countries"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- İndirmeler -->
+      <section data-panel="indirmeler" hidden>
+        <div class="grid grid-4 stack">
+          <div class="card">
+            <div class="stat-label">Toplam indirme</div>
+            <div class="stat-value" id="dl-total">–</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">En çok indirilen sürüm</div>
+            <div class="stat-value" id="dl-top" style="font-size:1.4rem">–</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Yayımlanan sürüm</div>
+            <div class="stat-value" id="dl-count">–</div>
+          </div>
+        </div>
+        <div class="card stack" style="margin-bottom:18px">
+          <h2>Sürümlere göre indirme</h2>
+          <div class="chart-box"><canvas id="chart-dl"></canvas></div>
+        </div>
+        <div class="card">
+          <h2>Dosya bazında indirmeler</h2>
+          <div class="table-wrap" id="tbl-dl-assets"></div>
+        </div>
+      </section>
+
+      <!-- Sürümler -->
+      <section data-panel="surumler" hidden>
+        <div class="grid grid-2 stack">
+          <div class="card">
+            <h2>Yeni sürüm oluştur</h2>
+            <form id="rel-form">
+              <div class="form-row">
+                <div class="field"><label for="rel-tag">Etiket (tag)</label><input id="rel-tag" class="input"
+                    placeholder="v1.4.1" required></div>
+                <div class="field"><label for="rel-name">Başlık</label><input id="rel-name" class="input"
+                    placeholder="ZetLoad 1.4.1"></div>
+              </div>
+              <div class="field"><label for="rel-body">Sürüm notları</label><textarea id="rel-body" class="textarea"
+                  placeholder="Bu sürümde neler değişti?"></textarea></div>
+              <label class="check"><input type="checkbox" id="rel-draft" checked> Taslak olarak kaydet
+                (yayımlanmasın)</label>
+              <label class="check"><input type="checkbox" id="rel-pre"> Ön sürüm (prerelease)</label>
+              <button class="btn primary" type="submit">Sürümü oluştur</button>
+              <div class="msg" id="rel-msg"></div>
+            </form>
+          </div>
+          <div class="card">
+            <h2>Dosya yükle</h2>
+            <form id="asset-form">
+              <div class="field"><label for="asset-release">Sürüm</label><select id="asset-release" class="select"
+                  required></select></div>
+              <div class="field"><label for="asset-file">Dosya (örn. ZetLoadSetup.1.4.1.exe)</label><input
+                  id="asset-file" class="input" type="file" required></div>
+              <button class="btn primary" type="submit">Yükle</button>
+              <div class="msg" id="asset-msg"></div>
+            </form>
+            <p class="empty" style="padding:12px 0 0">Büyük dosyalar için Cloudflare'in istek boyutu sınırı geçerlidir
+              (ücretsiz planda 100 MB). Daha büyük dosyaları GitHub'da doğrudan yükleyin.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Tüm sürümler</h2>
+          <div class="table-wrap" id="tbl-releases"></div>
+        </div>
+      </section>
+
+      <!-- Duyurular -->
+      <section data-panel="duyurular" hidden>
+        <div class="card stack" style="margin-bottom:18px">
+          <h2>Yeni duyuru</h2>
+          <form id="ann-form">
+            <div class="field"><label for="ann-text">Duyuru metni (en fazla 300 karakter)</label><textarea id="ann-text"
+                class="textarea" maxlength="300" required></textarea></div>
+            <button class="btn primary" type="submit">Duyuruyu ekle</button>
+            <div class="msg" id="ann-msg"></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Duyurular</h2>
+          <div id="ann-list"></div>
+        </div>
+      </section>
+
+      <!-- Ayarlar -->
+      <section data-panel="ayarlar" hidden>
+        <div class="card" style="max-width:640px">
+          <h2>Site ayarları</h2>
+          <form id="set-form">
+            <label class="check"><input type="checkbox" id="set-maint"> Bakım modu (site ziyaretçilere bakım uyarısı
+              gösterir)</label>
+            <div class="field"><label for="set-banner">Üst bilgi bandı metni (boş bırakılırsa gösterilmez)</label><input
+                id="set-banner" class="input" maxlength="200"></div>
+            <button class="btn primary" type="submit">Ayarları kaydet</button>
+            <div class="msg" id="set-msg"></div>
+          </form>
+          <p class="empty" style="padding:14px 0 0">Not: Bu ayarların ana sitede görünmesi için kurulum rehberindeki
+            isteğe bağlı kod parçasını eklemeniz gerekir.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       AYARLAR
+       Worker adresinizi kurulum sonrası buraya yazın.
+       Örnek: https://zetload-api.kullaniciadiniz.workers.dev
+       ============================================================ */
+    const API_BASE = "https://zetload-api.workers.dev";
+
+    /* ---------- Yardımcılar ---------- */
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = (n) => Number(n || 0).toLocaleString('tr-TR');
+    const fmtDate = (iso) => iso ? new Date(iso).toLocaleDateString('tr-TR') : '–';
+
+    function toast(text, isError = false) {
+      const el = document.createElement('div');
+      el.className = 'toast' + (isError ? ' err' : '');
+      el.textContent = text;
+      $('toast').appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    /* Oturum bilgisini sessionStorage'da tutarız: sekme kapanınca silinir.
+       Güvenlik burada değil, sunucuda sağlanır. */
+    function getToken() {
+      const exp = Number(sessionStorage.getItem('zl_exp') || 0);
+      if (!exp || exp < Date.now()) { sessionStorage.removeItem('zl_token'); return null; }
+      return sessionStorage.getItem('zl_token');
+    }
+
+    /* Tüm API çağrılarının geçtiği tek yer. Oturum yoksa / süresi dolduysa girişe döner. */
+    async function api(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (opts.auth !== false) {
+        const token = getToken();
+        if (token) headers.Authorization = 'Bearer ' + token;
+      }
+      let body = opts.body;
+      if (opts.json !== undefined) {
+        headers['Content-Type'] = 'application/json';
+        body = JSON.stringify(opts.json);
+      }
+      let res;
+      try {
+        res = await fetch(API_BASE + path, { method: opts.method || 'GET', headers, body });
+      } catch (e) {
+        throw new Error('Sunucuya ulaşılamadı. API adresini ve internet bağlantınızı kontrol edin.');
+      }
+      if (res.status === 401 && opts.auth !== false) {
+        logout(true);
+        throw new Error('Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.');
+      }
+      const isJson = (res.headers.get('content-type') || '').includes('application/json');
+      const data = isJson ? await res.json() : null;
+      if (!res.ok) throw new Error((data && data.error) || ('İstek başarısız (' + res.status + ')'));
+      return data;
+    }
+
+    /* ---------- Giriş / çıkış ---------- */
+    function showLogin() {
+      $('app-view').hidden = true;
+      $('login-view').hidden = false;
+      $('login-pass').value = '';
+      $('login-user').value = '';
+    }
+
+    function showApp() {
+      $('login-view').hidden = true;
+      $('app-view').hidden = false;
+      loadAll();
+    }
+
+    function logout(silent) {
+      const token = getToken();
+      if (token && !silent) {
+        // Sunucudaki oturumu da kapat. Token henüz silinmeden gönderilmeli.
+        fetch(API_BASE + '/api/auth/logout', { method: 'POST', headers: { Authorization: 'Bearer ' + token } }).catch(() => { });
+      }
+      sessionStorage.removeItem('zl_token');
+      sessionStorage.removeItem('zl_exp');
+      if (silent) toast('Oturum sona erdi, lütfen tekrar giriş yapın.', true);
+      showLogin();
+    }
+
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('login-error').textContent = '';
+      try {
+        const data = await api('/api/auth/login', {
+          method: 'POST',
+          json: { username: $('login-user').value.trim(), password: $('login-pass').value },
+          auth: false,
+        });
+        sessionStorage.setItem('zl_token', data.token);
+        sessionStorage.setItem('zl_exp', String(data.expires_at));
+        showApp();
+      } catch (err) {
+        $('login-error').textContent = err.message;
+      }
+    });
+
+    $('logout-btn').addEventListener('click', () => logout(false));
+
+    /* ---------- Sekmeler ---------- */
+    const TITLES = { genel: 'Genel', indirmeler: 'İndirmeler', surumler: 'Sürümler', duyurular: 'Duyurular', ayarlar: 'Ayarlar' };
+    let currentTab = 'genel';
+
+    document.querySelectorAll('.nav-btn[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+      $('page-title').textContent = TITLES[tab];
+      // Sekmeye özel veriler
+      if (tab === 'duyurular') loadAnnouncements();
+      if (tab === 'ayarlar') loadSettings();
+      if (tab === 'surumler' || tab === 'indirmeler') loadReleases();
+    }
+
+    $('refresh-btn').addEventListener('click', () => loadAll(true));
+
+    /* ---------- Veri yükleme ---------- */
+    async function loadAll(manual) {
+      try {
+        await Promise.all([loadStats(), loadReleases()]);
+        if (currentTab === 'duyurular') await loadAnnouncements();
+        if (currentTab === 'ayarlar') await loadSettings();
+        $('last-updated').textContent = 'Son güncelleme: ' + new Date().toLocaleTimeString('tr-TR');
+        if (manual) toast('Veriler güncellendi.');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    }
+
+    /* ---------- Genel: istatistikler ---------- */
+    let chartDaily = null;
+    let chartDl = null;
+
+    async function loadStats() {
+      const s = await api('/api/stats');
+      $('st-total').textContent = fmt(s.total);
+      $('st-today').textContent = fmt(s.today);
+      const last30 = s.daily.reduce((t, d) => t + d.c, 0);
+      $('st-30').textContent = fmt(last30);
+      $('st-30-foot').textContent = 'Günlük ortalama: ' + fmt(Math.round(last30 / 30));
+
+      // Son 30 günü, veri olmayan günler 0 olacak şekilde doldur
+      const map = Object.fromEntries(s.daily.map((d) => [d.day, d.c]));
+      const labels = [];
+      const counts = [];
+      for (let i = 29; i >= 0; i--) {
+        const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+        labels.push(day.slice(5));
+        counts.push(map[day] || 0);
+      }
+      if (chartDaily) chartDaily.destroy();
+      chartDaily = new Chart($('chart-daily'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Görüntüleme', data: counts, borderColor: '#22d3ee', backgroundColor: 'rgba(34,211,238,.15)', fill: true, tension: .35, pointRadius: 0 }] },
+        options: chartOptions(false),
+      });
+
+      renderTable('tbl-paths', ['Sayfa', 'Görüntüleme'], s.paths.map((p) => [`<span class="mono">${esc(p.path)}</span>`, fmt(p.c)]), 'Henüz veri yok.');
+      renderTable('tbl-refs', ['Kaynak', 'Ziyaret'], s.referrers.map((r) => [esc(r.host), fmt(r.c)]), 'Kaynak verisi yok (doğrudan girişler burada görünmez).');
+      renderTable('tbl-countries', ['Ülke', 'Görüntüleme'], s.countries.map((c) => [esc(c.country), fmt(c.c)]), 'Henüz veri yok.');
+    }
+
+    function chartOptions(legend) {
+      return {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: legend, labels: { color: '#9aa7c2' } } },
+        scales: {
+          x: { ticks: { color: '#9aa7c2', maxRotation: 0, autoSkipPadding: 14 }, grid: { color: 'rgba(255,255,255,.05)' } },
+          y: { beginAtZero: true, ticks: { color: '#9aa7c2', precision: 0 }, grid: { color: 'rgba(255,255,255,.05)' } },
+        },
+      };
+    }
+
+    /* Basit tablo oluşturucu. Hücre değerleri zaten kaçışlanmış (esc) olmalıdır. */
+    function renderTable(containerId, headers, rows, emptyText) {
+      const el = $(containerId);
+      if (!rows.length) { el.innerHTML = `<div class="empty">${esc(emptyText)}</div>`; return; }
+      el.innerHTML = `<table><thead><tr>${headers.map((h, i) => `<th class="${i ? 'num' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? 'num' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    }
+
+    /* ---------- Sürümler & indirmeler ---------- */
+    let releases = [];
+
+    async function loadReleases() {
+      const data = await api('/api/releases');
+      releases = data.releases;
+      $('st-downloads').textContent = fmt(data.total);
+      $('dl-total').textContent = fmt(data.total);
+      $('dl-count').textContent = fmt(releases.length);
+      const top = [...releases].sort((a, b) => b.downloads - a.downloads)[0];
+      $('dl-top').textContent = top ? `${top.tag} (${fmt(top.downloads)})` : '–';
+
+      renderReleaseTable();
+      renderDownloads();
+      renderReleaseSelect();
+    }
+
+    function releaseStatus(r) {
+      if (r.draft) return '<span class="badge warn">Taslak</span>';
+      if (r.prerelease) return '<span class="badge muted">Ön sürüm</span>';
+      return '<span class="badge ok">Yayında</span>';
+    }
+
+    function renderReleaseTable() {
+      const el = $('tbl-releases');
+      if (!releases.length) { el.innerHTML = '<div class="empty">Henüz sürüm yok.</div>'; return; }
+      el.innerHTML = `<table>
+    <thead><tr><th>Etiket</th><th>Başlık</th><th>Durum</th><th>Yayın</th><th class="num">İndirme</th><th></th></tr></thead>
+    <tbody>${releases.map((r) => `
+      <tr>
+        <td class="mono">${esc(r.tag)}</td>
+        <td>${esc(r.name || '')}</td>
+        <td>${releaseStatus(r)}</td>
+        <td>${fmtDate(r.published_at)}</td>
+        <td class="num">${fmt(r.downloads)}</td>
+        <td><div class="row-actions" style="justify-content:flex-end">
+          <a class="btn small" href="${esc(r.html_url)}" target="_blank" rel="noopener">GitHub</a>
+          <button class="btn small" data-act="toggle-draft" data-id="${r.id}" data-draft="${r.draft}">${r.draft ? 'Yayımla' : 'Taslağa al'}</button>
+          <button class="btn small" data-act="edit-notes" data-id="${r.id}">Not</button>
+          <button class="btn small danger" data-act="delete" data-id="${r.id}" data-tag="${esc(r.tag)}">Sil</button>
+        </div></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+    }
+
+    function renderDownloads() {
+      const sorted = [...releases].sort((a, b) => b.downloads - a.downloads);
+      if (chartDl) chartDl.destroy();
+      chartDl = new Chart($('chart-dl'), {
+        type: 'bar',
+        data: {
+          labels: sorted.map((r) => r.tag),
+          datasets: [{ label: 'İndirme', data: sorted.map((r) => r.downloads), backgroundColor: 'rgba(167,139,250,.6)', borderColor: '#a78bfa', borderWidth: 1, borderRadius: 8 }],
+        },
+        options: chartOptions(false),
+      });
+
+      const rows = [];
+      releases.forEach((r) => r.assets.forEach((a) => rows.push([
+        `<span class="mono">${esc(a.name)}</span>`,
+        esc(r.tag),
+        (a.size / 1048576).toFixed(1) + ' MB',
+        fmt(a.downloads),
+      ])));
+      renderTable('tbl-dl-assets', ['Dosya', 'Sürüm', 'Boyut', 'İndirme'], rows.map((r) => [r[0], r[1], r[2], r[3]]), 'Henüz yüklenmiş dosya yok.');
+    }
+
+    function renderReleaseSelect() {
+      const sel = $('asset-release');
+      const current = sel.value;
+      sel.innerHTML = releases.map((r) => `<option value="${r.id}">${esc(r.tag)} ${r.draft ? '(taslak)' : ''}</option>`).join('');
+      if (current) sel.value = current;
+    }
+
+    /* Sürüm listesindeki düğmeler (olay yönlendirme) */
+    $('tbl-releases').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      try {
+        if (btn.dataset.act === 'toggle-draft') {
+          const makeDraft = btn.dataset.draft !== 'true';
+          await api(`/api/releases/${id}`, { method: 'PATCH', json: { draft: makeDraft } });
+          toast(makeDraft ? 'Sürüm taslağa alındı.' : 'Sürüm yayımlandı.');
+        }
+        if (btn.dataset.act === 'edit-notes') {
+          const current = releases.find((r) => String(r.id) === id);
+          const text = window.prompt('Sürüm notları:', current ? current.body : '');
+          if (text === null) return;
+          await api(`/api/releases/${id}`, { method: 'PATCH', json: { body: text } });
+          toast('Notlar güncellendi.');
+        }
+        if (btn.dataset.act === 'delete') {
+          if (!window.confirm(`"${btn.dataset.tag}" sürümü GitHub'dan kalıcı olarak silinecek. Emin misiniz?`)) return;
+          await api(`/api/releases/${id}`, { method: 'DELETE' });
+          toast('Sürüm silindi.');
+        }
+        await loadReleases();
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    $('rel-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('rel-msg').textContent = '';
+      try {
+        await api('/api/releases', {
+          method: 'POST',
+          json: {
+            tag: $('rel-tag').value.trim(),
+            name: $('rel-name').value.trim(),
+            body: $('rel-body').value,
+            draft: $('rel-draft').checked,
+            prerelease: $('rel-pre').checked,
+          },
+        });
+        toast('Sürüm oluşturuldu.');
+        e.target.reset();
+        $('rel-draft').checked = true;
+        await loadReleases();
+      } catch (err) {
+        $('rel-msg').textContent = err.message;
+      }
+    });
+
+    $('asset-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('asset-msg').textContent = '';
+      const file = $('asset-file').files[0];
+      if (!file) return;
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'Yükleniyor…';
+      try {
+        await api(`/api/releases/${$('asset-release').value}/assets?name=${encodeURIComponent(file.name)}`, {
+          method: 'POST',
+          body: file,
+          headers: { 'Content-Type': file.type || 'application/octet-stream' },
+        });
+        toast('Dosya yüklendi.');
+        e.target.reset();
+        await loadReleases();
+      } catch (err) {
+        $('asset-msg').textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Yükle';
+      }
+    });
+
+    /* ---------- Duyurular ---------- */
+    async function loadAnnouncements() {
+      const data = await api('/api/announcements');
+      const el = $('ann-list');
+      if (!data.announcements.length) { el.innerHTML = '<div class="empty">Henüz duyuru yok.</div>'; return; }
+      el.innerHTML = data.announcements.map((a) => `
+    <div class="ann">
+      <div>
+        <p>${esc(a.text)}</p>
+        <small>${fmtDate(new Date(a.created_at).toISOString())} · ${a.active ? '<span class="badge ok">Aktif</span>' : '<span class="badge muted">Pasif</span>'}</small>
+      </div>
+      <div class="row-actions">
+        <button class="btn small" data-ann="toggle" data-id="${a.id}" data-active="${a.active ? 'true' : 'false'}">${a.active ? 'Pasifleştir' : 'Aktifleştir'}</button>
+        <button class="btn small danger" data-ann="delete" data-id="${a.id}">Sil</button>
+      </div>
+    </div>`).join('');
+    }
+
+    $('ann-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('ann-msg').textContent = '';
+      try {
+        await api('/api/announcements', { method: 'POST', json: { text: $('ann-text').value.trim() } });
+        $('ann-text').value = '';
+        toast('Duyuru eklendi.');
+        await loadAnnouncements();
+      } catch (err) {
+        $('ann-msg').textContent = err.message;
+      }
+    });
+
+    $('ann-list').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-ann]');
+      if (!btn) return;
+      try {
+        if (btn.dataset.ann === 'toggle') {
+          const active = btn.dataset.active !== 'true';
+          await api(`/api/announcements/${btn.dataset.id}`, { method: 'PATCH', json: { active } });
+        }
+        if (btn.dataset.ann === 'delete') {
+          if (!window.confirm('Bu duyuru silinsin mi?')) return;
+          await api(`/api/announcements/${btn.dataset.id}`, { method: 'DELETE' });
+        }
+        await loadAnnouncements();
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    /* ---------- Ayarlar ---------- */
+    async function loadSettings() {
+      const s = await api('/api/settings');
+      $('set-maint').checked = s.maintenance === '1';
+      $('set-banner').value = s.banner || '';
+    }
+
+    $('set-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('set-msg').textContent = '';
+      try {
+        await api('/api/settings', { method: 'PUT', json: { key: 'maintenance', value: $('set-maint').checked ? '1' : '0' } });
+        await api('/api/settings', { method: 'PUT', json: { key: 'banner', value: $('set-banner').value.trim() } });
+        toast('Ayarlar kaydedildi.');
+      } catch (err) {
+        $('set-msg').textContent = err.message;
+      }
+    });
+
+    /* ---------- Başlangıç ---------- */
+    if (getToken()) showApp(); else showLogin();
+  </script>
+</body>
+
+</html>
