@@ -888,7 +888,7 @@
 
   /* ======================= CONFIG ======================= */
   // Worker adresinizi buraya yazın. Boş ise aynı origin kullanılır.
-  const API_BASE = '';
+  const API_BASE = 'https://zetload-api.zetload-api.workers.dev';
   const TOKEN_KEY = 'zl_admin_token';
 
   /* ======================= HELPERS ======================= */
@@ -1269,13 +1269,25 @@
     err.hidden = true;
     btn.disabled = true;
     try {
-      const res = await fetch(API_BASE + '/api/login', {
+      const res = await fetch(API_BASE + '/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: $('#login-user').value.trim(), password: $('#login-pass').value }),
       });
-      if (!res.ok) throw new Error(res.status === 401 ? 'Kullanıcı adı veya şifre hatalı.' : 'Giriş yapılamadı, tekrar deneyin.');
+      if (!res.ok) {
+        let message = res.status === 401
+          ? 'Kullanıcı adı veya şifre hatalı.'
+          : `Giriş başarısız (HTTP ${res.status}). Worker API adresini ve /api/auth/login rotasını kontrol edin.`;
+        try {
+          const errorData = await res.json();
+          message = errorData.error || errorData.message || message;
+        } catch (_) {}
+        throw new Error(message);
+      }
       const data = await res.json();
+      if (!data || !data.token) {
+        throw new Error('Sunucu giriş yanıtında token göndermedi. Worker yanıtını kontrol edin.');
+      }
       setToken(data.token);
       $('#login-pass').value = '';
       showApp();
