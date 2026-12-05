@@ -516,6 +516,34 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; }
     }
+  
+    /* ---- Mobil taşma düzeltmesi (sağ taraf kesilmesini önler) ---- */
+    img, svg, canvas, video, iframe { max-width: 100%; }
+    p, li, h1, h2, h3, td, th, label, span { overflow-wrap: anywhere; }
+    @media (max-width: 480px) {
+      .container { width: calc(100% - 32px); }
+      .ways, .tips, .steps, .info, .safe-grid, .platforms { grid-template-columns: minmax(0, 1fr); }
+      .brand { margin-right: 12px; font-size: 1.05rem; }
+      .nav-links { gap: 10px; }
+      .nav-cta { padding: 8px 14px; }
+      .btn, .dl-btn { max-width: 100%; white-space: normal; text-align: center; }
+      .dl-meta span { max-width: 100%; }
+    }
+  
+    /* ---- Telefon: kaydırmalı ekran kartları ve içerik taşması ---- */
+    @media (max-width: 600px) {
+      .sc-track, #track { --sw: 100%; width: 100%; max-width: 100%; box-sizing: border-box; padding: 16px 0; gap: 12px; scroll-padding: 0; }
+      .slide, .slide > .platform, .slide .win { min-width: 0; max-width: 100%; }
+      .win, .win-body, .item, .row, .row .l, .addbar, .opts { min-width: 0; max-width: 100%; }
+      .row { flex-wrap: wrap; }
+      .row .l span, .row small, .addbar span, .item-top span { white-space: normal; overflow-wrap: anywhere; text-overflow: clip; overflow: visible; }
+      .addbar { flex-wrap: wrap; }
+      .addbar span { flex: 1 1 120px; }
+      .item-top { flex-wrap: wrap; }
+      .win-btn { white-space: normal; text-align: center; }
+      .opts { gap: 6px; }
+      .code { white-space: pre-wrap; overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
