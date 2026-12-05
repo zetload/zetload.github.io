@@ -544,6 +544,24 @@
       .opts { gap: 6px; }
       .code { white-space: pre-wrap; overflow-wrap: anywhere; }
     }
+  
+    /* ---- Telefon: üst menü sığsın, showcase kapsayıcının içinde kalsın ---- */
+    .glow { overflow: hidden; }
+    html, body { max-width: 100%; }
+    @media (max-width: 760px) {
+      .nav { height: auto; min-height: 70px; flex-wrap: wrap; justify-content: space-between; align-items: center; row-gap: 10px; padding: 12px 0; }
+      .brand { font-size: 1.05rem; margin-right: 0; }
+      .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 100%; }
+      .nav-links .lang { transform: scale(.85); transform-origin: right center; }
+      .nav-links .nav-icon { width: 30px; height: 30px; }
+      .nav-cta { padding: 8px 14px; white-space: nowrap; }
+      .showcase { width: 100%; max-width: 100%; overflow: hidden; }
+      .showcase .sc-track, #track { width: calc(100% - 32px); max-width: calc(100% - 32px); margin: 0 16px; }
+    }
+    @media (max-width: 420px) {
+      .nav-links .nav-icon { display: none; }
+      .nav-links .lang { transform: scale(.78); }
+    }
   </style>
 </head>
 <body>
