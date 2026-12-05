@@ -442,9 +442,7 @@
     .safe-link { display: inline-block; margin-top: 12px; color: var(--cyan); font-weight: 600; }
 
     /* Dil seçici */
-    .lang { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
-    .lang button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .04em; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
-    .lang button.on { background: var(--surface-2); color: var(--text); }
+    .lang { position: relative; display: inline-flex; }
     /* Güncelleme durumu */
     .status-row { display: flex; justify-content: center; margin-top: 26px; }
     .status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: .88rem; }
@@ -552,7 +550,6 @@
       .nav { height: auto; min-height: 70px; flex-wrap: wrap; justify-content: space-between; align-items: center; row-gap: 10px; padding: 12px 0; }
       .brand { font-size: 1.05rem; margin-right: 0; }
       .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 100%; }
-      .nav-links .lang { transform: scale(.85); transform-origin: right center; }
       .nav-links .nav-icon { width: 30px; height: 30px; }
       .nav-cta { padding: 8px 14px; white-space: nowrap; }
       .showcase { width: 100%; max-width: 100%; overflow: hidden; }
@@ -560,11 +557,33 @@
     }
     @media (max-width: 420px) {
       .nav-links .nav-icon { display: none; }
-      .nav-links .lang { transform: scale(.78); }
     }
+  
+    /* ---- Dil seçici: açılır menü (bayrak + ad) ---- */
+    .lang-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .82rem; font-weight: 700; letter-spacing: .03em; cursor: pointer; transition: border-color .2s; }
+    .lang-btn:hover, .lang.open .lang-btn { border-color: rgba(34,211,238,.45); }
+    .lang-btn:focus-visible, .lang-menu button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .lang .chev { width: 14px; height: 14px; color: var(--muted); transition: transform .2s; flex: none; }
+    .lang.open .chev { transform: rotate(180deg); }
+    .flag { display: inline-block; width: 22px; height: 15px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.14); }
+    .flag use { }
+    .lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 80; min-width: 190px; margin: 0; padding: 6px; list-style: none; display: grid; gap: 2px; background: #0f1a2e; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+    .lang-menu[hidden] { display: none; }
+    .lang-menu button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--text-2); font: inherit; font-size: .9rem; font-weight: 500; text-align: left; cursor: pointer; white-space: nowrap; }
+    .lang-menu button:hover { background: rgba(148,163,184,.1); color: var(--text); }
+    .lang-menu button.on { background: rgba(34,211,238,.1); color: var(--text); font-weight: 600; }
+    .lang-menu .code { margin-left: auto; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+    @media (max-width: 760px) { .lang-btn { height: 34px; padding: 0 10px; } }
   </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="flag-tr" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#E30A17"/><circle cx="22.5" cy="15" r="7.5" fill="#fff"/><circle cx="24.5" cy="15" r="6" fill="#E30A17"/><path fill="#fff" d="M34.20,11.40 L35.05,13.83 L37.62,13.89 L35.58,15.45 L36.32,17.91 L34.20,16.45 L32.08,17.91 L32.82,15.45 L30.78,13.89 L33.35,13.83 Z"/></symbol>
+  <symbol id="flag-en" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="uk-clip"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-clip)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></symbol>
+  <symbol id="flag-es" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#AA151B"/><rect y="7.5" width="60" height="15" fill="#F1BF00"/></symbol>
+  <symbol id="flag-ru" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="10" fill="#fff"/><rect y="10" width="60" height="10" fill="#0039A6"/><rect y="20" width="60" height="10" fill="#D52B1E"/></symbol>
+  <symbol id="flag-fr" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="20" height="30" fill="#002395"/><rect x="20" width="20" height="30" fill="#fff"/><rect x="40" width="20" height="30" fill="#ED2939"/></symbol>
+</defs></svg>
 
   <!-- Icon sprite + logo -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -636,7 +655,20 @@
         <a href="#destek">Destek</a>
         <a class="nav-icon" href="https://github.com/zetload/zetload.github.io" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
         <a class="nav-icon" href="https://discord.gg/Hs6mwPAP5N" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
-        <div class="lang"><button type="button" data-lang="tr" class="on">TR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="ru">RU</button><button type="button" data-lang="fr">FR</button></div>
+        <div class="lang" id="lang">
+          <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Dil seç">
+            <svg class="flag" aria-hidden="true"><use href="#flag-tr"/></svg>
+            <span class="lang-code">TR</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="listbox" hidden>
+            <li><button type="button" role="option" data-lang="tr" class="on" aria-selected="true"><svg class="flag" aria-hidden="true"><use href="#flag-tr"/></svg><span>Türkçe</span><span class="code">TR</span></button></li>
+            <li><button type="button" role="option" data-lang="en" aria-selected="false"><svg class="flag" aria-hidden="true"><use href="#flag-en"/></svg><span>English</span><span class="code">EN</span></button></li>
+            <li><button type="button" role="option" data-lang="es" aria-selected="false"><svg class="flag" aria-hidden="true"><use href="#flag-es"/></svg><span>Español</span><span class="code">ES</span></button></li>
+            <li><button type="button" role="option" data-lang="ru" aria-selected="false"><svg class="flag" aria-hidden="true"><use href="#flag-ru"/></svg><span>Русский</span><span class="code">RU</span></button></li>
+            <li><button type="button" role="option" data-lang="fr" aria-selected="false"><svg class="flag" aria-hidden="true"><use href="#flag-fr"/></svg><span>Français</span><span class="code">FR</span></button></li>
+          </ul>
+        </div>
         <a class="nav-cta" href="#indir">İndir</a>
       </nav>
     </div>
@@ -1447,14 +1479,46 @@
     function setLang(l, persist) {
       if (persist !== false) { try { localStorage.setItem('dg-lang', l); } catch (e) {} }
       translatePage(l);
-      document.querySelectorAll('.lang button').forEach(function (b) {
-        b.classList.toggle('on', b.getAttribute('data-lang') === l);
-      });
+      syncLangUI(l);
       document.dispatchEvent(new Event('langchange'));
     }
-    document.querySelectorAll('.lang button').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
-    });
+    function syncLangUI(l) {
+      var btn = document.getElementById('lang-btn');
+      if (!btn) return;
+      var names = { tr: ['TR', 'Türkçe'], en: ['EN', 'English'], es: ['ES', 'Español'], ru: ['RU', 'Русский'], fr: ['FR', 'Français'] };
+      var m = names[l] || names.tr;
+      btn.querySelector('use').setAttribute('href', '#flag-' + (names[l] ? l : 'tr'));
+      btn.querySelector('.lang-code').textContent = m[0];
+      btn.setAttribute('aria-label', 'Dil: ' + m[1]);
+      document.querySelectorAll('#lang-menu [data-lang]').forEach(function (b) {
+        var on = b.getAttribute('data-lang') === l;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    var langWrap = document.getElementById('lang');
+    var langBtn = document.getElementById('lang-btn');
+    var langMenu = document.getElementById('lang-menu');
+    function langOpen(open) {
+      if (!langWrap || !langMenu) return;
+      langMenu.hidden = !open;
+      langWrap.classList.toggle('open', open);
+      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (langBtn && langMenu) {
+      langBtn.addEventListener('click', function (e) { e.stopPropagation(); langOpen(langMenu.hidden); });
+      langMenu.querySelectorAll('[data-lang]').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          setLang(b.getAttribute('data-lang'));
+          langOpen(false);
+          langBtn.focus();
+        });
+      });
+      document.addEventListener('click', function (e) { if (!langWrap.contains(e.target)) langOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') langOpen(false); });
+      langOpen(false);
+    }
   </script>
   <script>
     // Bölümlerin belirmesi
