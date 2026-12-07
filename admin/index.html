@@ -1,429 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>ZetLoad Admin</title>
-<!--
-  KURULUM NOTU
-  - API_BASE: Cloudflare Worker adresinizi yazın (boş bırakılırsa aynı origin kullanılır).
-  - Aşağıdaki API rotaları ve yanıt yapıları tahmini olarak yazılmıştır. Worker'ınızdaki
-    gerçek rotalarla eşleşmiyorsa ilgili fonksiyonları düzenleyin (loadStats, loadDownloads,
-    loadReleases, loadAnnouncements, loadSettings ve form submit işleyicileri).
--->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./admin.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>ZetLoad | Yönetim Paneli</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <link rel="stylesheet" href="./admin.css">
+  <script src="./admin.js" defer></script>
 </head>
 <body>
-
-<!-- SVG icon sprite (Lucide-style, stroke based) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><path d="M7 7h.01"/></symbol>
-  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8"/></symbol>
-  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
-  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8M21 3v5h-5"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
-  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
-  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
-  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10.01-3-3"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></symbol>
-  <symbol id="i-chevrons" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
-  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
-</svg>
-
-<!-- ================= LOGIN ================= -->
-<section id="login-view" class="login-view" hidden>
-  <div class="login-card">
-    <div class="brand">
-      <span class="brand-mark">Z</span>
-      <span>ZetLoad</span>
-    </div>
-    <h1>Yönetici girişi</h1>
-    <p class="sub">Devam etmek için kimlik bilgilerinizi girin.</p>
-
-    <div id="login-error" class="alert" role="alert" hidden>
-      <svg class="icon icon-sm"><use href="#i-alert"/></svg>
-      <span></span>
-    </div>
-
-    <form id="login-form" autocomplete="on">
-      <div class="field">
-        <label for="login-user">Kullanıcı adı</label>
-        <input id="login-user" name="username" class="input" type="text" autocomplete="username" required />
-      </div>
-      <div class="field">
-        <label for="login-pass">Şifre</label>
-        <input id="login-pass" name="password" class="input" type="password" autocomplete="current-password" required />
-      </div>
-      <button type="submit" class="btn primary block" id="login-btn">Giriş yap</button>
+  <main id="loginView" class="login-shell">
+    <form id="loginForm" class="login-card">
+      <div class="brand"><span class="brand-icon">Z</span><div><b>ZetLoad</b><small>Yönetim paneli</small></div></div>
+      <p class="muted">Devam etmek için yönetici hesabınızla giriş yapın.</p>
+      <label>Kullanıcı adı<input id="username" name="username" autocomplete="username" required></label>
+      <label>Şifre<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <label class="remember"><input id="remember" type="checkbox"> Beni hatırla (30 gün)</label>
+      <p id="loginError" class="error" role="alert" hidden></p>
+      <button class="button primary" id="loginButton">Giriş yap</button>
     </form>
-  </div>
-</section>
-
-<!-- ================= APP ================= -->
-<div id="app-view" class="app" hidden>
-
-  <aside class="sidebar" id="sidebar">
-    <div class="sb-top">
-      <div class="sb-brand">
-        <span class="brand-mark">Z</span>
-        <span>ZetLoad</span>
-      </div>
-      <button class="sb-toggle" id="sb-toggle" type="button" title="Menüyü daralt" aria-label="Menüyü daralt">
-        <svg class="icon"><use href="#i-chevrons"/></svg>
-      </button>
-    </div>
-
-    <nav class="nav" aria-label="Ana menü">
-      <div class="nav-section">Genel</div>
-      <button class="nav-item active" data-tab="genel" type="button">
-        <svg class="icon"><use href="#i-home"/></svg><span>Genel</span>
-      </button>
-      <div class="nav-section">Yönetim</div>
-      <button class="nav-item" data-tab="indirmeler" type="button">
-        <svg class="icon"><use href="#i-download"/></svg><span>İndirmeler</span>
-      </button>
-      <button class="nav-item" data-tab="surumler" type="button">
-        <svg class="icon"><use href="#i-tag"/></svg><span>Sürümler</span>
-      </button>
-      <button class="nav-item" data-tab="duyurular" type="button">
-        <svg class="icon"><use href="#i-megaphone"/></svg><span>Duyurular</span>
-      </button>
-      <div class="nav-section">Sistem</div>
-      <button class="nav-item" data-tab="ayarlar" type="button">
-        <svg class="icon"><use href="#i-settings"/></svg><span>Ayarlar</span>
-      </button>
-    </nav>
-
-    <div class="sb-foot">
-      <div class="user">
-        <div class="avatar">A</div>
-        <div class="user-meta">
-          <div class="user-name">Yönetici</div>
-          <div class="user-role">Admin</div>
-        </div>
-      </div>
-      <button class="logout-btn" id="logout-btn" type="button">
-        <svg class="icon"><use href="#i-logout"/></svg><span>Çıkış yap</span>
-      </button>
-    </div>
-  </aside>
-  <div class="overlay" id="overlay"></div>
-
-  <main class="main">
-    <header class="mobile-bar">
-      <button class="menu-btn" id="menu-btn" type="button" aria-label="Menüyü aç">
-        <svg class="icon"><use href="#i-menu"/></svg>
-      </button>
-      <strong>ZetLoad</strong>
-      <button class="btn ghost sm" id="refresh-mobile" type="button" aria-label="Yenile">
-        <svg class="icon"><use href="#i-refresh"/></svg>
-      </button>
-    </header>
-
-    <div class="content">
-      <div class="page-head">
-        <div>
-          <h1 id="page-title">Genel</h1>
-          <p class="desc" id="page-desc">Site trafiği ve indirme özetleri.</p>
-        </div>
-        <div class="head-meta">
-          <span id="last-updated">Henüz güncellenmedi</span>
-          <button class="btn" id="refresh-btn" type="button">
-            <svg class="icon"><use href="#i-refresh"/></svg><span>Yenile</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- ===== GENEL ===== -->
-      <section class="panel active" data-panel="genel">
-        <div class="grid-stats">
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">Toplam görüntüleme</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-eye"/></svg></span>
-            </div>
-            <div class="stat-value" id="st-total">—</div>
-            <div class="stat-foot">Tüm zamanlar</div>
-          </article>
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">Bugünkü görüntüleme</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-bolt"/></svg></span>
-            </div>
-            <div class="stat-value" id="st-today">—</div>
-            <div class="stat-foot">Bugün alınan sayfa görüntülemeleri</div>
-          </article>
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">Son 30 gün</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
-            </div>
-            <div class="stat-value" id="st-30">—</div>
-            <div class="stat-foot" id="st-30-foot">—</div>
-          </article>
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">Toplam indirme</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-download"/></svg></span>
-            </div>
-            <div class="stat-value" id="st-downloads">—</div>
-            <div class="stat-foot">Tüm sürüm dosyaları</div>
-          </article>
-        </div>
-
-        <div class="card section">
-          <div class="card-head">
-            <h2>Günlük görüntülemeler</h2>
-            <span class="hint">Son dönem</span>
-          </div>
-          <div class="chart-box"><canvas id="chart-daily"></canvas></div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-head">
-              <h3><svg class="icon icon-sm" style="vertical-align:-3px;margin-right:6px"><use href="#i-file"/></svg>En çok görüntülenen sayfalar</h3>
-            </div>
-            <div id="tbl-paths"></div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h3><svg class="icon icon-sm" style="vertical-align:-3px;margin-right:6px"><use href="#i-inbox"/></svg>Ziyaretçi kaynakları</h3>
-            </div>
-            <div id="tbl-refs"></div>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h3><svg class="icon icon-sm" style="vertical-align:-3px;margin-right:6px"><use href="#i-globe"/></svg>Ülkeler</h3>
-            </div>
-            <div id="tbl-countries"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ===== İNDİRMELER ===== -->
-      <section class="panel" data-panel="indirmeler">
-        <div class="grid-stats" style="grid-template-columns: repeat(3, minmax(0,1fr));">
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">Toplam indirme</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-download"/></svg></span>
-            </div>
-            <div class="stat-value" id="dl-total">—</div>
-            <div class="stat-foot">Tüm sürümler</div>
-          </article>
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">En çok indirilen</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-tag"/></svg></span>
-            </div>
-            <div class="stat-value text-sm" id="dl-top">—</div>
-            <div class="stat-foot">En yüksek indirme sayısına sahip sürüm</div>
-          </article>
-          <article class="card stat">
-            <div class="stat-head">
-              <span class="stat-label">Sürüm sayısı</span>
-              <span class="stat-icon"><svg class="icon"><use href="#i-file"/></svg></span>
-            </div>
-            <div class="stat-value" id="dl-count">—</div>
-            <div class="stat-foot">İndirilebilir sürüm</div>
-          </article>
-        </div>
-
-        <div class="card section">
-          <div class="card-head">
-            <h2>Sürüme göre indirmeler</h2>
-          </div>
-          <div class="chart-box"><canvas id="chart-dl"></canvas></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>Dosyalar</h2>
-          </div>
-          <div id="tbl-dl-assets"></div>
-        </div>
-      </section>
-
-      <!-- ===== SÜRÜMLER ===== -->
-      <section class="panel" data-panel="surumler">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-head">
-              <h2>Yeni sürüm oluştur</h2>
-            </div>
-            <form id="rel-form" autocomplete="off">
-              <div class="field">
-                <label for="rel-tag">Sürüm etiketi</label>
-                <input id="rel-tag" class="input" type="text" placeholder="v1.2.0" required />
-                <span class="help">Git etiketi olarak kullanılır.</span>
-              </div>
-              <div class="field">
-                <label for="rel-name">Sürüm başlığı</label>
-                <input id="rel-name" class="input" type="text" placeholder="Örn. Performans güncellemesi" />
-              </div>
-              <div class="field">
-                <label for="rel-body">Sürüm notları</label>
-                <textarea id="rel-body" class="textarea mono" placeholder="Değişiklikleri Markdown ile yazın…"></textarea>
-              </div>
-              <div class="check-group">
-                <label class="check">
-                  <input type="checkbox" id="rel-draft" />
-                  <span>Taslak<small>Herkese açık olmaz</small></span>
-                </label>
-                <label class="check">
-                  <input type="checkbox" id="rel-pre" />
-                  <span>Ön sürüm<small>Kararlı olarak işaretlenmez</small></span>
-                </label>
-              </div>
-              <div class="form-actions">
-                <span class="form-msg" id="rel-msg"></span>
-                <button type="submit" class="btn primary">
-                  <svg class="icon"><use href="#i-plus"/></svg><span>Sürüm oluştur</span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="card-head">
-              <h2>Dosya yükle</h2>
-            </div>
-            <form id="asset-form" autocomplete="off">
-              <div class="field">
-                <label for="asset-release">Sürüm</label>
-                <select id="asset-release" class="select" required>
-                  <option value="">Sürüm seçin…</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="asset-file">Dosya</label>
-                <input id="asset-file" class="input" type="file" required />
-                <span class="help">Seçilen sürüme ek olarak yüklenir.</span>
-              </div>
-              <div class="form-actions">
-                <span class="form-msg" id="asset-msg"></span>
-                <button type="submit" class="btn primary">
-                  <svg class="icon"><use href="#i-upload"/></svg><span>Yükle</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>Sürümler</h2>
-            <span class="hint">Taslak, yayında ve ön sürümler</span>
-          </div>
-          <div id="tbl-releases"></div>
-        </div>
-      </section>
-
-      <!-- ===== DUYURULAR ===== -->
-      <section class="panel" data-panel="duyurular">
-        <div class="card section">
-          <div class="card-head">
-            <h2>Yeni duyuru</h2>
-          </div>
-          <form id="ann-form" autocomplete="off">
-            <div class="field">
-              <label for="ann-text">Duyuru metni</label>
-              <textarea id="ann-text" class="textarea" maxlength="500" placeholder="Kullanıcılara gösterilecek mesaj…"></textarea>
-              <span class="counter" id="ann-count">0 / 500</span>
-            </div>
-            <div class="form-actions">
-              <span class="form-msg" id="ann-msg"></span>
-              <button type="submit" class="btn primary" id="ann-submit" disabled>
-                <svg class="icon"><use href="#i-send"/></svg><span>Duyuru ekle</span>
-              </button>
-            </div>
-          </form>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <h2>Mevcut duyurular</h2>
-          </div>
-          <div id="ann-list" class="ann-list"></div>
-        </div>
-      </section>
-
-      <!-- ===== AYARLAR ===== -->
-      <section class="panel" data-panel="ayarlar">
-        <div class="card" style="max-width: 720px;">
-          <div class="card-head">
-            <h2>Site ayarları</h2>
-          </div>
-          <form id="set-form" autocomplete="off">
-            <div class="switch-row danger-zone">
-              <div>
-                <h4>Bakım modu</h4>
-                <p>Açıkken site ziyaretçilere bakım sayfası gösterir.</p>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="set-maint" />
-                <span class="track"></span>
-              </label>
-            </div>
-
-            <div class="field">
-              <label for="set-banner">Duyuru bandı metni</label>
-              <input id="set-banner" class="input" type="text" maxlength="200" placeholder="Üst bantta gösterilecek kısa metin" />
-              <span class="help">Boş bırakılırsa bant gizlenir.</span>
-            </div>
-
-            <div class="form-actions">
-              <span class="form-msg" id="set-msg"></span>
-              <button type="submit" class="btn primary">
-                <svg class="icon"><use href="#i-check"/></svg><span>Ayarları kaydet</span>
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
-    </div>
   </main>
-</div>
 
-<!-- Edit release notes dialog -->
-<dialog id="edit-dialog">
-  <div class="dialog-head">
-    <h3>Sürüm notlarını düzenle</h3>
-    <button class="icon-btn" type="button" data-close aria-label="Kapat"><svg class="icon"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="dialog-body">
-    <textarea id="edit-body" class="textarea mono" style="min-height:200px"></textarea>
-  </div>
-  <div class="dialog-foot">
-    <button class="btn ghost" type="button" data-close>Vazgeç</button>
-    <button class="btn primary" type="button" id="edit-save">Kaydet</button>
-  </div>
-</dialog>
+  <div id="dashboard" class="dashboard" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">Z</span><div><b>ZetLoad</b><small>Admin overview</small></div></div>
+      <div class="top-actions"><span id="updatedAt" class="muted"></span><button id="refreshButton" class="button secondary">↻ Yenile</button><button id="logoutButton" class="button danger">Çıkış</button></div>
+    </header>
+    <main class="main-content">
+      <section class="welcome">
+        <div><span class="eyebrow">GENEL BAKIŞ</span><h1>Site performansı</h1><p class="muted">ZetLoad ziyaretçileri, indirmeleri ve trafik kaynakları.</p></div>
+        <span id="connectionStatus" class="status">Veriler yükleniyor</span>
+      </section>
 
-<div id="toast" class="toast" role="status" aria-live="polite">
-  <svg class="icon"><use href="#i-check"/></svg>
-  <span></span>
-</div>
+      <section class="metric-grid">
+        <article class="metric-card blue"><span>Toplam görüntüleme</span><strong id="viewsTotal">—</strong><small>Bugün: <b id="viewsToday">—</b></small></article>
+        <article class="metric-card cyan"><span>Toplam indirme</span><strong id="downloadsTotal">—</strong><small>GitHub Releases resmi sayacı</small></article>
+        <article class="metric-card violet"><span>Ortalama ziyaret süresi</span><strong id="averageDuration">—</strong><small id="completedSessions">Tamamlanan oturum: —</small></article>
+        <article class="metric-card green"><span>Son 30 gün görüntüleme</span><strong id="views30">—</strong><small>Günlük toplam</small></article>
+      </section>
 
-<script src="./admin.js"></script>
+      <section class="content-grid">
+        <article class="card chart-card">
+          <div class="card-heading"><div><h2>Ziyaretçi trafiği</h2><p>Son 30 gün</p></div><span class="legend-dot">Görüntüleme</span></div>
+          <div class="chart-wrap"><canvas id="viewsChart" aria-label="Son 30 gün ziyaretçi grafiği"></canvas></div>
+        </article>
+        <article class="card countries-card">
+          <div class="card-heading"><div><h2>Ziyaretçi ülkeleri</h2><p>Son 30 gün</p></div></div>
+          <div id="countriesList" class="rank-list"><p class="muted">Veri bekleniyor…</p></div>
+        </article>
+      </section>
+
+      <section class="content-grid lower-grid">
+        <article class="card">
+          <div class="card-heading"><div><h2>En çok ziyaret edilen sayfalar</h2><p>Son 30 gün</p></div></div>
+          <div id="pagesTable" class="table-wrap"></div>
+        </article>
+        <article class="card">
+          <div class="card-heading"><div><h2>İndirme alan dosyalar</h2><p>GitHub Releases sayaçları</p></div></div>
+          <div id="assetsTable" class="table-wrap"></div>
+        </article>
+      </section>
+
+      <section class="card settings-card">
+        <div class="card-heading"><div><h2>Bakım modu</h2><p>Site bakım ekranını açıp kapatın.</p></div><span id="maintenanceState" class="status">Yükleniyor</span></div>
+        <div class="maintenance-row">
+          <label class="toggle"><input id="maintenanceToggle" type="checkbox"><span class="toggle-ui"></span><b id="maintenanceLabel">Kapalı</b></label>
+          <button id="saveMaintenance" class="button primary">Değişiklikleri kaydet</button>
+        </div>
+        <p id="maintenanceMessage" class="hint" aria-live="polite"></p>
+      </section>
+      <footer> ZETLOAD ADMIN <span>•</span> <span id="footerTime">—</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
