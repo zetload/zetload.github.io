@@ -1,81 +1,44 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <title>ZetLoad | Yönetim Paneli</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
-  <link rel="stylesheet" href="./admin.css">
-  <script src="./admin.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<title>ZetLoad | Yönetim Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+<link rel="stylesheet" href="./admin.css"><script src="./admin.js" defer></script>
 </head>
 <body>
-  <main id="loginView" class="login-shell">
-    <form id="loginForm" class="login-card">
-      <div class="brand"><span class="brand-icon">Z</span><div><b>ZetLoad</b><small>Yönetim paneli</small></div></div>
-      <p class="muted">Devam etmek için yönetici hesabınızla giriş yapın.</p>
-      <label>Kullanıcı adı<input id="username" name="username" autocomplete="username" required></label>
-      <label>Şifre<input id="password" name="password" type="password" autocomplete="current-password" required></label>
-      <label class="remember"><input id="remember" type="checkbox"> Beni hatırla (30 gün)</label>
-      <p id="loginError" class="error" role="alert" hidden></p>
-      <button class="button primary" id="loginButton">Giriş yap</button>
-    </form>
-  </main>
-
-  <div id="dashboard" class="dashboard" hidden>
-    <header class="topbar">
-      <div class="brand"><span class="brand-icon">Z</span><div><b>ZetLoad</b><small>Admin overview</small></div></div>
-      <div class="top-actions"><span id="updatedAt" class="muted"></span><button id="refreshButton" class="button secondary">↻ Yenile</button><button id="logoutButton" class="button danger">Çıkış</button></div>
-    </header>
-    <main class="main-content">
-      <section class="welcome">
-        <div><span class="eyebrow">GENEL BAKIŞ</span><h1>Site performansı</h1><p class="muted">ZetLoad ziyaretçileri, indirmeleri ve trafik kaynakları.</p></div>
-        <span id="connectionStatus" class="status">Veriler yükleniyor</span>
-      </section>
-
-      <section class="metric-grid">
-        <article class="metric-card blue"><span>Toplam görüntüleme</span><strong id="viewsTotal">—</strong><small>Bugün: <b id="viewsToday">—</b></small></article>
-        <article class="metric-card cyan"><span>Toplam indirme</span><strong id="downloadsTotal">—</strong><small>GitHub Releases resmi sayacı</small></article>
-        <article class="metric-card violet"><span>Ortalama ziyaret süresi</span><strong id="averageDuration">—</strong><small id="completedSessions">Tamamlanan oturum: —</small></article>
-        <article class="metric-card green"><span>Son 30 gün görüntüleme</span><strong id="views30">—</strong><small>Günlük toplam</small></article>
-      </section>
-
-      <section class="content-grid">
-        <article class="card chart-card">
-          <div class="card-heading"><div><h2>Ziyaretçi trafiği</h2><p>Son 30 gün</p></div><span class="legend-dot">Görüntüleme</span></div>
-          <div class="chart-wrap"><canvas id="viewsChart" aria-label="Son 30 gün ziyaretçi grafiği"></canvas></div>
-        </article>
-        <article class="card countries-card">
-          <div class="card-heading"><div><h2>Ziyaretçi ülkeleri</h2><p>Son 30 gün</p></div></div>
-          <div id="countriesList" class="rank-list"><p class="muted">Veri bekleniyor…</p></div>
-        </article>
-      </section>
-
-      <section class="content-grid lower-grid">
-        <article class="card">
-          <div class="card-heading"><div><h2>En çok ziyaret edilen sayfalar</h2><p>Son 30 gün</p></div></div>
-          <div id="pagesTable" class="table-wrap"></div>
-        </article>
-        <article class="card">
-          <div class="card-heading"><div><h2>İndirme alan dosyalar</h2><p>GitHub Releases sayaçları</p></div></div>
-          <div id="assetsTable" class="table-wrap"></div>
-        </article>
-      </section>
-
-      <section class="card settings-card">
-        <div class="card-heading"><div><h2>Bakım modu</h2><p>Site bakım ekranını açıp kapatın.</p></div><span id="maintenanceState" class="status">Yükleniyor</span></div>
-        <div class="maintenance-row">
-          <label class="toggle"><input id="maintenanceToggle" type="checkbox"><span class="toggle-ui"></span><b id="maintenanceLabel">Kapalı</b></label>
-          <button id="saveMaintenance" class="button primary">Değişiklikleri kaydet</button>
-        </div>
-        <p id="maintenanceMessage" class="hint" aria-live="polite"></p>
-      </section>
-      <footer> ZETLOAD ADMIN <span>•</span> <span id="footerTime">—</span></footer>
-    </main>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+<main id="loginView" class="login-shell">
+ <div class="login-glow"></div><form id="loginForm" class="login-card">
+  <div class="brand"><span class="brand-icon">Z</span><span><b>ZetLoad</b><small>YÖNETİM MERKEZİ</small></span></div>
+  <div class="login-intro"><span class="eyebrow">GÜVENLİ YÖNETİCİ ERİŞİMİ</span><h1>Tekrar hoş geldin.</h1><p>Devam etmek için yönetici hesabınla giriş yap.</p></div>
+  <label class="field"><span>Kullanıcı adı</span><input id="username" name="username" autocomplete="username" placeholder="Kullanıcı adın" required></label>
+  <label class="field"><span>Şifre</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••" required></label>
+  <label class="remember"><input id="remember" type="checkbox"><span class="checkmark"></span><span>Beni hatırla <small>Bu cihazda 30 gün açık tut</small></span></label>
+  <p id="loginError" class="error" role="alert" hidden></p><button class="button primary login-submit" id="loginButton" type="submit"><span>Giriş yap</span><b>→</b></button>
+  <div class="login-foot"><span class="secure-dot"></span> Şifreli ve güvenli bağlantı <span>•</span> ZetLoad</div>
+ </form>
+</main>
+<div id="dashboard" class="dashboard" hidden>
+ <header class="topbar"><a class="brand" href="./"><span class="brand-icon">Z</span><span><b>ZetLoad</b><small>ADMIN CONSOLE</small></span></a>
+  <div class="top-actions"><span id="connectionStatus" class="status"><i></i> Bağlantı bekleniyor</span><span id="updatedAt" class="updated"></span><button id="refreshButton" class="button secondary" type="button">↻ <span>Yenile</span></button><button id="logoutButton" class="button logout" type="button">Çıkış</button></div>
+ </header>
+ <main class="main-content">
+  <section class="welcome"><div><span class="eyebrow">GENEL BAKIŞ / ANALİTİK</span><h1>Site performansı</h1><p>ZetLoad ziyaretçi trafiği ve indirme istatistikleri.</p></div><div class="welcome-mark">Z</div></section>
+  <section class="metric-grid">
+   <article class="metric-card blue"><div class="metric-top"><span>Toplam görüntüleme</span><span class="metric-icon">◉</span></div><strong id="viewsTotal">—</strong><small>Bugün <b id="viewsToday">—</b></small></article>
+   <article class="metric-card cyan"><div class="metric-top"><span>Toplam indirme</span><span class="metric-icon">↓</span></div><strong id="downloadsTotal">—</strong><small>GitHub Releases sayacı</small></article>
+   <article class="metric-card violet"><div class="metric-top"><span>Ortalama ziyaret süresi</span><span class="metric-icon">◷</span></div><strong id="averageDuration">—</strong><small id="completedSessions">Tamamlanan oturum: —</small></article>
+   <article class="metric-card green"><div class="metric-top"><span>Son 30 gün</span><span class="metric-icon">↗</span></div><strong id="views30">—</strong><small>Görüntüleme</small></article>
+  </section>
+  <section class="content-grid"><article class="card chart-card"><div class="card-heading"><div><h2>Ziyaretçi trafiği</h2><p>Son 30 günlük görüntüleme</p></div><span class="legend"><i></i> Görüntüleme</span></div><div class="chart-wrap"><canvas id="viewsChart"></canvas></div></article>
+  <article class="card"><div class="card-heading"><div><h2>Ziyaretçi ülkeleri</h2><p>En çok ziyaret gelen konumlar</p></div></div><div id="countriesList" class="rank-list"><p class="muted">Veri bekleniyor…</p></div></article></section>
+  <section class="content-grid lower-grid"><article class="card"><div class="card-heading"><div><h2>En çok ziyaret edilen sayfalar</h2><p>Sayfa bazında görüntüleme</p></div></div><div id="pagesTable" class="table-wrap"></div></article>
+  <article class="card"><div class="card-heading"><div><h2>İndirilen dosyalar</h2><p>GitHub Releases varlıkları</p></div></div><div id="assetsTable" class="table-wrap"></div></article></section>
+  <section class="card settings-card"><div class="card-heading"><div><h2>Bakım modu</h2><p>Siteyi ziyaretçilere geçici olarak kapatın.</p></div><span id="maintenanceState" class="status">Yükleniyor</span></div>
+   <div class="maintenance-row"><label class="toggle"><input id="maintenanceToggle" type="checkbox"><span class="toggle-ui"></span><b id="maintenanceLabel">Kapalı</b></label><button id="saveMaintenance" class="button primary" type="button">Değişiklikleri kaydet</button></div><p id="maintenanceMessage" class="hint" aria-live="polite"></p>
+  </section><footer><span class="footer-brand">ZETLOAD</span><span>Yönetim paneli</span><span id="footerTime"></span></footer>
+ </main>
+</div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body></html>
