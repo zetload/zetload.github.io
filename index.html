@@ -1826,13 +1826,29 @@
     })();
   </script>
   <script>
-    // Anonim ziyaret sayacı: çerez yok, IP kaydı yok
+    // Her tarayıcı/cihaz için UTC takvim gününde en fazla bir görüntüleme.
+    // localStorage anahtarı sayfa yenilemelerinde ve aynı gün tekrar ziyaretlerde sayımı engeller.
     (function () {
+      var KEY = 'zetload_view_counted_utc_day';
       try {
         if (/bot|crawl|spider|preview|headless/i.test(navigator.userAgent || '')) return;
-        fetch('https://zetload-api.zetload-api.workers.dev/api/track', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ r: document.referrer || '', p: location.pathname }) });
-      } catch (e) {}
+        var today = new Date().toISOString().slice(0, 10);
+        if (localStorage.getItem(KEY) === today) return;
+        // Aynı anda açılmış sekmelerin çift kayıt göndermesini önlemek için isteğin öncesinde işaretle.
+        localStorage.setItem(KEY, today);
+        fetch('https://zetload-api.zetload-api.workers.dev/api/track', {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ r: document.referrer || '', p: location.pathname })
+        }).then(function (res) {
+          if (!res.ok && localStorage.getItem(KEY) === today) localStorage.removeItem(KEY);
+        }).catch(function () {
+          if (localStorage.getItem(KEY) === today) localStorage.removeItem(KEY);
+        });
+      } catch (e) {
+        // Kalıcı tarayıcı depolaması kapalıysa tekrar tekrar sayım yapmamak için kayıt gönderme.
+      }
     })();
   </script>
   <script>
